@@ -76,3 +76,4 @@ html,body{overflow-x:hidden}
 .galerie img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:.9rem .6rem .35rem;font-size:.78rem;color:#fff;background:linear-gradient(transparent,rgba(40,6,26,.75))}
 .galerie .photo figcaption{font-size:.72rem}
+main.wrap{padding-top:1.5rem;padding-bottom:2rem}

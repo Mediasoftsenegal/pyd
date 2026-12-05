@@ -153,3 +153,20 @@ class ActivitesPubliquesTests(TestCase):
         importer_classeur(f)
         self.assertFalse(Action.objects.get(code="C01").visible_site)
         self.assertTrue(Action.objects.get(code="A01").visible_site)
+
+
+class ComptesRendusTests(TestCase):
+    def test_pages_comptes_rendus(self):
+        for url in ["/fr/comptes-rendus/niaguis-2026-12-05/", "/es/comptes-rendus/coubalan-2026-11-18/"]:
+            r = self.client.get(url)
+            self.assertEqual(r.status_code, 200)
+            self.assertContains(r, 'class="galerie"')
+        self.assertContains(self.client.get("/fr/activites/"), "/fr/comptes-rendus/niaguis-2026-12-05/")
+        self.assertContains(self.client.get("/fr/"), "/fr/comptes-rendus/coubalan-2026-11-18/")
+        self.assertContains(self.client.get("/es/comptes-rendus/niaguis-2026-12-05/"), "Sesión de trabajo")
+
+    def test_admin_compte_rendu(self):
+        from django.contrib.auth.models import User
+        self.client.force_login(User.objects.create_superuser("a", "a@x.io", "p"))
+        self.assertEqual(self.client.get("/admin/site_bsa/compterendu/").status_code, 200)
+        self.assertEqual(self.client.get("/admin/site_bsa/compterendu/1/change/").status_code, 200)

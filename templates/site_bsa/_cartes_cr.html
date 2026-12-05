@@ -1,0 +1,7 @@
+{% load static %}<ul class="cartes-cr">{% for c in liste %}{% with p=c.photos.all.0 %}<li>
+  <a href="/{{ langue }}/comptes-rendus/{{ c.slug }}/">
+    {% if p %}<picture><source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %}"><img src="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %}" alt="" width="640" height="360" loading="lazy"></picture>{% endif %}
+    <span class="cr-meta">{{ c.date|date:"j F Y" }} · {{ c.commune }}</span>
+    <strong>{{ c.titre }}</strong>
+    <span class="cr-lire">{{ L.lire_cr }} ›</span>
+  </a></li>{% endwith %}{% endfor %}</ul>

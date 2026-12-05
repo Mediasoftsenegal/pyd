@@ -89,3 +89,61 @@ class Formation(models.Model):
     @property
     def a_venir(self):
         return (self.date_fin or self.date_debut) >= timezone.localdate()
+
+
+class CompteRendu(models.Model):
+    """Petit résumé illustré d'une activité réalisée (page publique FR/ES)."""
+
+    slug = models.SlugField(unique=True)
+    date = models.DateField()
+    commune = models.CharField(max_length=60, choices=[
+        ("Niaguis", "Niaguis"), ("Coubalan", "Coubalan"), ("Ziguinchor", "Ziguinchor"), ("Autre", "Autre"),
+    ])
+    titre_fr = models.CharField(max_length=200)
+    titre_es = models.CharField(max_length=200, blank=True)
+    resume_fr = models.TextField("résumé (FR)", help_text="Quelques paragraphes, séparés par une ligne vide.")
+    resume_es = models.TextField("résumé (ES)", blank=True)
+    publie = models.BooleanField("publié", default=True)
+
+    class Meta:
+        ordering = ["-date"]
+        verbose_name = "compte rendu d'activité"
+        verbose_name_plural = "comptes rendus d'activité"
+
+    def __str__(self):
+        return f"{self.date:%d/%m/%Y} {self.titre_fr}"
+
+    @property
+    def titre(self):
+        return self.titre_es if _es() and self.titre_es else self.titre_fr
+
+    @property
+    def resume(self):
+        return self.resume_es if _es() and self.resume_es else self.resume_fr
+
+    @property
+    def couverture(self):
+        return self.photos.first()
+
+
+class PhotoCompteRendu(models.Model):
+    """Photo d'un compte rendu. Les fichiers sont dans static/img/accueil/
+    (<nom>.jpg, <nom>.webp et variantes -640) : vues larges de préférence."""
+
+    compte_rendu = models.ForeignKey(CompteRendu, related_name="photos", on_delete=models.CASCADE)
+    fichier = models.CharField(
+        max_length=120, help_text="Nom sans extension dans static/img/accueil/, ex. niaguis-salle")
+    legende_fr = models.CharField("légende (FR)", max_length=200)
+    legende_es = models.CharField("légende (ES)", max_length=200, blank=True)
+    ordre = models.PositiveSmallIntegerField(default=10)
+
+    class Meta:
+        ordering = ["ordre", "id"]
+        verbose_name = "photo"
+
+    def __str__(self):
+        return self.fichier
+
+    @property
+    def legende(self):
+        return self.legende_es if _es() and self.legende_es else self.legende_fr

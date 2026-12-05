@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Formation, Page
+from .models import CompteRendu, Formation, Page, PhotoCompteRendu
 
 
 @admin.register(Page)
@@ -31,4 +31,24 @@ class FormationAdmin(admin.ModelAdmin):
         ("Quand et où", {"fields": ("date_debut", "date_fin", "commune", "lieu", "inscription", "publiee")}),
         ("Français", {"fields": ("titre_fr", "public_fr")}),
         ("Español", {"fields": ("titre_es", "public_es")}),
+    )
+
+
+class PhotoInline(admin.TabularInline):
+    model = PhotoCompteRendu
+    extra = 1
+    fields = ("ordre", "fichier", "legende_fr", "legende_es")
+
+
+@admin.register(CompteRendu)
+class CompteRenduAdmin(admin.ModelAdmin):
+    list_display = ("date", "titre_fr", "commune", "publie")
+    list_editable = ("publie",)
+    list_filter = ("commune", "publie")
+    prepopulated_fields = {"slug": ("titre_fr",)}
+    inlines = [PhotoInline]
+    fieldsets = (
+        (None, {"fields": ("date", "commune", "slug", "publie")}),
+        ("Français", {"fields": ("titre_fr", "resume_fr")}),
+        ("Español", {"fields": ("titre_es", "resume_es")}),
     )

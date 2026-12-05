@@ -31,6 +31,9 @@ auto();})();
 </script>{% endif %}{% endblock %}
 {% block titre_page %}<h1>{{ page.titre }}</h1>{% endblock %}
 {% block apres_contenu %}
+{% if comptes_rendus %}<h2>{{ L.derniers_cr }}</h2>
+{% include "site_bsa/_cartes_cr.html" with liste=comptes_rendus %}
+<p><a href="/{{ langue }}/activites/">{{ L.voir_activites }}</a></p>{% endif %}
 {% if act.total %}
 <h2>{{ L.titre_activites }}</h2>
 {% include "site_bsa/_avancement.html" %}

@@ -9,6 +9,10 @@ on:
         description: "Créer sous-domaine, base MySQL, .env et application Python (première fois)"
         type: boolean
         default: false
+      diagnostic:
+        description: "Afficher la configuration Passenger du serveur (sans secret)"
+        type: boolean
+        default: false
 
 concurrency: deploy-cpanel
 
@@ -63,6 +67,9 @@ jobs:
           fi
           ssh-keyscan -T 20 -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts || { echo "::error::Serveur SSH injoignable sur le port $SSH_PORT"; exit 1; }
           ssh -i ~/.ssh/id_pyd -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" 'echo "Connexion SSH OK : $(whoami)@$(hostname)"' 
+      - name: Diagnostic
+        if: ${{ inputs.diagnostic }}
+        run: ssh -i ~/.ssh/id_pyd -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'bash -s' < deploy/diagnostic.sh
       - name: Première installation
         if: ${{ inputs.premiere_installation }}
         run: ssh -i ~/.ssh/id_pyd -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'bash -s' < deploy/premiere_installation.sh

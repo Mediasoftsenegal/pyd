@@ -14,18 +14,33 @@ python manage.py check --deploy || true
 mkdir -p tmp && touch tmp/restart.txt
 # Arrêt des processus de l application (LiteSpeed lswsgi ou Passenger) : relancés neufs à la requête suivante.
 pkill -u "$(whoami)" -f "virtualenv/$APP/|$APP/passenger_wsgi.py" && echo "Processus de l'application relancés" || echo "Aucun processus actif"
-# Redémarrage de l'application réellement servie par Passenger (lue dans le .htaccess du sous-domaine)
-DOMAINE="${DOMAINE:-pyd.brandstageafrica.com}"
-for ht in "$HOME/$DOMAINE/.htaccess" "$HOME/public_html/$DOMAINE/.htaccess" "$HOME/public_html/pyd/.htaccess"; do
-  [ -f "$ht" ] || continue
-  RACINE="$(grep -m1 -i '^PassengerAppRoot' "$ht" | awk '{print $2}' | tr -d '"')"
-  echo "Passenger ($ht) : racine = ${RACINE:-non trouvée}"
-  if [ -n "$RACINE" ]; then
-    mkdir -p "$RACINE/tmp" && touch "$RACINE/tmp/restart.txt"
-    cloudlinux-selector restart --json --interpreter python --app-root "${RACINE#$HOME/}" 2>&1 | head -c 300; echo
-    [ "$RACINE" = "$HOME/$APP" ] || echo "ATTENTION : le site est servi depuis $RACINE et non depuis ~/$APP"
-  fi
-done
+# Racine web du sous-domaine (cPanel l'a créée dans public_html/pyd).
+# Son bloc Passenger doit pointer vers ~/bsa_aecid : si l'application de démonstration
+# « It works! » de cPanel a été relancée ou recréée, cPanel réécrit ce bloc. On le rétablit ici.
+DOCROOT="${DOCROOT:-$HOME/public_html/pyd}"
+PY="$(dirname "$ACTIVATE")/python"
+if [ -d "$DOCROOT" ]; then
+  python3 - "$DOCROOT/.htaccess" "$HOME/$APP" "$PY" <<'PYEOF'
+import os, re, sys
+ht, racine, py = sys.argv[1:]
+debut = "# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN"
+fin = "# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END"
+bloc = f'{debut}\nPassengerAppRoot "{racine}"\nPassengerBaseURI "/"\nPassengerPython "{py}"\n{fin}'
+txt = open(ht).read() if os.path.exists(ht) else ""
+if debut in txt and fin in txt:
+    nouveau = re.sub(re.escape(debut) + r".*?" + re.escape(fin), lambda m: bloc, txt, flags=re.S)
+else:
+    nouveau = bloc + "\n" + txt
+if nouveau != txt:
+    open(ht, "w").write(nouveau)
+    print("Bloc Passenger rétabli vers l'application du projet")
+else:
+    print("Bloc Passenger déjà correct")
+PYEOF
+fi
+# Arrêt de tout processus restant de l'application de démonstration
+pkill -u "$(whoami)" -f "public_html/pyd/passenger_wsgi.py" && echo "Application de démonstration arrêtée" || true
+for u in /fr/ /fr/activites/; do printf "Contrôle %s : " "$u"; curl -s -m 30 "https://pyd.brandstageafrica.com$u" | grep -o -m1 "<title>[^<]*" || echo "réponse inattendue"; done
 # Dernière erreur Python du journal (type seulement : le dépôt est public, on n'affiche pas le détail)
 for f in stderr.log ../logs/*.log; do [ -f "$f" ] && grep -hE "^[A-Za-z_.]+(Error|Exception):" "$f" | tail -3 | cut -c1-160; done 2>/dev/null || true
 echo "Déploiement terminé : $(date)"

@@ -163,7 +163,7 @@ class ComptesRendusTests(TestCase):
             self.assertContains(r, 'class="galerie"')
         self.assertContains(self.client.get("/fr/activites/"), "/fr/comptes-rendus/niaguis-2026-12-05/")
         self.assertContains(self.client.get("/fr/"), "/fr/comptes-rendus/coubalan-2026-11-18/")
-        self.assertContains(self.client.get("/es/comptes-rendus/niaguis-2026-12-05/"), "Sesión de trabajo")
+        self.assertContains(self.client.get("/es/comptes-rendus/niaguis-2026-12-05/"), "habilidades para la vida")
 
     def test_admin_compte_rendu(self):
         from django.contrib.auth.models import User

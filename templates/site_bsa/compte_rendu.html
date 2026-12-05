@@ -5,6 +5,7 @@
 {% block description %}{{ cr.resume|truncatewords:30 }}{% endblock %}
 {% block og_description %}{{ cr.resume|truncatewords:30 }}{% endblock %}
 {% block bande %}{% with p=cr.photos.all.0 %}{% include "site_bsa/_banniere.html" with titre=cr.titre fil=cr.commune parent=L.activites parent_url="/"|add:langue|add:"/activites/" photo=p.fichier %}{% endwith %}{% endblock %}
+{% block partage %}{% endblock %}
 {% block content %}
 <p class="cr-meta">{{ cr.date|date:"l j F Y" }} · {{ cr.commune }}</p>
 <div class="cr-resume">{{ cr.resume|linebreaks }}</div>
@@ -15,5 +16,6 @@
   </picture>
   <figcaption>{{ p.legende }}</figcaption>
 </figure>{% endfor %}</div>
+{% with u=racine|add:"/"|add:langue|add:"/comptes-rendus/"|add:cr.slug|add:"/" %}{% include "site_bsa/_partage.html" with t=cr.titre %}{% endwith %}
 {% if autres %}<h2>{{ L.autres_cr }}</h2>{% include "site_bsa/_cartes_cr.html" with liste=autres %}{% endif %}
 {% endblock %}

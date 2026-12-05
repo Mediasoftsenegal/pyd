@@ -135,6 +135,7 @@ def site(request):
         "alternates": alternates,
         "url_x_default": racine + translate_url(chemin, "fr"),
         "url_canonique": url_page,
+        "racine": racine,
         "url_whatsapp": "https://wa.me/?text=" + quote(url_page, safe=""),
         "url_facebook": "https://www.facebook.com/sharer/sharer.php?u=" + quote(url_page, safe=""),
         "url_x": "https://x.com/intent/post?url=" + quote(url_page, safe=""),

@@ -86,7 +86,7 @@ class VuesTests(TestCase):
             self.assertContains(r, 'hreflang="es"')
             self.assertContains(r, "wa.me")
             self.assertContains(r, "AECID")
-        self.assertContains(self.client.get("/es/"), "Compartir en WhatsApp")
+        self.assertContains(self.client.get("/es/"), "wa.me/?text=")
         self.assertContains(self.client.get("/es/"), 'lang="es"')
 
     def test_racine_vers_fr(self):
@@ -170,3 +170,10 @@ class ComptesRendusTests(TestCase):
         self.client.force_login(User.objects.create_superuser("a", "a@x.io", "p"))
         self.assertEqual(self.client.get("/admin/site_bsa/compterendu/").status_code, 200)
         self.assertEqual(self.client.get("/admin/site_bsa/compterendu/1/change/").status_code, 200)
+
+    def test_partage_sous_chaque_element(self):
+        r = self.client.get("/fr/activites/")
+        self.assertContains(r, "comptes-rendus%2Fniaguis-2026-12-05%2F")
+        self.assertContains(r, 'aria-label="Facebook"')
+        r = self.client.get("/fr/comptes-rendus/coubalan-2026-11-18/")
+        self.assertContains(r, "comptes-rendus%2Fcoubalan-2026-11-18%2F")

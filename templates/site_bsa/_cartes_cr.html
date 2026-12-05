@@ -4,4 +4,5 @@
     <span class="cr-meta">{{ c.date|date:"j F Y" }} · {{ c.commune }}</span>
     <strong>{{ c.titre }}</strong>
     <span class="cr-lire">{{ L.lire_cr }} ›</span>
-  </a></li>{% endwith %}{% endfor %}</ul>
+  </a>
+  {% with u=racine|add:"/"|add:langue|add:"/comptes-rendus/"|add:c.slug|add:"/" %}{% include "site_bsa/_partage.html" with t=c.titre %}{% endwith %}</li>{% endwith %}{% endfor %}</ul>

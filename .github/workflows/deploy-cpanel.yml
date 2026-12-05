@@ -43,9 +43,17 @@ jobs:
           [ -n "$SSH_PORT" ] || manque="$manque CPANEL_PORT"
           [ -n "$SSH_USER" ] || manque="$manque CPANEL_USER"
           if [ -n "$manque" ]; then echo "::error::Secrets manquants dans Settings > Secrets and variables > Actions :$manque"; exit 1; fi
+          # Nettoyage des valeurs collées (espaces, retours à la ligne, « port 27 »…)
+          SSH_HOST="$(printf '%s' "$SSH_HOST" | tr -d '[:space:]')"
+          SSH_USER="$(printf '%s' "$SSH_USER" | tr -d '[:space:]')"
+          SSH_PORT="$(printf '%s' "$SSH_PORT" | tr -cd '0-9')"
+          [ -n "$SSH_PORT" ] || { echo "::error::CPANEL_PORT doit contenir le numéro de port (ex. 27)"; exit 1; }
+          { echo "SSH_HOST=$SSH_HOST"; echo "SSH_USER=$SSH_USER"; echo "SSH_PORT=$SSH_PORT"; } >> "$GITHUB_ENV"
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "$CLE" > ~/.ssh/id_pyd && chmod 600 ~/.ssh/id_pyd
-          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+          printf '%s\n' "$CLE" | tr -d '\r' > ~/.ssh/id_pyd && chmod 600 ~/.ssh/id_pyd
+          ssh-keygen -y -f ~/.ssh/id_pyd > /dev/null || { echo "::error::CPANEL_SSH_KEY n'est pas une clé privée valide (copier tout le bloc BEGIN ... END)"; exit 1; }
+          ssh-keyscan -T 20 -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts || { echo "::error::Serveur SSH injoignable sur le port $SSH_PORT"; exit 1; }
+          ssh -i ~/.ssh/id_pyd -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" 'echo "Connexion SSH OK : $(whoami)@$(hostname)"' 
       - name: Première installation
         if: ${{ inputs.premiere_installation }}
         run: ssh -i ~/.ssh/id_pyd -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'bash -s' < deploy/premiere_installation.sh

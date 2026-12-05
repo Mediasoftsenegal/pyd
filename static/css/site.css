@@ -126,3 +126,9 @@ main.wrap{padding-top:2rem;padding-bottom:2rem}
 .galerie figure{margin:0}
 .galerie img{display:block;width:100%;height:auto;border-radius:.6rem;aspect-ratio:16/9;object-fit:cover}
 .galerie figcaption{font-size:.9rem;color:#555;margin-top:.35rem}
+.partage{align-items:center}
+.partage-titre{font-weight:600;color:var(--prune);margin-right:.25rem}
+.btn-fb{background:#1877f2;border-color:#1877f2;color:#fff}
+.btn-x{background:#000;border-color:#000;color:#fff}
+.btn-ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);border-color:#dc2743;color:#fff}
+.partage-aide{flex-basis:100%;margin:.25rem 0 0;font-size:.9rem;color:var(--cuivre)}

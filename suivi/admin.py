@@ -42,4 +42,6 @@ from .models import ScanQR  # noqa: E402
 class ScanQRAdmin(admin.ModelAdmin):
     list_display = ("horodatage", "source")
     list_filter = ("source",)
-    date_hierarchy = "horodatage"
+    # Pas de date_hierarchy : sur MySQL sans tables de fuseaux horaires (cas des hébergements
+    # mutualisés), le regroupement par date d'un DateTimeField provoque une erreur 500.
+    readonly_fields = ("horodatage",)

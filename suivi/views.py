@@ -48,7 +48,8 @@ def tableau_de_bord(request):
     for i in indicateurs:
         compte[i.statut()] += 1
     exigences = list(Exigence.objects.all())
-    debut_mois = timezone.localdate().replace(day=1)
+    # Début du mois en datetime (comparaison simple, sans fonction de date côté MySQL).
+    debut_mois = timezone.localtime().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
 
     ctx = {
         "form": form,
@@ -67,7 +68,7 @@ def tableau_de_bord(request):
         "exig_ok": sum(1 for e in exigences if e.statut == "conforme"),
         "exig_ko": sum(1 for e in exigences if e.statut == "non_conforme"),
         "scans_total": ScanQR.objects.count(),
-        "scans_mois": ScanQR.objects.filter(horodatage__date__gte=debut_mois).count(),
+        "scans_mois": ScanQR.objects.filter(horodatage__gte=debut_mois).count(),
         "url_qr": base_url(request) + "/q/",
     }
     return render(request, "suivi/tableau_de_bord.html", ctx)

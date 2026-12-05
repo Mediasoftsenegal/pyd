@@ -113,3 +113,14 @@ class VuesTests(TestCase):
         f = SimpleUploadedFile("t.xlsx", b"pas un classeur")
         r = self.client.post("/fr/suivi/", {"fichier": f}, follow=True)
         self.assertContains(r, "Import annulé")
+
+
+class AdminTests(TestCase):
+    def test_pages_admin(self):
+        User.objects.create_superuser("admin", "", "x")
+        self.client.login(username="admin", password="x")
+        ScanQR.objects.create(source="affiche")
+        for url in ["/admin/suivi/scanqr/", "/admin/suivi/action/", "/admin/suivi/indicateur/",
+                    "/admin/suivi/exigence/", "/admin/suivi/publiccible/", "/admin/suivi/canal/",
+                    "/admin/site_bsa/page/", "/admin/site_bsa/formation/", "/fr/suivi/"]:
+            self.assertEqual(self.client.get(url).status_code, 200, url)

@@ -1,17 +1,35 @@
 {% extends "site_bsa/page.html" %}
 {% load static %}
 {% block bande %}{% if photos %}
-<section class="bande" aria-label="Photos">
-  <div class="bande-piste">
-  {% for tour in "12" %}{% for p in photos %}<figure{% if tour == "2" %} aria-hidden="true"{% endif %}>
+<section class="carrousel" aria-roledescription="carrousel" aria-label="{{ L.photos }}" data-carrousel>
+  <div class="carrousel-piste" tabindex="0">
+  {% for p in photos %}<figure class="diapo" aria-roledescription="diapositive" aria-label="{{ forloop.counter }} / {{ photos|length }}">
     <picture>
-      <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 40rem) 80vw, 30rem">
-      <img src="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %}" alt="{% if tour == '1' %}{{ p.legende }}, {{ p.commune }}{% endif %}" width="640" height="360"{% if tour == "2" or forloop.counter > 2 %} loading="lazy"{% endif %}>
+      <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 68rem) 100vw, 68rem">
+      <img src="{% static 'img/accueil/'|add:p.fichier|add:'.jpg' %}" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.jpg' %} 1200w" sizes="(max-width: 68rem) 100vw, 68rem" alt="{{ p.legende }}, {{ p.commune }}" width="1200" height="675"{% if not forloop.first %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>
     </picture>
     <figcaption>{{ p.legende }} · {{ p.commune }}</figcaption>
-  </figure>{% endfor %}{% endfor %}
+  </figure>{% endfor %}
   </div>
-</section>{% endif %}{% endblock %}
+  <button class="carrousel-fleche precedente" type="button" aria-label="{{ L.precedente }}" data-dir="-1">‹</button>
+  <button class="carrousel-fleche suivante" type="button" aria-label="{{ L.suivante }}" data-dir="1">›</button>
+  <div class="carrousel-points">{% for p in photos %}<button type="button" aria-label="{{ L.photo_n }} {{ forloop.counter }}" data-i="{{ forloop.counter0 }}"{% if forloop.first %} aria-current="true"{% endif %}></button>{% endfor %}</div>
+</section>
+<script>
+(function(){var c=document.querySelector('[data-carrousel]');if(!c)return;var piste=c.querySelector('.carrousel-piste'),points=c.querySelectorAll('.carrousel-points button'),n=points.length,i=0,t=null,
+reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function aller(k){i=(k+n)%n;piste.scrollTo({left:i*piste.clientWidth,behavior:reduit?'auto':'smooth'});}
+function maj(){i=Math.round(piste.scrollLeft/piste.clientWidth);points.forEach(function(b,j){if(j===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});}
+function auto(){clearInterval(t);if(!reduit)t=setInterval(function(){aller(i+1);},6000);}
+c.querySelectorAll('.carrousel-fleche').forEach(function(b){b.addEventListener('click',function(){aller(i+parseInt(b.dataset.dir,10));auto();});});
+points.forEach(function(b){b.addEventListener('click',function(){aller(parseInt(b.dataset.i,10));auto();});});
+piste.addEventListener('scroll',function(){window.requestAnimationFrame(maj);},{passive:true});
+piste.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){aller(i+1);auto();}if(e.key==='ArrowLeft'){aller(i-1);auto();}});
+c.addEventListener('mouseenter',function(){clearInterval(t);});c.addEventListener('mouseleave',auto);
+c.addEventListener('touchstart',function(){clearInterval(t);},{passive:true});
+auto();})();
+</script>{% endif %}{% endblock %}
+{% block titre_page %}<h1>{{ page.titre }}</h1>{% endblock %}
 {% block apres_contenu %}
 {% if act.total %}
 <h2>{{ L.titre_activites }}</h2>

@@ -12,6 +12,11 @@ LIBELLES = {
     "fr": {
         "menu": "Menu",
         "accueil": "Accueil",
+        "fil": "Fil d'Ariane",
+        "precedente": "Photo précédente",
+        "suivante": "Photo suivante",
+        "photo_n": "Photo",
+        "photos": "Photos du projet",
         "agenda": "Agenda",
         "activites": "Activités",
         "titre_activites": "Déroulement des activités",
@@ -46,6 +51,11 @@ LIBELLES = {
     "es": {
         "menu": "Menú",
         "accueil": "Inicio",
+        "fil": "Ruta de navegación",
+        "precedente": "Foto anterior",
+        "suivante": "Foto siguiente",
+        "photo_n": "Foto",
+        "photos": "Fotos del proyecto",
         "agenda": "Agenda",
         "activites": "Actividades",
         "titre_activites": "Desarrollo de las actividades",

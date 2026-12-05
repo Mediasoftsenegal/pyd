@@ -3,8 +3,8 @@
 {% block og_title %}{{ L.titre_agenda }}{% endblock %}
 {% block description %}{{ L.prochaines }}{{ L.dp }} Niaguis, Coubalan, Ziguinchor.{% endblock %}
 {% block og_description %}{{ L.prochaines }}{{ L.dp }} Niaguis, Coubalan, Ziguinchor.{% endblock %}
+{% block bande %}{% include "site_bsa/_banniere.html" with titre=L.titre_agenda fil=L.agenda %}{% endblock %}
 {% block content %}
-<h1>{{ L.titre_agenda }}</h1>
 {% if a_venir %}
 <ul class="cartes">{% for f in a_venir %}{% include "site_bsa/_carte_formation.html" %}{% endfor %}</ul>
 {% else %}<p>{{ L.aucune }}</p>{% endif %}

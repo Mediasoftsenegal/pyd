@@ -3,8 +3,8 @@
 {% block og_title %}{{ L.titre_activites }}{% endblock %}
 {% block description %}{{ L.intro_activites }}{% endblock %}
 {% block og_description %}{{ L.intro_activites }}{% endblock %}
+{% block bande %}{% include "site_bsa/_banniere.html" with titre=L.titre_activites fil=L.activites %}{% endblock %}
 {% block content %}
-<h1>{{ L.titre_activites }}</h1>
 <p>{{ L.intro_activites }}</p>
 {% include "site_bsa/_avancement.html" %}
 {% for phase, lignes in phases %}

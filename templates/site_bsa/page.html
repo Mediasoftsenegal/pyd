@@ -3,10 +3,10 @@
 {% block description %}{{ page.description }}{% endblock %}
 {% block og_title %}{{ page.titre }}{% endblock %}
 {% block og_description %}{{ page.description }}{% endblock %}
+{% block bande %}{% include "site_bsa/_banniere.html" with titre=page.titre fil=page.titre %}{% endblock %}
 {% block content %}
 {% if langue == 'es' and not page.traduite %}<p class="avis" lang="es">{{ L.non_traduit }}</p>{% endif %}
-{% block avant_titre %}{% endblock %}
-<h1>{{ page.titre }}</h1>
+{% block titre_page %}{% endblock %}
 <div{% if langue == 'es' and not page.contenu_es %} lang="fr"{% endif %}>{{ page.contenu|linebreaks }}</div>
 {% block apres_contenu %}{% endblock %}
 {% endblock %}

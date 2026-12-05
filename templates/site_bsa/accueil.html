@@ -1,15 +1,17 @@
 {% extends "site_bsa/page.html" %}
 {% load static %}
-{% block avant_titre %}{% if photos %}
-<div class="galerie">
-{% for p in photos %}<figure class="{% if forloop.first %}photo-principale{% else %}photo{% endif %}">
-  <picture>
-    <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 46rem) 100vw, 46rem">
-    <img src="{% static 'img/accueil/'|add:p.fichier|add:'.jpg' %}" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.jpg' %} 1200w" sizes="(max-width: 46rem) 100vw, 46rem" alt="{{ p.legende }}, {{ p.commune }}" width="1200" height="675"{% if not forloop.first %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>
-  </picture>
-  <figcaption>{{ p.legende }} · {{ p.commune }}</figcaption>
-</figure>{% endfor %}
-</div>{% endif %}{% endblock %}
+{% block bande %}{% if photos %}
+<section class="bande" aria-label="Photos">
+  <div class="bande-piste">
+  {% for tour in "12" %}{% for p in photos %}<figure{% if tour == "2" %} aria-hidden="true"{% endif %}>
+    <picture>
+      <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 40rem) 80vw, 30rem">
+      <img src="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %}" alt="{% if tour == '1' %}{{ p.legende }}, {{ p.commune }}{% endif %}" width="640" height="360"{% if tour == "2" or forloop.counter > 2 %} loading="lazy"{% endif %}>
+    </picture>
+    <figcaption>{{ p.legende }} · {{ p.commune }}</figcaption>
+  </figure>{% endfor %}{% endfor %}
+  </div>
+</section>{% endif %}{% endblock %}
 {% block apres_contenu %}
 {% if act.total %}
 <h2>{{ L.titre_activites }}</h2>

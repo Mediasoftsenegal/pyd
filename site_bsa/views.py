@@ -16,7 +16,10 @@ def page_detail(request, slug):
 PHOTOS_ACCUEIL = [
     ("coubalan-atelier-plein-air", "Coubalan", "Atelier en plein air avec les jeunes", "Taller al aire libre con los jóvenes"),
     ("coubalan-travaux-de-groupe", "Coubalan", "Travaux de groupe", "Trabajo en grupo"),
+    ("coubalan-pleniere", "Coubalan", "Séance plénière", "Sesión plenaria"),
     ("coubalan-batiment-communal", "Coubalan", "Le bâtiment communal", "El edificio municipal"),
+    ("coubalan-salle-atelier", "Coubalan", "Les participants en atelier", "Los participantes en el taller"),
+    ("coubalan-restitution", "Coubalan", "Restitution des groupes", "Presentación de los grupos"),
 ]
 
 

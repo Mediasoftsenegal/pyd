@@ -1,4 +1,15 @@
 {% extends "site_bsa/page.html" %}
+{% load static %}
+{% block avant_titre %}{% if photos %}
+<div class="galerie">
+{% for p in photos %}<figure class="{% if forloop.first %}photo-principale{% else %}photo{% endif %}">
+  <picture>
+    <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 46rem) 100vw, 46rem">
+    <img src="{% static 'img/accueil/'|add:p.fichier|add:'.jpg' %}" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.jpg' %} 1200w" sizes="(max-width: 46rem) 100vw, 46rem" alt="{{ p.legende }}, {{ p.commune }}" width="1200" height="675"{% if not forloop.first %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>
+  </picture>
+  <figcaption>{{ p.legende }} · {{ p.commune }}</figcaption>
+</figure>{% endfor %}
+</div>{% endif %}{% endblock %}
 {% block apres_contenu %}
 <h2>{{ L.prochaines }}</h2>
 {% if formations %}

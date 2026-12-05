@@ -5,6 +5,7 @@
 {% block og_description %}{{ page.description }}{% endblock %}
 {% block content %}
 {% if langue == 'es' and not page.traduite %}<p class="avis" lang="es">{{ L.non_traduit }}</p>{% endif %}
+{% block avant_titre %}{% endblock %}
 <h1>{{ page.titre }}</h1>
 <div{% if langue == 'es' and not page.contenu_es %} lang="fr"{% endif %}>{{ page.contenu|linebreaks }}</div>
 {% block apres_contenu %}{% endblock %}

@@ -9,10 +9,26 @@ def page_detail(request, slug):
     return render(request, "site_bsa/page.html", {"page": page})
 
 
+# Photos de la page d'accueil (static/img/accueil/<fichier>.webp/.jpg, + variante -640).
+# Uniquement des vues larges, sans visage reconnaissable en gros plan.
+# Pour ajouter Niaguis : déposer les fichiers et ajouter une ligne ici.
+PHOTOS_ACCUEIL = [
+    ("coubalan-atelier-plein-air", "Coubalan", "Atelier en plein air avec les jeunes", "Taller al aire libre con los jóvenes"),
+    ("coubalan-travaux-de-groupe", "Coubalan", "Travaux de groupe", "Trabajo en grupo"),
+    ("coubalan-batiment-communal", "Coubalan", "Le bâtiment communal", "El edificio municipal"),
+]
+
+
+def _photos(langue):
+    es = langue.startswith("es")
+    return [{"fichier": f, "commune": c, "legende": l_es if es else l_fr} for f, c, l_fr, l_es in PHOTOS_ACCUEIL]
+
+
 def accueil(request):
     page = get_object_or_404(Page, slug="accueil", publiee=True)
     prochaines = Formation.objects.filter(publiee=True, date_debut__gte=timezone.localdate())[:3]
-    return render(request, "site_bsa/accueil.html", {"page": page, "formations": prochaines})
+    return render(request, "site_bsa/accueil.html", {
+        "page": page, "formations": prochaines, "photos": _photos(request.LANGUAGE_CODE)})
 
 
 def agenda(request):

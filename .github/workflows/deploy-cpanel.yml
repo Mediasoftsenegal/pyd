@@ -45,8 +45,9 @@ jobs:
           [ -n "$SSH_USER" ] || manque="$manque CPANEL_USER"
           if [ -n "$manque" ]; then echo "::error::Secrets manquants dans Settings > Secrets and variables > Actions :$manque"; exit 1; fi
           # Nettoyage des valeurs collées (espaces, retours à la ligne, « port 27 »…)
-          SSH_HOST="$(printf '%s' "$SSH_HOST" | tr -d '[:space:]')"
-          SSH_USER="$(printf '%s' "$SSH_USER" | tr -d '[:space:]')"
+          # retire aussi un préfixe collé par erreur, ex. « CPANEL_HOST:149.56.117.69 » ou « utilisateur=wb940587 »
+          SSH_HOST="$(printf '%s' "$SSH_HOST" | tr -d '[:space:]' | sed -E 's/^[A-Za-z_ ]+[:=]//')"
+          SSH_USER="$(printf '%s' "$SSH_USER" | tr -d '[:space:]' | sed -E 's/^[A-Za-z_]+[:=]//')"
           SSH_PORT="$(printf '%s' "$SSH_PORT" | tr -cd '0-9')"
           [ -n "$SSH_PORT" ] || { echo "::error::CPANEL_PORT doit contenir le numéro de port (ex. 27)"; exit 1; }
           { echo "SSH_HOST=$SSH_HOST"; echo "SSH_USER=$SSH_USER"; echo "SSH_PORT=$SSH_PORT"; } >> "$GITHUB_ENV"

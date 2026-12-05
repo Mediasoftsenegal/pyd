@@ -8,9 +8,11 @@ import textwrap
 brut = sys.stdin.read().replace("\r", "").replace("\\n", "\n").strip()
 if "PuTTY-User-Key-File" in brut:
     sys.exit("Format PuTTY (.ppk) : exporter la clé au format OpenSSH (PuTTYgen > Conversions > Export OpenSSH key).")
+if re.match(r"(ssh-(rsa|ed25519|dss)|ecdsa-sha2)", brut):
+    sys.exit("C'est la clé PUBLIQUE (ssh-rsa ...). Il faut la clé PRIVÉE (-----BEGIN ... PRIVATE KEY-----).")
 m = re.search(r"-----BEGIN ([A-Z0-9 ]+)-----(.*?)-----END \1-----", brut, re.S)
 if not m:
-    sys.exit("Bloc « -----BEGIN ... PRIVATE KEY----- / -----END ... PRIVATE KEY----- » introuvable.")
+    sys.exit(f"Bloc « -----BEGIN ... PRIVATE KEY----- / -----END ... PRIVATE KEY----- » introuvable ({len(brut)} caractères, {brut.count(chr(10)) + 1} lignes).")
 type_cle, corps = m.group(1), m.group(2)
 entetes = []
 if "Proc-Type:" in corps:  # ancien format PEM chiffré

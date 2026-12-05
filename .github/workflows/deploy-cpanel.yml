@@ -14,9 +14,9 @@ concurrency: deploy-cpanel
 
 env:
   # Hôte, port et utilisateur SSH : secrets du dépôt (CPANEL_HOST, CPANEL_PORT, CPANEL_USER).
-  SSH_HOST: ${{ secrets.CPANEL_HOST }}
-  SSH_PORT: ${{ secrets.CPANEL_PORT }}
-  SSH_USER: ${{ secrets.CPANEL_USER }}
+  SSH_HOST: ${{ secrets.CPANEL_HOST || vars.CPANEL_HOST }}
+  SSH_PORT: ${{ secrets.CPANEL_PORT || vars.CPANEL_PORT }}
+  SSH_USER: ${{ secrets.CPANEL_USER || vars.CPANEL_USER }}
   APP: bsa_aecid
 
 jobs:
@@ -34,9 +34,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Clé SSH
+        env:
+          CLE: ${{ secrets.CPANEL_SSH_KEY }}
         run: |
+          manque=""
+          [ -n "$CLE" ] || manque="$manque CPANEL_SSH_KEY"
+          [ -n "$SSH_HOST" ] || manque="$manque CPANEL_HOST"
+          [ -n "$SSH_PORT" ] || manque="$manque CPANEL_PORT"
+          [ -n "$SSH_USER" ] || manque="$manque CPANEL_USER"
+          if [ -n "$manque" ]; then echo "::error::Secrets manquants dans Settings > Secrets and variables > Actions :$manque"; exit 1; fi
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "${{ secrets.CPANEL_SSH_KEY }}" > ~/.ssh/id_pyd && chmod 600 ~/.ssh/id_pyd
+          printf '%s\n' "$CLE" > ~/.ssh/id_pyd && chmod 600 ~/.ssh/id_pyd
           ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
       - name: Première installation
         if: ${{ inputs.premiere_installation }}

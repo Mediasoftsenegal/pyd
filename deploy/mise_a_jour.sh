@@ -12,8 +12,8 @@ python manage.py migrate --noinput
 python manage.py collectstatic --noinput -v0
 python manage.py check --deploy || true
 mkdir -p tmp && touch tmp/restart.txt
-# Arrêt des processus Python de l'application : Passenger en relance un neuf à la requête suivante.
-pkill -u "$(whoami)" -f "virtualenv/$APP/" && echo "Processus de l'application relancés" || echo "Aucun processus actif"
+# Arrêt des processus de l application (LiteSpeed lswsgi ou Passenger) : relancés neufs à la requête suivante.
+pkill -u "$(whoami)" -f "virtualenv/$APP/|$APP/passenger_wsgi.py" && echo "Processus de l'application relancés" || echo "Aucun processus actif"
 # Redémarrage de l'application réellement servie par Passenger (lue dans le .htaccess du sous-domaine)
 DOMAINE="${DOMAINE:-pyd.brandstageafrica.com}"
 for ht in "$HOME/$DOMAINE/.htaccess" "$HOME/public_html/$DOMAINE/.htaccess" "$HOME/public_html/pyd/.htaccess"; do

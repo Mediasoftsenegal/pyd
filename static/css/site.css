@@ -77,3 +77,20 @@ html,body{overflow-x:hidden}
 .galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:.9rem .6rem .35rem;font-size:.78rem;color:#fff;background:linear-gradient(transparent,rgba(40,6,26,.75))}
 .galerie .photo figcaption{font-size:.72rem}
 main.wrap{padding-top:1.5rem;padding-bottom:2rem}
+/* Activités */
+.avancement{margin:.5rem 0 1rem}
+.barre{height:.6rem;background:var(--prune-clair);border-radius:999px;overflow:hidden}
+.barre span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--cuivre));min-width:.6rem}
+.avancement p{margin:.4rem 0 0;font-size:.92rem;color:var(--gris)}
+.sous-titre{font-size:1rem;margin:1rem 0 .5rem}
+.activites{list-style:none;padding:0;margin:0 0 .75rem;display:grid;gap:.5rem}
+.activite{display:grid;grid-template-columns:6.25rem 1fr;gap:.75rem;align-items:start;border:1px solid var(--bord);border-radius:.55rem;padding:.6rem .75rem}
+.activite h3{margin:0;font-size:.98rem;line-height:1.35}
+.activite p{margin:.15rem 0 0;font-size:.85rem;color:var(--gris)}
+.pastille{display:inline-block;text-align:center;font-size:.75rem;font-weight:700;padding:.25rem .4rem;border-radius:999px;background:var(--prune-clair);color:var(--prune)}
+.statut-en_cours .pastille{background:var(--orange);color:#3a1407}
+.statut-termine .pastille{background:#e3f1e7;color:#1d6b3a}
+.statut-bloque .pastille{background:#eee;color:#555}
+.ce-mois{border-color:var(--orange);box-shadow:inset 3px 0 0 var(--orange)}
+@media (max-width:420px){.activite{grid-template-columns:1fr;gap:.35rem}.pastille{justify-self:start}}
+.nav ul{flex-wrap:wrap;column-gap:1rem;row-gap:0;overflow-x:visible;white-space:normal}

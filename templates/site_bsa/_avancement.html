@@ -1,0 +1,4 @@
+<div class="avancement" role="group" aria-label="{{ L.avancement }}">
+  <div class="barre" role="progressbar" aria-valuenow="{{ act.pourcentage }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ act.pourcentage }}%"></span></div>
+  <p><strong>{{ act.pourcentage }} %</strong> · {{ act.termines }} {{ L.activites_terminees }} {{ act.total }}{% if act.mois_courant %} · {{ L.mois }} {{ act.mois_courant }} {{ L.sur_18 }} ({{ act.nom_mois_courant }}){% endif %}</p>
+</div>

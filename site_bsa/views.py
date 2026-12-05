@@ -1,6 +1,7 @@
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
+from .activites import activites as _activites
 from .models import Formation, Page
 
 
@@ -27,8 +28,14 @@ def _photos(langue):
 def accueil(request):
     page = get_object_or_404(Page, slug="accueil", publiee=True)
     prochaines = Formation.objects.filter(publiee=True, date_debut__gte=timezone.localdate())[:3]
+    from .context_processors import LIBELLES
+    langue = request.LANGUAGE_CODE[:2]
+    act = _activites(langue, LIBELLES.get(langue, LIBELLES["fr"]))
+    # En ce moment : activités en cours, sinon celles prévues ce mois-ci (4 au plus)
+    en_cours = [x for x in act["lignes"] if x["statut"] == "en_cours"] or [x for x in act["lignes"] if x["ce_mois"]]
     return render(request, "site_bsa/accueil.html", {
-        "page": page, "formations": prochaines, "photos": _photos(request.LANGUAGE_CODE)})
+        "page": page, "formations": prochaines, "photos": _photos(langue),
+        "act": act, "en_ce_moment": en_cours[:4]})
 
 
 def agenda(request):
@@ -38,3 +45,15 @@ def agenda(request):
         "a_venir": [f for f in formations if (f.date_fin or f.date_debut) >= aujourdhui],
         "passees": [f for f in reversed(formations) if (f.date_fin or f.date_debut) < aujourdhui][:10],
     })
+
+
+def activites(request):
+    from .context_processors import LIBELLES
+    langue = request.LANGUAGE_CODE[:2]
+    act = _activites(langue, LIBELLES.get(langue, LIBELLES["fr"]))
+    phases = []
+    for x in act["lignes"]:
+        if not phases or phases[-1][0] != x["phase"]:
+            phases.append((x["phase"], []))
+        phases[-1][1].append(x)
+    return render(request, "site_bsa/activites.html", {"act": act, "phases": phases})

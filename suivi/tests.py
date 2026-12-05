@@ -124,3 +124,32 @@ class AdminTests(TestCase):
                     "/admin/suivi/exigence/", "/admin/suivi/publiccible/", "/admin/suivi/canal/",
                     "/admin/site_bsa/page/", "/admin/site_bsa/formation/", "/fr/suivi/"]:
             self.assertEqual(self.client.get(url).status_code, 200, url)
+
+
+class ActivitesPubliquesTests(TestCase):
+    def test_page_et_accueil(self):
+        Action.objects.create(code="B01", phase="Phase 2 : Sensibilisation et promotion", titre="Présentations",
+                              statut="termine", mois="1,2")
+        Action.objects.create(code="B03", phase="Phase 2 : Sensibilisation et promotion", titre="Publications",
+                              titre_es="Publicaciones", statut="en_cours", mois="2,3,4,5")
+        Action.objects.create(code="D01", phase="Phase 3", titre="Interne", visible_site=False)
+        r = self.client.get("/fr/activites/")
+        self.assertContains(r, "Présentations")
+        self.assertContains(r, "Mois 2–5")
+        self.assertNotContains(r, "Interne")
+        self.assertContains(r, "50 %")
+        r = self.client.get("/es/activites/")
+        self.assertContains(r, "Publicaciones")
+        self.assertContains(r, "Fase 2")
+        r = self.client.get("/fr/")
+        self.assertContains(r, "Déroulement des activités")
+        self.assertContains(r, "Publications")
+        self.assertContains(r, "/fr/activites/")
+
+    def test_import_masque_c_d(self):
+        import tempfile
+        f = classeur(tempfile.mkdtemp(), lignes=[["C01", "Ajout", "Revue", "", "", "", "", "", ""],
+                                                 ["A01", "P1", "Diag", "", "", "", "", "", ""]])
+        importer_classeur(f)
+        self.assertFalse(Action.objects.get(code="C01").visible_site)
+        self.assertTrue(Action.objects.get(code="A01").visible_site)

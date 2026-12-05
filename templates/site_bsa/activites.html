@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ L.titre_activites }}{% endblock %}
+{% block og_title %}{{ L.titre_activites }}{% endblock %}
+{% block description %}{{ L.intro_activites }}{% endblock %}
+{% block og_description %}{{ L.intro_activites }}{% endblock %}
+{% block content %}
+<h1>{{ L.titre_activites }}</h1>
+<p>{{ L.intro_activites }}</p>
+{% include "site_bsa/_avancement.html" %}
+{% for phase, lignes in phases %}
+<h2>{{ phase }}</h2>
+<ul class="activites">{% for a in lignes %}{% include "site_bsa/_activite.html" %}{% endfor %}</ul>
+{% empty %}<p>{{ L.aucune }}</p>{% endfor %}
+{% endblock %}

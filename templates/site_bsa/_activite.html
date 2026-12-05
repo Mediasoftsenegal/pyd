@@ -1,0 +1,7 @@
+<li class="activite statut-{{ a.statut }}{% if a.ce_mois %} ce-mois{% endif %}">
+  <span class="pastille">{{ a.statut_libelle }}</span>
+  <div>
+    <h3{% if a.titre_fr_seul %} lang="fr"{% endif %}>{{ a.titre }}</h3>
+    <p>{{ a.mois }}{% if a.canal %} · {{ a.canal }}{% endif %}</p>
+  </div>
+</li>

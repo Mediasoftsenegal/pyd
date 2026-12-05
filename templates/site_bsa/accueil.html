@@ -11,6 +11,13 @@
 </figure>{% endfor %}
 </div>{% endif %}{% endblock %}
 {% block apres_contenu %}
+{% if act.total %}
+<h2>{{ L.titre_activites }}</h2>
+{% include "site_bsa/_avancement.html" %}
+{% if en_ce_moment %}<h3 class="sous-titre">{{ L.en_ce_moment }}</h3>
+<ul class="activites">{% for a in en_ce_moment %}{% include "site_bsa/_activite.html" %}{% endfor %}</ul>{% endif %}
+<p><a href="/{{ langue }}/activites/">{{ L.voir_activites }}</a></p>
+{% endif %}
 <h2>{{ L.prochaines }}</h2>
 {% if formations %}
 <ul class="cartes">{% for f in formations %}{% include "site_bsa/_carte_formation.html" %}{% endfor %}</ul>

@@ -19,6 +19,10 @@ class Action(models.Model):
     statut = models.CharField(max_length=20, choices=STATUTS, default="a_faire")
     remarque = models.CharField(max_length=255, blank=True)
     mois = models.CharField(max_length=100, blank=True, help_text="Mois planifiés, ex. 1,2,3 (sur 18)")
+    titre_es = models.CharField("titre (ES)", max_length=255, blank=True,
+                                help_text="Traduction affichée sur le site espagnol (sinon le titre français).")
+    visible_site = models.BooleanField("visible sur le site", default=True,
+                                       help_text="Afficher cette activité sur la page publique « Activités ».")
 
     class Meta:
         ordering = ["code"]

@@ -5,9 +5,9 @@ from .models import Action, Canal, Exigence, Indicateur, PublicCible
 
 @admin.register(Action)
 class ActionAdmin(admin.ModelAdmin):
-    list_display = ("code", "titre", "statut", "responsable", "mois")
-    list_editable = ("statut",)
-    list_filter = ("statut", "phase")
+    list_display = ("code", "titre", "statut", "visible_site", "responsable", "mois")
+    list_editable = ("statut", "visible_site")
+    list_filter = ("statut", "phase", "visible_site")
     search_fields = ("code", "titre")
 
 

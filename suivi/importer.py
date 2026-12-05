@@ -97,7 +97,11 @@ def _actions(ws):
             "mois": ",".join(mois),
         }
         statut = STATUT_ACTION.get(_txt(_get(row, cols, "Statut")).lower(), "a_faire")
-        obj, cree = Action.objects.get_or_create(code=code, defaults={**champs, "statut": statut})
+        # Visibilité publique fixée à la création seulement (modifiable ensuite dans l'admin) :
+        # les ajouts proposés (C..) et l'étape à confirmer (D..) restent internes.
+        visible = not code.upper().startswith(("C", "D"))
+        obj, cree = Action.objects.get_or_create(
+            code=code, defaults={**champs, "statut": statut, "visible_site": visible})
         if not cree:
             for k, v in champs.items():
                 setattr(obj, k, v)

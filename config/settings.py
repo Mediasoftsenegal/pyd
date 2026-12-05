@@ -50,6 +50,10 @@ CSRF_TRUSTED_ORIGINS = _env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 # (ex. https://bsa-aecid.org). Vide : on prend l'adresse de la requête.
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 
+# Mois 1 de la campagne (AAAA-MM). Sert à afficher « décembre 2026 » au lieu de « mois 1 ».
+# Vide : les activités sont repérées par leur numéro de mois (1 à 18).
+CAMPAGNE_DEBUT = os.environ.get("CAMPAGNE_DEBUT", "")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",

@@ -8,7 +8,7 @@
       <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 74rem) 100vw, 74rem">
       <img src="{% static 'img/accueil/'|add:p.fichier|add:'.jpg' %}" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.jpg' %} 1200w" sizes="(max-width: 74rem) 100vw, 74rem" alt="{{ p.legende }}, {{ p.commune }}" width="1200" height="675"{% if not forloop.first %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>
     </picture>
-    <figcaption>{{ p.legende }} · {{ p.commune }}</figcaption>
+    <figcaption>{% if p.url %}<a href="{{ p.url }}">{{ p.legende }} · {{ p.commune }} ›</a>{% else %}{{ p.legende }} · {{ p.commune }}{% endif %}</figcaption>
   </figure>{% endfor %}
   </div>
   <button class="carrousel-fleche precedente" type="button" aria-label="{{ L.precedente }}" data-dir="-1">‹</button>

@@ -141,3 +141,4 @@ main > .partage-icones{margin-top:1.75rem}
 .activite .partage-icones{gap:.35rem;margin-top:.4rem}
 .activite .ic{width:2.1rem;height:2.1rem}.activite .ic svg{width:1rem;height:1rem}
 .partage-icones .partage-aide{font-size:.85rem;color:var(--cuivre)}
+.diapo figcaption a{color:#fff;text-decoration:none;font-weight:600}.diapo figcaption a:hover,.diapo figcaption a:focus-visible{text-decoration:underline}

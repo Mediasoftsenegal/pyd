@@ -10,4 +10,4 @@ d=json.load(sys.stdin)
 for root,a in (d.get("users",{}).get("'"$(whoami)"'",{}).get("applications",{}) or {}).items():
     print(root, "|", a.get("domain"), a.get("app_uri"), "|", a.get("python_version"), "|", a.get("startup_file"), a.get("entry_point"), "|", a.get("app_status"))
 ' 2>&1 | head -20
-echo "== ~/bsa_aecid"; ls ~/bsa_aecid | head -40
+echo "== ~/bsa_aecid"; ls ~/bsa_aecid | tr "\n" " "; echo; echo "== processus"; ps -u "$(whoami)" -o pid,etime,args | grep -i -E "python|passenger" | grep -v grep | cut -c1-150

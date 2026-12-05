@@ -1,0 +1,7 @@
+Déposer ici les logos officiels (PNG, fond transparent, environ 200 px de haut) :
+  logo-aecid.png   logo-pyd.png   logo-cosef.png   logo-ancar.png
+Ils s'affichent automatiquement dans le pied de page de toutes les pages publiques.
+Utiliser uniquement les fichiers fournis par l'AECID et PyD (manuels de visibilité).
+
+En-tête (à côté du sélecteur FR/ES) :
+  logo-pyd-entete.png   logo-bsa.png

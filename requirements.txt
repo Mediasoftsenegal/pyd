@@ -1,0 +1,10 @@
+Django>=5.2,<6
+openpyxl>=3.1
+qrcode>=7.4
+whitenoise>=6.6
+# MySQL / MariaDB (cPanel) :
+PyMySQL>=1.1
+# PostgreSQL en production (optionnel) :
+# psycopg[binary]>=3.1
+# Serveur d'application en production :
+# gunicorn>=22  # serveur Linux (VPS) uniquement ; inutile sur cPanel

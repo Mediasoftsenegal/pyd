@@ -1,0 +1,51 @@
+name: Déployer sur cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      premiere_installation:
+        description: "Créer sous-domaine, base MySQL, .env et application Python (première fois)"
+        type: boolean
+        default: false
+
+concurrency: deploy-cpanel
+
+env:
+  # Hôte, port et utilisateur SSH : secrets du dépôt (CPANEL_HOST, CPANEL_PORT, CPANEL_USER).
+  SSH_HOST: ${{ secrets.CPANEL_HOST }}
+  SSH_PORT: ${{ secrets.CPANEL_PORT }}
+  SSH_USER: ${{ secrets.CPANEL_USER }}
+  APP: bsa_aecid
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt && python manage.py test
+
+  deployer:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clé SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.CPANEL_SSH_KEY }}" > ~/.ssh/id_pyd && chmod 600 ~/.ssh/id_pyd
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+      - name: Première installation
+        if: ${{ inputs.premiere_installation }}
+        run: ssh -i ~/.ssh/id_pyd -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'bash -s' < deploy/premiere_installation.sh
+      - name: Envoi du code
+        run: |
+          rsync -az --delete -e "ssh -i ~/.ssh/id_pyd -p $SSH_PORT" \
+            --exclude .git --exclude .github --exclude .env --exclude db.sqlite3 \
+            --exclude staticfiles --exclude tmp --exclude '*.log' --exclude .htaccess --exclude public \
+            ./ "$SSH_USER@$SSH_HOST:$APP/"
+      - name: Mise à jour
+        run: ssh -i ~/.ssh/id_pyd -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" 'bash -s' < deploy/mise_a_jour.sh

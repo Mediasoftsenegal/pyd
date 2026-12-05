@@ -1,0 +1,98 @@
+from urllib.parse import quote
+
+from django.conf import settings
+from django.contrib.staticfiles import finders
+from django.urls import translate_url
+from django.utils.translation import get_language
+
+from .models import Page
+
+# Libellés de l'interface. Le contenu éditorial, lui, se saisit dans l'administration.
+LIBELLES = {
+    "fr": {
+        "menu": "Menu",
+        "accueil": "Accueil",
+        "agenda": "Agenda",
+        "titre_agenda": "Agenda des formations",
+        "dp": " :",
+        "prochaines": "Prochaines formations et activités",
+        "voir_agenda": "Voir tout l'agenda",
+        "aucune": "Aucune activité programmée pour le moment.",
+        "passees": "Activités passées",
+        "lieu": "Lieu",
+        "public": "Public",
+        "inscription": "Inscription",
+        "partager": "Partager sur WhatsApp",
+        "copier": "Copier le lien",
+        "copie": "Lien copié",
+        "langue": "Langue",
+        "non_traduit": "Cette page n'est pas encore traduite en espagnol.",
+        "financement": "Projet cofinancé par l'Agence espagnole de coopération internationale pour le développement (AECID)",
+        "mise_en_oeuvre": "Mis en œuvre par Paz y Desarrollo (PyD), en partenariat avec le COSEF et l'ANCAR",
+        "avertissement": "Le contenu de ce site relève de la seule responsabilité de PyD et ne reflète pas nécessairement l'opinion de l'AECID.",
+        "du": "du", "au": "au",
+    },
+    "es": {
+        "menu": "Menú",
+        "accueil": "Inicio",
+        "agenda": "Agenda",
+        "titre_agenda": "Agenda de formaciones",
+        "dp": ":",
+        "prochaines": "Próximas formaciones y actividades",
+        "voir_agenda": "Ver toda la agenda",
+        "aucune": "No hay actividades programadas por el momento.",
+        "passees": "Actividades pasadas",
+        "lieu": "Lugar",
+        "public": "Público",
+        "inscription": "Inscripción",
+        "partager": "Compartir en WhatsApp",
+        "copier": "Copiar el enlace",
+        "copie": "Enlace copiado",
+        "langue": "Idioma",
+        "non_traduit": "Esta página todavía no está traducida al español; se muestra la versión francesa.",
+        "financement": "Proyecto cofinanciado por la Agencia Española de Cooperación Internacional para el Desarrollo (AECID)",
+        "mise_en_oeuvre": "Ejecutado por Paz y Desarrollo (PyD), en colaboración con el COSEF y la ANCAR",
+        "avertissement": "El contenido de este sitio es responsabilidad exclusiva de PyD y no refleja necesariamente la opinión de la AECID.",
+        "du": "del", "au": "al",
+    },
+}
+
+LOGOS_ENTETE = [
+    ("img/logo-pyd-entete.png", "Paz y Desarrollo"),
+    ("img/logo-bsa.png", "Brandstage Africa"),
+]
+
+LOGOS = [
+    ("img/logo-aecid.png", "AECID"),
+    ("img/logo-pyd.png", "Paz y Desarrollo"),
+    ("img/logo-cosef.png", "COSEF"),
+    ("img/logo-ancar.png", "ANCAR"),
+]
+
+
+def base_url(request):
+    return settings.SITE_URL or f"{request.scheme}://{request.get_host()}"
+
+
+def site(request):
+    langue = (get_language() or "fr")[:2]
+    if langue not in LIBELLES:
+        langue = "fr"
+    racine = base_url(request)
+    chemin = request.path
+    alternates = [
+        (code, racine + translate_url(chemin, code)) for code, _ in settings.LANGUAGES
+    ]
+    url_page = racine + chemin
+    return {
+        "L": LIBELLES[langue],
+        "langue": langue,
+        "langues": [(code, nom, translate_url(chemin, code)) for code, nom in settings.LANGUAGES],
+        "alternates": alternates,
+        "url_x_default": racine + translate_url(chemin, "fr"),
+        "url_canonique": url_page,
+        "url_whatsapp": "https://wa.me/?text=" + quote(url_page, safe=""),
+        "menu_pages": Page.objects.filter(publiee=True, dans_menu=True).exclude(slug="accueil"),
+        "logos_entete": [(c, n) for c, n in LOGOS_ENTETE if finders.find(c)],
+        "logos": [(chemin_logo, nom) for chemin_logo, nom in LOGOS if finders.find(chemin_logo)],
+    }

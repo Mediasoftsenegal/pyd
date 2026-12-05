@@ -1,0 +1,71 @@
+/* Feuille unique, sans police ni bibliothèque externe : pages légères pour connexions mobiles. */
+/* CHARTE PyD + Brandstage Africa : seul endroit où changer les couleurs.
+   --prune : violet Paz y Desarrollo (logo). --cuivre / --orange : dégradé du globe BSA. */
+:root{--prune:#631042;--prune-fonce:#4a0c31;--prune-clair:#f5ecf1;--cuivre:#852f19;--orange:#e9a067;
+--bleu:var(--prune);--bleu-clair:var(--prune-clair);--texte:#1b1a24;--gris:#5c5662;--bord:#e2d9de;--vert-wa:#1f8f4e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);line-height:1.6;background:#fff;font-size:1.0625rem}
+a{color:var(--bleu)}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+.wrap-large{max-width:68rem}
+/* En-tête */
+.entete{background:#fff;color:var(--texte);border-bottom:3px solid var(--orange)}
+.entete .wrap{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:3.75rem;padding-top:.4rem;padding-bottom:.4rem}
+.marque{color:#fff;text-decoration:none;font-weight:700;letter-spacing:.02em;display:flex;gap:.6rem;align-items:center}
+.marque{color:var(--prune)}
+.marque img{height:2rem;width:auto}
+.marque img+img{height:2.6rem;padding-left:.6rem;border-left:1px solid var(--bord)}
+.marque{min-width:0;flex-shrink:1}
+@media (max-width:600px){.marque img{height:1.3rem}.marque img+img{height:2.1rem;padding-left:.45rem}.marque{gap:.45rem}.langues a{min-width:2.4rem;padding:.3rem .45rem;font-size:.85rem}}
+@media (max-width:360px){.marque img{height:1.05rem}.marque img+img{height:1.8rem}}
+.langues{display:flex;gap:.25rem}
+.langues a{color:var(--prune);text-decoration:none;font-weight:600;font-size:.9rem;padding:.35rem .6rem;border:1px solid var(--prune);border-radius:999px;min-width:2.75rem;text-align:center}
+.langues a[aria-current="true"]{background:var(--prune);color:#fff}
+.nav{background:var(--prune)}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.nav a{display:block;padding:.6rem 0;text-decoration:none;font-weight:600;font-size:.95rem;color:#fff}
+.nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:.45em}
+/* Contenu */
+main{padding:1.25rem 0 2rem}
+h1{font-size:1.6rem;line-height:1.25;margin:.25rem 0 1rem;color:var(--bleu)}
+h2{font-size:1.2rem;margin:1.75rem 0 .75rem;color:var(--cuivre)}
+.avis{background:#fff7e0;border-left:4px solid #e0a800;padding:.6rem .8rem;font-size:.92rem}
+.partage{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 0}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1rem;border-radius:.5rem;font-weight:600;text-decoration:none;border:1px solid var(--bord);background:#fff;color:var(--texte);font-size:.95rem;cursor:pointer;min-height:2.75rem}
+.btn-wa{background:var(--vert-wa);border-color:var(--vert-wa);color:#fff}
+.btn svg{width:1.15rem;height:1.15rem;fill:currentColor}
+/* Agenda */
+.cartes{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.carte{border:1px solid var(--bord);border-radius:.6rem;padding:.8rem 1rem;display:grid;grid-template-columns:4.25rem 1fr;gap:.85rem;align-items:start}
+.date{background:linear-gradient(160deg,var(--orange),var(--cuivre));color:#fff;border-radius:.45rem;text-align:center;padding:.35rem 0;line-height:1.15}
+.date b{display:block;font-size:1.45rem}
+.date span{font-size:.78rem;text-transform:uppercase}
+.carte h3{margin:0 0 .2rem;font-size:1.05rem}
+.carte p{margin:0;font-size:.92rem;color:var(--gris)}
+.passee{opacity:.7}
+/* Pied de page AECID / PyD */
+.pied{border-top:4px solid var(--prune);background:var(--prune-clair);font-size:.88rem;color:var(--gris);padding:1.25rem 0 1.5rem}
+.pied strong{color:var(--texte)}
+.logos{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:.25rem 0 .75rem}
+.logos{gap:1.25rem 1.5rem}
+.logos img{height:2.75rem;width:auto;max-width:42vw;object-fit:contain;background:#fff;border-radius:.35rem;padding:.3rem .45rem}
+.pied p{margin:.3rem 0}
+/* Suivi (staff) */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem}
+.kpi{border:1px solid var(--bord);border-radius:.5rem;padding:.55rem .75rem;font-size:.88rem;color:var(--gris)}
+.kpi b{display:block;font-size:1.5rem;color:var(--texte)}
+.table-defile{overflow-x:auto;margin:.5rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--bord);padding:.4rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--bleu);color:#fff;font-weight:600}
+.messages{list-style:none;padding:0}
+.messages li{padding:.6rem .8rem;border-radius:.4rem;margin-bottom:.5rem}
+.messages .success{background:#e6f4ea}
+.messages .error{background:#fde8e8}
+.qr{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.qr img{width:9rem;height:9rem;border:1px solid var(--bord)}
+form.inline{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+select,input,button{font:inherit}
+
+html,body{overflow-x:hidden}

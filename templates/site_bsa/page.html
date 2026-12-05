@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ page.titre }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block og_title %}{{ page.titre }}{% endblock %}
+{% block og_description %}{{ page.description }}{% endblock %}
+{% block content %}
+{% if langue == 'es' and not page.traduite %}<p class="avis" lang="es">{{ L.non_traduit }}</p>{% endif %}
+<h1>{{ page.titre }}</h1>
+<div{% if langue == 'es' and not page.contenu_es %} lang="fr"{% endif %}>{{ page.contenu|linebreaks }}</div>
+{% block apres_contenu %}{% endblock %}
+{% endblock %}

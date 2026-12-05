@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord de suivi{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block wrap %}wrap-large{% endblock %}{% block wrap2 %}wrap-large{% endblock %}{% block wrap3 %}wrap-large{% endblock %}
+{% block nav %}<nav class="nav"><div class="wrap wrap-large"><ul><li><a href="/fr/">Site public</a></li><li><a href="/admin/">Administration</a></li><li><a href="/admin/site_bsa/formation/">Dates de formation</a></li></ul></div></nav>{% endblock %}
+{% block partage %}{% endblock %}
+{% block content %}
+<h1>Tableau de bord de suivi</h1>
+{% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+
+<h2>Actions</h2>
+<div class="kpis">
+  <div class="kpi">Total<b>{{ total }}</b></div>
+  <div class="kpi">Terminées<b>{{ termines }}</b></div>
+  <div class="kpi">En cours<b>{{ en_cours }}</b></div>
+  <div class="kpi">Bloquées<b>{{ bloquees }}</b></div>
+  <div class="kpi">Avancement<b>{{ taux_avancement }} %</b></div>
+</div>
+
+<h2>Indicateurs</h2>
+<div class="kpis">{% for libelle, n in stats_indicateurs %}<div class="kpi">{{ libelle }}<b>{{ n }}</b></div>{% endfor %}</div>
+
+<h2>Conformité</h2>
+<div class="kpis">
+  <div class="kpi">Exigences<b>{{ exig_total }}</b></div>
+  <div class="kpi">Conformes<b>{{ exig_ok }}</b></div>
+  <div class="kpi">Non conformes<b>{{ exig_ko }}</b></div>
+</div>
+
+<h2>Actions prévues au mois {{ mois }} (sur 18)</h2>
+<form method="get" class="inline">
+  <label for="mois">Mois</label>
+  <select id="mois" name="mois" onchange="this.form.submit()">{% for m in liste_mois %}<option value="{{ m }}"{% if m == mois %} selected{% endif %}>{{ m }}</option>{% endfor %}</select>
+  <noscript><button type="submit">Afficher</button></noscript>
+</form>
+<div class="table-defile"><table>
+  <tr><th>Code</th><th>Action</th><th>Langue</th><th>Responsable</th><th>Statut</th></tr>
+  {% for a in actions_mois %}
+  <tr><td>{{ a.code }}</td><td>{{ a.titre }}</td><td>{{ a.langue }}</td><td>{{ a.responsable }}</td><td>{{ a.get_statut_display }}</td></tr>
+  {% empty %}
+  <tr><td colspan="5">Aucune action prévue ce mois.</td></tr>
+  {% endfor %}
+</table></div>
+
+{% if actions_sans_mois %}
+<h2>Actions sans mois planifié ({{ actions_sans_mois|length }})</h2>
+<div class="table-defile"><table>
+  <tr><th>Code</th><th>Action</th><th>Remarque</th></tr>
+  {% for a in actions_sans_mois %}<tr><td>{{ a.code }}</td><td>{{ a.titre }}</td><td>{{ a.remarque }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+<h2>Indicateurs</h2>
+<div class="table-defile"><table>
+  <tr><th>Code</th><th>Indicateur</th><th>Cible</th><th>Réalisé</th><th>Statut</th></tr>
+  {% for i in indicateurs %}
+  <tr><td>{{ i.code }}</td><td>{{ i.libelle }}</td><td>{{ i.cible|default_if_none:"" }}</td><td>{{ i.realise|default_if_none:"" }}</td><td>{{ i.statut }}</td></tr>
+  {% endfor %}
+</table></div>
+
+<h2>QR code des supports imprimés</h2>
+<div class="qr">
+  <img src="{% url 'qr_svg' %}" alt="QR code vers le site BSA AECID">
+  <div>
+    <p>Pointe vers <code>{{ url_qr }}</code>, qui compte le scan puis ouvre la version française (sélecteur FR / ES en haut de page).</p>
+    <p>Scans : <strong>{{ scans_total }}</strong> au total, <strong>{{ scans_mois }}</strong> ce mois-ci (indicateur « Scans du QR code »).</p>
+    <p><a class="btn" href="{% url 'qr_svg' %}?telecharger=1">Télécharger le QR (SVG)</a>
+       <a class="btn" href="{% url 'qr_svg' %}?s=affiche&amp;telecharger=1">Version « affiche »</a></p>
+  </div>
+</div>
+
+<h2>Importer le tableau Excel</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Importer</button>
+</form>
+<p style="font-size:.9rem;color:#5b6670">Les cibles, réalisés et le calendrier sont repris du classeur. Les statuts déjà modifiés ici ne sont pas écrasés.</p>
+{% endblock %}

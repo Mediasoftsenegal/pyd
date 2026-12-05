@@ -1,0 +1,45 @@
+from django.contrib import admin
+
+from .models import Action, Canal, Exigence, Indicateur, PublicCible
+
+
+@admin.register(Action)
+class ActionAdmin(admin.ModelAdmin):
+    list_display = ("code", "titre", "statut", "responsable", "mois")
+    list_editable = ("statut",)
+    list_filter = ("statut", "phase")
+    search_fields = ("code", "titre")
+
+
+@admin.register(Indicateur)
+class IndicateurAdmin(admin.ModelAdmin):
+    list_display = ("code", "libelle", "cible", "realise")
+    list_editable = ("cible", "realise")
+    search_fields = ("code", "libelle")
+
+
+@admin.register(Exigence)
+class ExigenceAdmin(admin.ModelAdmin):
+    list_display = ("libelle", "statut", "responsable")
+    list_editable = ("statut",)
+    list_filter = ("statut",)
+
+
+@admin.register(PublicCible)
+class PublicCibleAdmin(admin.ModelAdmin):
+    list_display = ("nom", "type", "langue", "canal_principal")
+
+
+@admin.register(Canal)
+class CanalAdmin(admin.ModelAdmin):
+    list_display = ("nom", "langue", "frequence", "statut")
+
+
+from .models import ScanQR  # noqa: E402
+
+
+@admin.register(ScanQR)
+class ScanQRAdmin(admin.ModelAdmin):
+    list_display = ("horodatage", "source")
+    list_filter = ("source",)
+    date_hierarchy = "horodatage"

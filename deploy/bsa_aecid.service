@@ -1,0 +1,17 @@
+# systemd : /etc/systemd/system/bsa_aecid.service
+# sudo systemctl enable --now bsa_aecid
+[Unit]
+Description=BSA AECID (Django / gunicorn)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/bsa_aecid
+EnvironmentFile=/srv/bsa_aecid/.env
+ExecStart=/srv/bsa_aecid/.venv/bin/gunicorn config.wsgi --workers 3 --bind unix:/run/bsa_aecid/bsa_aecid.sock
+RuntimeDirectory=bsa_aecid
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+<li class="carte{% if not f.a_venir %} passee{% endif %}">
+  <div class="date"><b>{{ f.date_debut|date:"d" }}</b><span>{{ f.date_debut|date:"M Y" }}</span></div>
+  <div>
+    <h3>{{ f.titre }}</h3>
+    <p>{% if f.date_fin and f.date_fin != f.date_debut %}{{ L.du }} {{ f.date_debut|date:"j F" }} {{ L.au }} {{ f.date_fin|date:"j F Y" }} · {% endif %}{{ L.lieu }}{{ L.dp }} {{ f.lieu }} ({{ f.commune }})</p>
+    {% if f.public %}<p>{{ L.public }}{{ L.dp }} {{ f.public }}</p>{% endif %}
+    {% if f.inscription and f.a_venir %}<p>{{ L.inscription }}{{ L.dp }} {{ f.inscription }}</p>{% endif %}
+  </div>
+</li>

@@ -1,0 +1,8 @@
+{% extends "site_bsa/page.html" %}
+{% block apres_contenu %}
+<h2>{{ L.prochaines }}</h2>
+{% if formations %}
+<ul class="cartes">{% for f in formations %}{% include "site_bsa/_carte_formation.html" %}{% endfor %}</ul>
+<p><a href="/{{ langue }}/agenda/">{{ L.voir_agenda }}</a></p>
+{% else %}<p>{{ L.aucune }}</p>{% endif %}
+{% endblock %}

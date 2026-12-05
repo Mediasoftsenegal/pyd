@@ -1,0 +1,115 @@
+from pathlib import Path
+
+import openpyxl
+from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase
+
+from .importer import ClasseurInvalide, importer_classeur
+from .models import Action, Indicateur, ScanQR
+
+
+def classeur(tmp, actions_entetes=None, lignes=None):
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Actions"
+    ws.append(actions_entetes or ["ID", "Phase", "Action", "Public cible", "Langue", "Responsable",
+                                  "Canal / support", "Statut", "Remarque", *range(1, 19)])
+    for l in lignes or []:
+        ws.append(l)
+    wi = wb.create_sheet("Indicateurs")
+    wi.append(["ID", "Objectif", "Indicateur", "Public", "Langue", "Source de vérification",
+               "Référence (initiale)", "Cible", "Réalisé"])
+    wi.append(["I01", "Obj 1", "Portée", "Grand public", "FR", "Stats", None, 1000, "250"])
+    wc = wb.create_sheet("Conformité")
+    wc.append(["Exigence", "Source dans le plan", "Statut", "Responsable", "Remarque"])
+    wc.append(["Visibilité AECID", "§03", "Conforme", "", ""])
+    wp = wb.create_sheet("Publics et canaux")
+    wp.append(["Public", "Type", "Langue", "Message", "Canal principal"])
+    wp.append(["Jeunes", "Direct", "FR", "Msg", "WhatsApp"])
+    wp.append([None])
+    wp.append(["Canal", "Langue", "Fréquence", "Statut", "Remarque"])
+    wp.append(["Facebook", "FR", "Mensuelle", "Prévu", ""])
+    chemin = Path(tmp) / "t.xlsx"
+    wb.save(chemin)
+    return chemin
+
+
+class ImportTests(TestCase):
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.mkdtemp()
+
+    def test_import_et_mois(self):
+        mois = [None] * 18
+        mois[1] = "■"
+        mois[13] = "x"
+        f = classeur(self.tmp, lignes=[["B05", "Phase 2", "Communiqués", "", "FR", "", "", "En cours", "", *mois],
+                                       ["D01", "Étape 3", "Sans mois", "", "", "", "", "", ""]])
+        r = importer_classeur(f)
+        self.assertEqual(r, {"actions": 2, "indicateurs": 1, "exigences": 1, "publics": 1, "canaux": 1})
+        self.assertEqual(Action.objects.get(code="B05").mois_liste(), [2, 14])
+        self.assertEqual(Action.objects.get(code="B05").statut, "en_cours")
+        self.assertEqual(Action.objects.get(code="D01").mois, "")
+        self.assertEqual(Indicateur.objects.get(code="I01").taux(), 25)
+
+    def test_colonne_inseree(self):
+        """Une colonne ajoutée dans le classeur ne décale pas l'import."""
+        entetes = ["ID", "Phase", "Action", "Priorité", "Public cible", "Langue", "Responsable",
+                   "Canal / support", "Statut", "Remarque", *range(1, 19)]
+        mois = [None] * 18
+        mois[0] = "■"
+        f = classeur(self.tmp, entetes, [["A01", "P1", "Diagnostic", "Haute", "", "FR", "", "", "", "", *mois]])
+        importer_classeur(f)
+        a = Action.objects.get(code="A01")
+        self.assertEqual((a.titre, a.langue, a.mois), ("Diagnostic", "FR", "1"))
+
+    def test_statut_non_ecrase(self):
+        f = classeur(self.tmp, lignes=[["A01", "P1", "Diag", "", "", "", "", "À faire", ""]])
+        importer_classeur(f)
+        Action.objects.filter(code="A01").update(statut="termine")
+        importer_classeur(f)
+        self.assertEqual(Action.objects.get(code="A01").statut, "termine")
+
+    def test_colonne_manquante(self):
+        f = classeur(self.tmp, ["Code", "Phase"], [["A01", "P1"]])
+        with self.assertRaises(ClasseurInvalide):
+            importer_classeur(f)
+        self.assertEqual(Action.objects.count(), 0)
+
+
+class VuesTests(TestCase):
+    def test_pages_publiques(self):
+        for url in ["/fr/", "/es/", "/fr/projet/", "/es/projet/", "/fr/agenda/", "/es/agenda/"]:
+            r = self.client.get(url)
+            self.assertEqual(r.status_code, 200, url)
+            self.assertContains(r, 'hreflang="es"')
+            self.assertContains(r, "wa.me")
+            self.assertContains(r, "AECID")
+        self.assertContains(self.client.get("/es/"), "Compartir en WhatsApp")
+        self.assertContains(self.client.get("/es/"), 'lang="es"')
+
+    def test_racine_vers_fr(self):
+        r = self.client.get("/", HTTP_ACCEPT_LANGUAGE="es")
+        self.assertRedirects(r, "/fr/", fetch_redirect_response=False)
+
+    def test_scan_qr(self):
+        r = self.client.get("/q/?s=affiche")
+        self.assertRedirects(r, "/fr/", fetch_redirect_response=False)
+        self.assertEqual(ScanQR.objects.get().source, "affiche")
+
+    def test_suivi_reserve_staff(self):
+        self.assertEqual(self.client.get("/fr/suivi/").status_code, 302)
+        self.assertEqual(self.client.get("/fr/suivi/qr.svg").status_code, 302)
+        User.objects.create_user("staff", password="x", is_staff=True)
+        self.client.login(username="staff", password="x")
+        self.assertEqual(self.client.get("/fr/suivi/").status_code, 200)
+        r = self.client.get("/fr/suivi/qr.svg")
+        self.assertEqual(r["Content-Type"], "image/svg+xml")
+
+    def test_import_web_fichier_invalide(self):
+        User.objects.create_user("staff", password="x", is_staff=True)
+        self.client.login(username="staff", password="x")
+        f = SimpleUploadedFile("t.xlsx", b"pas un classeur")
+        r = self.client.post("/fr/suivi/", {"fichier": f}, follow=True)
+        self.assertContains(r, "Import annulé")

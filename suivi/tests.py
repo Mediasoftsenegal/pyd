@@ -182,7 +182,7 @@ class ComptesRendusTests(TestCase):
         from site_bsa.views import _photos
         d = _photos("fr")
         self.assertEqual(len(d), 7)
-        # 2 photos Niaguis (plus récente), 2 Coubalan, puis 2 photos fixes
-        self.assertEqual([x["commune"] for x in d[:4]], ["Niaguis", "Niaguis", "Coubalan", "Coubalan"])
-        self.assertTrue(d[0]["url"].endswith("/comptes-rendus/niaguis-2026-12-05/"))
+        # 2 photos par activité, de la plus récente à la plus ancienne
+        self.assertEqual([x["commune"] for x in d[:4]], ["Fanda", "Fanda", "Niaguis", "Niaguis"])
+        self.assertTrue(d[0]["url"].endswith("/comptes-rendus/fanda-cfp-2026-12-08/"))
         self.assertEqual(len({x["fichier"] for x in d}), 7)

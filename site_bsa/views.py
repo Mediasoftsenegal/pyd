@@ -13,6 +13,7 @@ def page_detail(request, slug):
 # Photos de la page d'accueil (static/img/accueil/<fichier>.webp/.jpg, + variante -640).
 # Uniquement des vues larges, sans visage reconnaissable en gros plan.
 PHOTOS_ACCUEIL = [
+    ("niaguis-parcours-resultat", "8 décembre 2026", "Présentation du parcours du Résultat 3", "Presentación del recorrido del Resultado 3"),
     ("niaguis-salle", "Niaguis", "Séance de travail avec les jeunes", "Sesión de trabajo con los jóvenes"),
     ("coubalan-atelier-plein-air", "Coubalan", "Atelier en plein air avec les jeunes", "Taller al aire libre con los jóvenes"),
     ("coubalan-travaux-de-groupe", "Coubalan", "Travaux de groupe", "Trabajo en grupo"),
@@ -24,13 +25,13 @@ PHOTOS_ACCUEIL = [
 ]
 
 
-NB_DIAPOS = 6
+NB_DIAPOS = 7
 PHOTOS_PAR_ACTIVITE = 2
 NB_ACTIVITES_CARROUSEL = 3
 
 
 def _photos(langue):
-    """Carrousel de l'accueil : 6 diapositives.
+    """Carrousel de l'accueil : 7 diapositives.
     D'abord 2 photos par compte rendu, en partant des activités les plus récentes (3 au plus) ;
     s'il y a moins de 3 activités, on complète avec les photos fixes de PHOTOS_ACCUEIL."""
     es = langue.startswith("es")

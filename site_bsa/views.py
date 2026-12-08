@@ -13,7 +13,7 @@ def page_detail(request, slug):
 # Photos de la page d'accueil (static/img/accueil/<fichier>.webp/.jpg, + variante -640).
 # Uniquement des vues larges, sans visage reconnaissable en gros plan.
 PHOTOS_ACCUEIL = [
-    ("fanda-parcours-resultat", "Fanda", "Présentation du parcours du Résultat 3", "Presentación del recorrido del Resultado 3"),
+    ("niaguis-rencontre-parcours-resultat", "Niaguis", "Présentation du parcours du Résultat 3", "Presentación del recorrido del Resultado 3"),
     ("niaguis-salle", "Niaguis", "Séance de travail avec les jeunes", "Sesión de trabajo con los jóvenes"),
     ("coubalan-atelier-plein-air", "Coubalan", "Atelier en plein air avec les jeunes", "Taller al aire libre con los jóvenes"),
     ("coubalan-travaux-de-groupe", "Coubalan", "Travaux de groupe", "Trabajo en grupo"),

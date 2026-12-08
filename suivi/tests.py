@@ -162,7 +162,7 @@ class ComptesRendusTests(TestCase):
             self.assertEqual(r.status_code, 200)
             self.assertContains(r, 'class="galerie"')
         self.assertContains(self.client.get("/fr/activites/"), "/fr/comptes-rendus/niaguis-2026-12-05/")
-        self.assertContains(self.client.get("/fr/"), "/fr/comptes-rendus/coubalan-2026-11-18/")
+        self.assertContains(self.client.get("/fr/"), "/fr/comptes-rendus/niaguis-2026-12-05/")
         self.assertContains(self.client.get("/es/comptes-rendus/niaguis-2026-12-05/"), "habilidades para la vida")
 
     def test_admin_compte_rendu(self):
@@ -183,6 +183,6 @@ class ComptesRendusTests(TestCase):
         d = _photos("fr")
         self.assertEqual(len(d), 7)
         # 2 photos par activité, de la plus récente à la plus ancienne
-        self.assertEqual([x["commune"] for x in d[:4]], ["Fanda", "Fanda", "Niaguis", "Niaguis"])
-        self.assertTrue(d[0]["url"].endswith("/comptes-rendus/fanda-cfp-2026-12-08/"))
+        self.assertEqual([x["commune"] for x in d[:4]], ["Niaguis", "Niaguis", "Fanda", "Fanda"])
+        self.assertTrue(d[0]["url"].endswith("/comptes-rendus/niaguis-rencontre-2026-12-08/"))
         self.assertEqual(len({x["fichier"] for x in d}), 7)

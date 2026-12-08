@@ -106,7 +106,7 @@ class CompteRendu(models.Model):
     publie = models.BooleanField("publié", default=True)
 
     class Meta:
-        ordering = ["-date"]
+        ordering = ["-date", "-id"]
         verbose_name = "compte rendu d'activité"
         verbose_name_plural = "comptes rendus d'activité"
 

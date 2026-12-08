@@ -183,6 +183,6 @@ class ComptesRendusTests(TestCase):
         d = _photos("fr")
         self.assertEqual(len(d), 7)
         # 2 photos par activité, de la plus récente à la plus ancienne
-        self.assertEqual([x["commune"] for x in d[:4]], ["Niaguis", "Niaguis", "Fanda", "Fanda"])
-        self.assertTrue(d[0]["url"].endswith("/comptes-rendus/niaguis-rencontre-2026-12-08/"))
+        self.assertEqual([x["commune"] for x in d[:4]], ["Fanda", "Fanda", "Niaguis", "Niaguis"])
+        self.assertTrue(d[0]["url"].endswith("/comptes-rendus/fanda-cfp-2026-12-08/"))
         self.assertEqual(len({x["fichier"] for x in d}), 7)

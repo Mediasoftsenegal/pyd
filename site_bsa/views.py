@@ -1,7 +1,6 @@
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
-from . import legal
 from .activites import activites as _activites
 from .models import CompteRendu, Formation, Page
 
@@ -97,4 +96,4 @@ def compte_rendu(request, slug):
 def legale(request, doc):
     """Politique de confidentialité et conditions générales, rédigées dans chaque langue."""
     langue = "es" if request.LANGUAGE_CODE[:2] == "es" else "fr"
-    return render(request, f"site_bsa/legal/{doc}_{langue}.html", {"doc": doc, "legal": legal.infos()})
+    return render(request, f"site_bsa/legal/{doc}_{langue}.html", {"doc": doc, "maj": "10/12/2026"})

@@ -197,18 +197,10 @@ class PagesLegalesTests(TestCase):
             r = self.client.get(url)
             self.assertEqual(r.status_code, 200, url)
             self.assertContains(r, texte)
-            self.assertContains(r, 'class="a-completer"')
+            self.assertNotContains(r, "compléter")
         accueil = self.client.get("/es/")
         self.assertContains(accueil, 'href="/es/confidentialite/"')
         self.assertContains(accueil, 'href="/es/conditions-generales/"')
-
-    def test_valeur_renseignee_par_variable(self):
-        import os
-        from unittest import mock
-        with mock.patch.dict(os.environ, {"LEGAL_EMAIL": "contact@exemple.sn"}):
-            r = self.client.get("/fr/confidentialite/")
-        self.assertContains(r, "contact@exemple.sn")
-        self.assertNotContains(r, "adresse e-mail de contact")
 
     def test_aucun_cookie_pour_le_public(self):
         for url in ["/fr/", "/fr/confidentialite/", "/es/activites/"]:

@@ -5,6 +5,7 @@ from django.http import HttpResponsePermanentRedirect, JsonResponse
 from django.templatetags.static import static
 from django.views.generic import RedirectView
 
+from site_bsa import referencement
 from suivi.views import scan_qr
 
 admin.site.site_header = "BSA AECID : administration"
@@ -43,6 +44,8 @@ urlpatterns = [
     # Les navigateurs et robots demandent /favicon.ico à la racine, même sans balise <link>.
     path("favicon.ico", favicon),
     path("site.webmanifest", manifeste, name="manifeste"),
+    path("sitemap.xml", referencement.sitemap, name="sitemap"),
+    path("robots.txt", referencement.robots, name="robots"),
 ]
 
 # Préfixes /fr/ et /es/ pour toutes les pages publiques et le suivi.

@@ -3,17 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}BSA AECID{% endblock %} · BSA AECID</title>
-<meta name="description" content="{% block description %}{% endblock %}">
+<title>{% block title %}{{ L.titre_site }}{% endblock %} · {{ L.nom_site }}</title>
+<meta name="description" content="{% block description %}{{ L.description_site }}{% endblock %}">
 <link rel="canonical" href="{{ url_canonique }}">
 {% for code, url in alternates %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ url_x_default }}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="BSA AECID">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:site_name" content="{{ L.nom_site }}">
 <meta property="og:locale" content="{% if langue == 'es' %}es_ES{% else %}fr_SN{% endif %}">
-<meta property="og:title" content="{% block og_title %}BSA AECID{% endblock %}">
-<meta property="og:description" content="{% block og_description %}{% endblock %}">
+<meta property="og:locale:alternate" content="{% if langue == 'es' %}fr_SN{% else %}es_ES{% endif %}">
+<meta property="og:title" content="{% block og_title %}{{ L.titre_site }}{% endblock %}">
+<meta property="og:description" content="{% block og_description %}{{ L.description_site }}{% endblock %}">
 <meta property="og:url" content="{{ url_canonique }}">
+{% block og_image %}<meta property="og:image" content="{{ racine }}{% static 'img/og/apercu-'|add:langue|add:'.jpg' %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ L.apercu_alt }}">{% endblock %}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#631042">
 <link rel="stylesheet" href="{% static 'css/site.css' %}">
 {% block head %}{% endblock %}
@@ -53,6 +59,16 @@
     <nav class="liens-legaux" aria-label="{{ L.liens_legaux }}"><a href="/{{ langue }}/confidentialite/"{% if doc == 'confidentialite' %} aria-current="page"{% endif %}>{{ L.confidentialite }}</a><a href="/{{ langue }}/conditions-generales/"{% if doc == 'conditions' %} aria-current="page"{% endif %}>{{ L.conditions }}</a></nav>
   </div>
 </footer>
+<div class="bandeau-cookies" id="bandeau-cookies" role="region" aria-label="{{ L.cookies_titre }}" hidden>
+  <p>{{ L.cookies_texte }} <a href="/{{ langue }}/confidentialite/#cookies">{{ L.en_savoir_plus }}</a></p>
+  <button type="button" class="btn" data-fermer-cookies>{{ L.compris }}</button>
+</div>
+<script>
+(function(){var b=document.getElementById('bandeau-cookies'),k='bsa-info-cookies';
+ try{if(localStorage.getItem(k))return;}catch(e){return;}
+ b.hidden=false;b.querySelector('[data-fermer-cookies]').addEventListener('click',function(){b.hidden=true;try{localStorage.setItem(k,'1');}catch(e){}});
+})();
+</script>
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('.ic-ig,.ic-lien');if(!b)return;
  var u=b.dataset.url,aide=b.parentNode.querySelector('.partage-aide');

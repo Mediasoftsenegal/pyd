@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ page.titre }}{% endblock %}
-{% block description %}{{ page.description }}{% endblock %}
+{% block description %}{{ page.description|default:L.description_site }}{% endblock %}
 {% block og_title %}{{ page.titre }}{% endblock %}
-{% block og_description %}{{ page.description }}{% endblock %}
+{% block og_description %}{{ page.description|default:L.description_site }}{% endblock %}
 {% block bande %}{% include "site_bsa/_banniere.html" with titre=page.titre fil=page.titre %}{% endblock %}
 {% block content %}
 {% if langue == 'es' and not page.traduite %}<p class="avis" lang="es">{{ L.non_traduit }}</p>{% endif %}

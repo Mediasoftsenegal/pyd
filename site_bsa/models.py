@@ -122,6 +122,11 @@ class CompteRendu(models.Model):
         return self.resume_es if _es() and self.resume_es else self.resume_fr
 
     @property
+    def resume_meta(self):
+        """Résumé sur une ligne pour les balises description (les retours à la ligne sont retirés)."""
+        return " ".join(self.resume.split())
+
+    @property
     def couverture(self):
         return self.photos.first()
 

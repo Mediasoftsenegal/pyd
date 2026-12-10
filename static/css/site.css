@@ -151,3 +151,10 @@ main > .partage-icones{margin-top:1.75rem}
 .legal li{margin:.25rem 0}
 .legal table{margin:.5rem 0 1rem}
 .legal .maj{color:var(--gris);font-size:.92rem}
+
+/* Bandeau d'information cookies (aucun cookie : mémorisé dans le navigateur, localStorage) */
+.bandeau-cookies{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:50;max-width:44rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.8rem 1rem;background:#fff;border:1px solid var(--bord);border-top:4px solid var(--prune);border-radius:.6rem;box-shadow:0 6px 24px rgba(27,26,36,.18);font-size:.92rem}
+.bandeau-cookies[hidden]{display:none}
+.bandeau-cookies p{margin:0;flex:1 1 18rem}
+.bandeau-cookies a{color:var(--prune);font-weight:600}
+.bandeau-cookies .btn{background:var(--prune);color:#fff;border-color:var(--prune)}

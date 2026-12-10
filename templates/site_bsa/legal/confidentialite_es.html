@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ L.confidentialite }}{% endblock %}
 {% block og_title %}{{ L.confidentialite }}{% endblock %}
-{% block description %}Cómo trata los datos personales el sitio del proyecto PyD / AECID, de conformidad con la ley senegalesa n.º 2008-12.{% endblock %}
-{% block og_description %}Cómo trata los datos personales el sitio del proyecto PyD / AECID, de conformidad con la ley senegalesa n.º 2008-12.{% endblock %}
+{% block description %}{{ L.desc_confidentialite }}{% endblock %}
+{% block og_description %}{{ L.desc_confidentialite }}{% endblock %}
 {% block bande %}{% include "site_bsa/_banniere.html" with titre=L.confidentialite fil=L.confidentialite %}{% endblock %}
 {% block partage %}{% endblock %}
 {% block content %}
@@ -34,8 +34,8 @@
 </table></div>
 <p>Los rostros de los participantes aparecen difuminados en las fotos publicadas. Cualquier persona que se reconozca en una foto puede pedir su retirada al equipo del proyecto (Brand Stage Africa o Paz y Desarrollo); la foto se retirará lo antes posible.</p>
 
-<h2>4. Cookies</h2>
-<p>Durante una simple visita, <strong>el sitio no instala ninguna cookie</strong> en su dispositivo. Por ello no es necesario ningún aviso de consentimiento.</p>
+<h2 id="cookies">4. Cookies</h2>
+<p>Durante una simple visita, <strong>el sitio no instala ninguna cookie</strong> en su dispositivo. Por ello no se necesita consentimiento: el aviso que aparece en la primera visita es solo informativo. Al hacer clic en «Entendido», esa elección se guarda en el almacenamiento local de su navegador (localStorage, clave <code>bsa-info-cookies</code>), no en una cookie. Nunca se envía al servidor, y puede borrarla junto con los datos de navegación.</p>
 <p>Solo los miembros del equipo que inician sesión en el área reservada reciben dos cookies estrictamente necesarias:</p>
 <ul>
 <li><code>sessionid</code>: mantener la sesión iniciada (se elimina al cerrar la sesión; duración máxima: 2 semanas);</li>

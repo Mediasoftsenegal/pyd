@@ -21,6 +21,11 @@
 <meta property="og:image:alt" content="{{ L.apercu_alt }}">{% endblock %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#631042">
+<link rel="icon" href="{% static 'img/favicon/favicon.ico' %}" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon/favicon-32.png' %}">
+<link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon/favicon-16.png' %}">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/favicon/apple-touch-icon.png' %}">
+<link rel="manifest" href="/site.webmanifest?l={{ langue }}">
 <link rel="stylesheet" href="{% static 'css/site.css' %}">
 {% block head %}{% endblock %}
 </head>

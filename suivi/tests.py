@@ -240,3 +240,49 @@ class MetaEtBandeauTests(TestCase):
         self.assertContains(r, "Entendido")
         self.assertContains(r, 'href="/es/confidentialite/#cookies"')
         self.assertEqual(dict(r.cookies), {})
+
+
+class FaviconTests(TestCase):
+    def test_liens_et_fichiers(self):
+        r = self.client.get("/fr/")
+        for f in ["favicon.ico", "favicon-32.png", "favicon-16.png", "apple-touch-icon.png"]:
+            self.assertContains(r, "/static/img/favicon/" + f)
+            self.assertTrue(finders.find("img/favicon/" + f), f)
+        self.assertRedirects(self.client.get("/favicon.ico"), "/static/img/favicon/favicon.ico",
+                             status_code=302, fetch_redirect_response=False)
+        self.assertContains(self.client.get("/es/"), 'href="/site.webmanifest?l=es"')
+        self.assertEqual(self.client.get("/site.webmanifest?l=es").json()["start_url"], "/es/")
+        m = self.client.get("/site.webmanifest").json()
+        self.assertEqual(m["start_url"], "/fr/")
+        self.assertEqual([i["sizes"] for i in m["icons"]], ["192x192", "512x512"])
+        for i in m["icons"]:
+            self.assertTrue(finders.find(i["src"].removeprefix("/static/")))
+
+
+class ReferencementTests(TestCase):
+    def test_sitemap(self):
+        import xml.etree.ElementTree as ET
+        from site_bsa.models import CompteRendu
+        r = self.client.get("/sitemap.xml")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r["Content-Type"], "application/xml; charset=utf-8")
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
+        racine = ET.fromstring(r.content)
+        locs = [u.find("s:loc", ns).text for u in racine.findall("s:url", ns)]
+        for loc in ["http://testserver/fr/", "http://testserver/es/", "http://testserver/es/agenda/",
+                    "http://testserver/fr/activites/", "http://testserver/es/confidentialite/"]:
+            self.assertIn(loc, locs)
+        for cr in CompteRendu.objects.filter(publie=True):
+            self.assertIn(f"http://testserver/es/comptes-rendus/{cr.slug}/", locs)
+        self.assertFalse([l for l in locs if "/suivi/" in l or "/admin/" in l])
+        premiere = racine.find("s:url", ns)
+        self.assertEqual({l.get("hreflang") for l in premiere.findall("x:link", ns)}, {"fr", "es", "x-default"})
+        for loc in locs:  # toutes les adresses du plan répondent
+            self.assertEqual(self.client.get(loc.replace("http://testserver", "")).status_code, 200, loc)
+
+    def test_robots(self):
+        r = self.client.get("/robots.txt")
+        self.assertEqual(r["Content-Type"], "text/plain; charset=utf-8")
+        for ligne in ["Disallow: /admin/", "Disallow: /fr/suivi/", "Disallow: /es/suivi/",
+                      "Sitemap: http://testserver/sitemap.xml"]:
+            self.assertContains(r, ligne)

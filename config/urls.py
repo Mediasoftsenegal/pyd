@@ -1,7 +1,7 @@
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
-from django.http import HttpResponsePermanentRedirect, JsonResponse
+from django.http import HttpResponseRedirect, JsonResponse
 from django.templatetags.static import static
 from django.views.generic import RedirectView
 
@@ -15,15 +15,18 @@ admin.site.site_title = "BSA AECID"
 # URL statique calculée à la requête (et non à l'import) : en production, le manifeste des
 # fichiers statiques n'existe qu'après collectstatic, alors que migrate charge déjà ce module.
 def favicon(request):
-    return HttpResponsePermanentRedirect(static("img/favicon/favicon.ico"))
+    # Redirection temporaire : l'URL cible change (empreinte) quand l'icône change.
+    return HttpResponseRedirect(static("img/favicon/favicon.ico"))
 
 
 def manifeste(request):
     """Manifeste web : nom et icônes quand le site est ajouté à l'écran d'accueil d'un téléphone."""
+    langue = request.GET.get("l") if request.GET.get("l") in ("fr", "es") else "fr"
     return JsonResponse({
         "name": "PyD · AECID Ziguinchor",
+        "lang": langue,
         "short_name": "PyD AECID",
-        "start_url": "/fr/",
+        "start_url": f"/{langue}/",
         "display": "browser",
         "background_color": "#ffffff",
         "theme_color": "#631042",

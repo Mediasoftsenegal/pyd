@@ -249,8 +249,11 @@ class FaviconTests(TestCase):
             self.assertContains(r, "/static/img/favicon/" + f)
             self.assertTrue(finders.find("img/favicon/" + f), f)
         self.assertRedirects(self.client.get("/favicon.ico"), "/static/img/favicon/favicon.ico",
-                             status_code=301, fetch_redirect_response=False)
+                             status_code=302, fetch_redirect_response=False)
+        self.assertContains(self.client.get("/es/"), 'href="/site.webmanifest?l=es"')
+        self.assertEqual(self.client.get("/site.webmanifest?l=es").json()["start_url"], "/es/")
         m = self.client.get("/site.webmanifest").json()
+        self.assertEqual(m["start_url"], "/fr/")
         self.assertEqual([i["sizes"] for i in m["icons"]], ["192x192", "512x512"])
         for i in m["icons"]:
             self.assertTrue(finders.find(i["src"].removeprefix("/static/")))

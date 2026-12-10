@@ -1,9 +1,14 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ cr.titre }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_image %}{% with p=cr.couverture %}{% if p %}<meta property="og:image" content="{{ racine }}{% static 'img/accueil/'|add:p.fichier|add:'.jpg' %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="{{ p.legende }}">{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
 {% block og_title %}{{ cr.titre }}{% endblock %}
-{% block description %}{{ cr.resume|truncatewords:30 }}{% endblock %}
-{% block og_description %}{{ cr.resume|truncatewords:30 }}{% endblock %}
+{% block description %}{{ cr.resume_meta|truncatechars:158 }}{% endblock %}
+{% block og_description %}{{ cr.resume_meta|truncatechars:200 }}{% endblock %}
 {% block bande %}{% with p=cr.photos.all.0 %}{% include "site_bsa/_banniere.html" with titre=cr.titre fil=cr.commune parent=L.activites parent_url="/"|add:langue|add:"/activites/" photo=p.fichier %}{% endwith %}{% endblock %}
 {% block partage %}{% endblock %}
 {% block content %}

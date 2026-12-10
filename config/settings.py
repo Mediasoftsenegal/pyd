@@ -170,7 +170,9 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = _env_bool("DJANGO_SSL_REDIRECT", True)
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600"))
+    # HTTPS forcé : redirection 301 de http:// vers https:// (ici et dans le .htaccess du serveur)
+    # et en-tête HSTS d'un an, pour que les navigateurs n'essaient plus jamais http://.
+    SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "31536000"))
     SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 

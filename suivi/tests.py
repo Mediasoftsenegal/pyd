@@ -2,6 +2,7 @@ from pathlib import Path
 
 import openpyxl
 from django.contrib.auth.models import User
+from django.contrib.staticfiles import finders
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 
@@ -205,3 +206,37 @@ class PagesLegalesTests(TestCase):
     def test_aucun_cookie_pour_le_public(self):
         for url in ["/fr/", "/fr/confidentialite/", "/es/activites/"]:
             self.assertEqual(dict(self.client.get(url).cookies), {}, url)
+
+
+class MetaEtBandeauTests(TestCase):
+    def test_meta_et_apercu(self):
+        for url, image in [("/fr/", "img/og/apercu-fr"), ("/es/agenda/", "img/og/apercu-es"), ("/fr/activites/", "img/og/apercu-fr")]:
+            r = self.client.get(url)
+            self.assertContains(r, 'property="og:image" content="http://testserver/static/' + image + '.jpg"')
+            self.assertTrue(finders.find(image + ".jpg"), image)
+            self.assertContains(r, 'name="twitter:card" content="summary_large_image"')
+            self.assertNotContains(r, 'name="description" content=""')
+        self.assertContains(self.client.get("/es/activites/"), "Calendario y avance")
+
+    def test_compte_rendu_image_de_couverture(self):
+        from site_bsa.models import CompteRendu
+        from datetime import date
+        cr = CompteRendu.objects.create(slug="test-apercu", titre_fr="Test", resume_fr="Un\n\nrésumé", commune="Niaguis",
+                                        date=date(2026, 12, 1), publie=True)
+        cr.photos.create(fichier="niaguis-salle", legende_fr="Salle")
+        r = self.client.get("/fr/comptes-rendus/test-apercu/")
+        self.assertContains(r, 'property="og:image" content="http://testserver/static/img/accueil/niaguis-salle.jpg"')
+        self.assertContains(r, 'property="og:type" content="article"')
+        self.assertContains(r, 'name="description" content="Un résumé"')
+
+    def test_bandeau_absent_pour_l_equipe_connectee(self):
+        User.objects.create_user("staff", password="x", is_staff=True)
+        self.client.login(username="staff", password="x")
+        self.assertNotContains(self.client.get("/fr/"), 'id="bandeau-cookies"')
+
+    def test_bandeau_cookies_sans_cookie(self):
+        r = self.client.get("/es/")
+        self.assertContains(r, 'id="bandeau-cookies"')
+        self.assertContains(r, "Entendido")
+        self.assertContains(r, 'href="/es/confidentialite/#cookies"')
+        self.assertEqual(dict(r.cookies), {})

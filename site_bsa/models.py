@@ -152,3 +152,27 @@ class PhotoCompteRendu(models.Model):
     @property
     def legende(self):
         return self.legende_es if _es() and self.legende_es else self.legende_fr
+
+
+class VideoCompteRendu(models.Model):
+    """Vidéo d'un compte rendu. Fichiers dans static/video/ : <nom>.mp4
+    (H.264/AAC, faststart) et <nom>.jpg (image d'affiche)."""
+
+    compte_rendu = models.ForeignKey(CompteRendu, related_name="videos", on_delete=models.CASCADE)
+    fichier = models.CharField(
+        max_length=120, help_text="Nom sans extension dans static/video/, ex. niaguis-intervention")
+    titre_fr = models.CharField("titre (FR)", max_length=200)
+    titre_es = models.CharField("titre (ES)", max_length=200, blank=True)
+    duree = models.CharField("durée", max_length=10, blank=True, help_text="ex. 1 min 52")
+    ordre = models.PositiveSmallIntegerField(default=10)
+
+    class Meta:
+        ordering = ["ordre", "id"]
+        verbose_name = "vidéo"
+
+    def __str__(self):
+        return self.fichier
+
+    @property
+    def titre(self):
+        return self.titre_es if _es() and self.titre_es else self.titre_fr

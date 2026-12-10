@@ -125,6 +125,9 @@ main.wrap{padding-top:2rem;padding-bottom:2rem}
 .cr-resume{font-size:1.08rem}
 .galerie{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(21rem,1fr));margin:1.5rem 0 2rem}
 .galerie figure{margin:0}
+.video-cr{margin:1.5rem 0;max-width:48rem}
+.video-cr figcaption{margin-bottom:.5rem}
+.video-cr video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:.6rem;background:#000}
 .galerie img{display:block;width:100%;height:auto;border-radius:.6rem;aspect-ratio:16/9;object-fit:cover}
 .galerie figcaption{font-size:.9rem;color:#555;margin-top:.35rem}
 

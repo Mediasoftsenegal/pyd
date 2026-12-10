@@ -1,7 +1,7 @@
 {% load static %}{% with img=photo|default:"coubalan-atelier-plein-air" %}<section class="banniere">
   <picture>
-    <source type="image/webp" srcset="{% static 'img/accueil/'|add:img|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:img|add:'.webp' %} 1200w" sizes="100vw">
-    <img src="{% static 'img/accueil/'|add:img|add:'-640.jpg' %}" alt="" width="1200" height="675">
+    <source type="image/webp" srcset="{% static 'img/accueil/'|add:img|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:img|add:'-960.webp' %} 960w, {% static 'img/accueil/'|add:img|add:'.webp' %} 1200w" sizes="100vw">
+    <img src="{% static 'img/accueil/'|add:img|add:'-640.jpg' %}" alt="{{ alt|default:L.alt_banniere }}" width="1200" height="675">
   </picture>
   <div class="wrap banniere-texte">
     <nav class="fil" aria-label="{{ L.fil }}"><a href="/{{ langue }}/">{{ L.accueil }}</a>{% if parent %}<span aria-hidden="true"> / </span><a href="{{ parent_url }}">{{ parent }}</a>{% endif %}<span aria-hidden="true"> / </span><span aria-current="page">{{ fil }}</span></nav>

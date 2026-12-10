@@ -292,3 +292,80 @@ class ReferencementTests(TestCase):
         for ligne in ["Disallow: /admin/", "Disallow: /fr/suivi/", "Disallow: /es/suivi/",
                       "Sitemap: http://testserver/sitemap.xml"]:
             self.assertContains(r, ligne)
+
+
+class QualiteSiteTests(TestCase):
+    PAGES = ["/fr/", "/es/", "/fr/projet/", "/fr/activites/", "/es/agenda/", "/fr/confidentialite/",
+             "/es/conditions-generales/"]
+
+    def test_page_404_personnalisee(self):
+        for url, texte in [("/fr/nexiste-pas/", "Page introuvable"), ("/es/no-existe/", "Página no encontrada")]:
+            r = self.client.get(url)
+            self.assertEqual(r.status_code, 404)
+            self.assertContains(r, texte, status_code=404)
+            self.assertContains(r, 'name="robots" content="noindex"', status_code=404)
+            self.assertContains(r, "/agenda/", status_code=404)
+
+    def test_images_ont_un_texte_alternatif(self):
+        import re
+        from site_bsa.models import CompteRendu
+        pages = self.PAGES + [f"/fr/comptes-rendus/{c.slug}/" for c in CompteRendu.objects.filter(publie=True)]
+        for url in pages:
+            html = self.client.get(url).content.decode()
+            for img in re.findall(r"<img\b[^>]*>", html):
+                self.assertRegex(img, r'alt="[^"]+"', f"{url} : {img[:120]}")
+                self.assertRegex(img, r'width="\d+"', f"{url} : {img[:120]}")
+
+    def test_aucun_lien_interne_casse(self):
+        import re
+        from urllib.parse import urlsplit
+        from site_bsa.models import CompteRendu
+        a_voir = self.PAGES + [f"/es/comptes-rendus/{c.slug}/" for c in CompteRendu.objects.filter(publie=True)]
+        vus = set()
+        for page in a_voir:
+            html = self.client.get(page).content.decode()
+            for lien in re.findall(r'(?:href|src)="([^"#]+)', html) + re.findall(r'([^\s",]+) \d+w', html):
+                p = urlsplit(lien)
+                if p.netloc and p.netloc != "testserver":
+                    continue
+                chemin = p.path
+                if not chemin or chemin in vus:
+                    continue
+                vus.add(chemin)
+                if chemin.startswith("/static/"):
+                    self.assertTrue(finders.find(chemin.removeprefix("/static/")), f"{page} → {chemin}")
+                else:
+                    code = self.client.get(chemin).status_code
+                    self.assertIn(code, (200, 301, 302), f"{page} → {chemin}")
+        self.assertGreater(len(vus), 20)
+
+    def test_appels_a_l_action(self):
+        r = self.client.get("/fr/")
+        self.assertContains(r, 'class="btn btn-primaire" href="/fr/agenda/"')
+        self.assertContains(self.client.get("/es/projet/"), "Ver las próximas formaciones")
+
+
+class AudienceTests(TestCase):
+    def test_pages_vues_sans_cookie(self):
+        from .models import VuePage, VueSource
+        self.client.get("/fr/", HTTP_USER_AGENT="Mozilla/5.0", HTTP_REFERER="https://m.facebook.com/story")
+        self.client.get("/fr/", HTTP_USER_AGENT="Mozilla/5.0")
+        self.client.get("/fr/", HTTP_USER_AGENT="Googlebot/2.1")
+        self.client.get("/fr/nexiste-pas/", HTTP_USER_AGENT="Mozilla/5.0")
+        r = self.client.get("/es/agenda/", HTTP_USER_AGENT="Mozilla/5.0")
+        self.assertEqual(dict(r.cookies), {})
+        self.assertEqual(VuePage.objects.get(chemin="/fr/").vues, 2)
+        self.assertEqual(VuePage.objects.get(chemin="/es/agenda/").vues, 1)
+        self.assertFalse(VuePage.objects.filter(chemin="/fr/nexiste-pas/").exists())
+        self.assertEqual(list(VueSource.objects.values_list("source", "vues")), [("facebook.com", 1)])
+
+    def test_equipe_non_comptee_et_tableau_de_bord(self):
+        from .models import VuePage
+        self.client.get("/fr/", HTTP_USER_AGENT="Mozilla/5.0")
+        User.objects.create_user("staff", password="x", is_staff=True)
+        self.client.login(username="staff", password="x")
+        self.client.get("/fr/", HTTP_USER_AGENT="Mozilla/5.0")
+        self.assertEqual(VuePage.objects.get(chemin="/fr/").vues, 1)
+        r = self.client.get("/fr/suivi/")
+        self.assertContains(r, "Audience du site")
+        self.assertContains(r, "<td><a href=\"/fr/\">/fr/</a></td><td>1</td>", html=False)

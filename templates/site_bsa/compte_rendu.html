@@ -9,18 +9,19 @@
 {% block og_title %}{{ cr.titre }}{% endblock %}
 {% block description %}{{ cr.resume_meta|truncatechars:158 }}{% endblock %}
 {% block og_description %}{{ cr.resume_meta|truncatechars:200 }}{% endblock %}
-{% block bande %}{% with p=cr.photos.all.0 %}{% include "site_bsa/_banniere.html" with titre=cr.titre fil=cr.commune parent=L.activites parent_url="/"|add:langue|add:"/activites/" photo=p.fichier %}{% endwith %}{% endblock %}
+{% block bande %}{% with p=cr.photos.all.0 %}{% include "site_bsa/_banniere.html" with titre=cr.titre fil=cr.commune parent=L.activites parent_url="/"|add:langue|add:"/activites/" photo=p.fichier alt=p.legende %}{% endwith %}{% endblock %}
 {% block partage %}{% endblock %}
 {% block content %}
 <p class="cr-meta">{{ cr.date|date:"l j F Y" }} · {{ cr.commune }}</p>
 <div class="cr-resume">{{ cr.resume|linebreaks }}</div>
 <div class="galerie">{% for p in cr.photos.all %}<figure>
   <picture>
-    <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 40rem) 100vw, 24rem">
-    <img src="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %}" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.jpg' %} 1200w" sizes="(max-width: 40rem) 100vw, 24rem" alt="{{ p.legende }}" width="1200" height="675" loading="lazy">
+    <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'-960.webp' %} 960w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 40rem) 100vw, 24rem">
+    <img src="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %}" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'-960.jpg' %} 960w, {% static 'img/accueil/'|add:p.fichier|add:'.jpg' %} 1200w" sizes="(max-width: 40rem) 100vw, 24rem" alt="{{ p.legende }}" width="1200" height="675" loading="lazy">
   </picture>
   <figcaption>{{ p.legende }}</figcaption>
 </figure>{% endfor %}</div>
 {% with u=racine|add:"/"|add:langue|add:"/comptes-rendus/"|add:cr.slug|add:"/" %}{% include "site_bsa/_partage.html" with t=cr.titre %}{% endwith %}
+{% include "site_bsa/_cta.html" %}
 {% if autres %}<h2>{{ L.autres_cr }}</h2>{% include "site_bsa/_cartes_cr.html" with liste=autres %}{% endif %}
 {% endblock %}

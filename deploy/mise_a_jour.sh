@@ -56,7 +56,10 @@ else:
 debut_h, fin_h = "# BEGIN BSA HTTPS", "# END BSA HTTPS"
 bloc_h = (f"{debut_h}\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{{HTTPS}} off\n"
           f"RewriteCond %{{REQUEST_URI}} !^/\\.well-known/\n"
-          f"RewriteRule ^ https://%{{HTTP_HOST}}%{{REQUEST_URI}} [R=301,L]\n</IfModule>\n{fin_h}")
+          f"RewriteRule ^ https://%{{HTTP_HOST}}%{{REQUEST_URI}} [R=301,L]\n</IfModule>\n"
+          # Compression des pages HTML (les fichiers statiques sont déjà compressés par WhiteNoise)
+          f"<IfModule mod_deflate.c>\nAddOutputFilterByType DEFLATE text/html text/plain text/xml application/xml "
+          f"application/json application/manifest+json\n</IfModule>\n{fin_h}")
 txt = open(ht).read()
 if debut_h in txt and fin_h in txt:
     nouveau = re.sub(re.escape(debut_h) + r".*?" + re.escape(fin_h), lambda m: bloc_h, txt, flags=re.S)
@@ -72,6 +75,7 @@ fi
 # Arrêt de tout processus restant de l'application de démonstration
 pkill -u "$(whoami)" -f "public_html/pyd/passenger_wsgi.py" && echo "Application de démonstration arrêtée" || true
 printf "Contrôle http:// : "; curl -s -o /dev/null -m 30 -w "%{http_code} vers %{redirect_url}\n" "http://pyd.brandstageafrica.com/fr/" || echo "injoignable"
+printf "Contrôle compression : "; curl -s -o /dev/null -m 30 -H "Accept-Encoding: gzip, br" -w "%{size_download} octets transférés\n" -D - "https://pyd.brandstageafrica.com/fr/" | grep -i "^content-encoding" || echo "aucune compression"
 printf "Contrôle HSTS : "; curl -sI -m 30 "https://pyd.brandstageafrica.com/fr/" | grep -i "^strict-transport-security" || echo "absent"
 for u in /fr/ /fr/activites/ /fr/confidentialite/; do printf "Contrôle %s : " "$u"; curl -s -m 30 "https://pyd.brandstageafrica.com$u" | grep -o -m1 "<title>[^<]*" || echo "réponse inattendue"; done
 # Dernière erreur Python du journal (type seulement : le dépôt est public, on n'affiche pas le détail)

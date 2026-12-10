@@ -5,8 +5,8 @@
   <div class="carrousel-piste" tabindex="0">
   {% for p in photos %}<figure class="diapo" aria-roledescription="diapositive" aria-label="{{ forloop.counter }} / {{ photos|length }}">
     <picture>
-      <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 74rem) 100vw, 74rem">
-      <img src="{% static 'img/accueil/'|add:p.fichier|add:'.jpg' %}" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'.jpg' %} 1200w" sizes="(max-width: 74rem) 100vw, 74rem" alt="{{ p.legende }}, {{ p.commune }}" width="1200" height="675"{% if not forloop.first %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>
+      <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'-960.webp' %} 960w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 74rem) 100vw, 74rem">
+      <img src="{% static 'img/accueil/'|add:p.fichier|add:'.jpg' %}" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.jpg' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'-960.jpg' %} 960w, {% static 'img/accueil/'|add:p.fichier|add:'.jpg' %} 1200w" sizes="(max-width: 74rem) 100vw, 74rem" alt="{{ p.legende }}, {{ p.commune }}" width="1200" height="675"{% if not forloop.first %} loading="lazy"{% else %} fetchpriority="high"{% endif %}>
     </picture>
     <figcaption>{% if p.url %}<a href="{{ p.url }}">{{ p.legende }} · {{ p.commune }} ›</a>{% else %}{{ p.legende }} · {{ p.commune }}{% endif %}</figcaption>
   </figure>{% endfor %}
@@ -31,6 +31,7 @@ auto();})();
 </script>{% endif %}{% endblock %}
 {% block titre_page %}<h1>{{ page.titre }}</h1>{% endblock %}
 {% block apres_contenu %}
+{% include "site_bsa/_cta.html" %}
 {% if comptes_rendus %}<h2>{{ L.derniers_cr }}</h2>
 {% include "site_bsa/_cartes_cr.html" with liste=comptes_rendus %}
 <p><a href="/{{ langue }}/activites/">{{ L.voir_activites }}</a></p>{% endif %}

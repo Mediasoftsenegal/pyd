@@ -2,7 +2,7 @@
 /* CHARTE PyD + Brandstage Africa : seul endroit où changer les couleurs.
    --prune : violet Paz y Desarrollo (logo). --cuivre / --orange : dégradé du globe BSA. */
 :root{--prune:#631042;--prune-fonce:#4a0c31;--prune-clair:#f5ecf1;--cuivre:#852f19;--orange:#e9a067;
---bleu:var(--prune);--bleu-clair:var(--prune-clair);--texte:#1b1a24;--gris:#5c5662;--bord:#e2d9de;--vert-wa:#1f8f4e}
+--bleu:var(--prune);--bleu-clair:var(--prune-clair);--texte:#1b1a24;--gris:#5c5662;--bord:#e2d9de;--vert-wa:#177a42}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);line-height:1.6;background:#fff;font-size:1.0625rem}
@@ -37,7 +37,7 @@ h2{font-size:1.2rem;margin:1.75rem 0 .75rem;color:var(--cuivre)}
 /* Agenda */
 .cartes{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
 .carte{border:1px solid var(--bord);border-radius:.6rem;padding:.8rem 1rem;display:grid;grid-template-columns:4.25rem 1fr;gap:.85rem;align-items:start}
-.date{background:linear-gradient(160deg,var(--orange),var(--cuivre));color:#fff;border-radius:.45rem;text-align:center;padding:.35rem 0;line-height:1.15}
+.date{background:linear-gradient(160deg,var(--cuivre),var(--prune));color:#fff;border-radius:.45rem;text-align:center;padding:.35rem 0;line-height:1.15}
 .date b{display:block;font-size:1.45rem}
 .date span{font-size:.78rem;text-transform:uppercase}
 .carte h3{margin:0 0 .2rem;font-size:1.05rem}
@@ -135,7 +135,7 @@ main > .partage-icones{margin-top:1.75rem}
 .ic:hover,.ic:focus-visible{transform:translateY(-2px)}
 .ic:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .ic svg{width:1.2rem;height:1.2rem;fill:currentColor}
-.ic-wa{background:#25d366}.ic-fb{background:#1877f2}.ic-x{background:#000}
+.ic-wa{background:var(--vert-wa)}.ic-fb{background:#1877f2}.ic-x{background:#000}
 .ic-ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
 .ic-lien{background:#fff;color:var(--prune);border:1px solid var(--bord)}
 .activite .partage-icones{gap:.35rem;margin-top:.4rem}
@@ -158,3 +158,16 @@ main > .partage-icones{margin-top:1.75rem}
 .bandeau-cookies p{margin:0;flex:1 1 18rem}
 .bandeau-cookies a{color:var(--prune);font-weight:600}
 .bandeau-cookies .btn{background:var(--prune);color:#fff;border-color:var(--prune)}
+
+/* Zones tactiles d'au moins 24 px (WCAG 2.2) pour les petits liens */
+.fil a{display:inline-block;padding:.2rem 0}
+.liens-legaux a{display:inline-block;padding:.35rem 0}
+.diapo figcaption a{display:inline-block;padding:.25rem 0}
+.legal a{padding:.15rem 0}
+
+/* Appels à l'action */
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0}
+.btn-primaire{background:var(--prune);border-color:var(--prune);color:#fff}
+.btn-primaire:hover,.btn-primaire:focus-visible{background:var(--prune-fonce)}
+.btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (max-width:30rem){.cta .btn{flex:1 1 100%;justify-content:center}}

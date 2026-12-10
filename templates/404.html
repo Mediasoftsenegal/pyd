@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ L.titre_404 }}{% endblock %}
+{% block og_title %}{{ L.titre_404 }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block bande %}{% include "site_bsa/_banniere.html" with titre=L.titre_404 fil=L.titre_404 %}{% endblock %}
+{% block partage %}{% endblock %}
+{% block content %}
+<p class="cr-resume">{{ L.texte_404 }}</p>
+{% include "site_bsa/_cta.html" %}
+<p><a href="/{{ langue }}/">{{ L.retour_accueil }}</a></p>
+{% endblock %}

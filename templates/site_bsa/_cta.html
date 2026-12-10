@@ -1,0 +1,6 @@
+{# Appels à l'action : agenda des formations (principal), activités, partage WhatsApp #}
+<div class="cta" role="group" aria-label="{{ L.cta_titre }}">
+  <a class="btn btn-primaire" href="/{{ langue }}/agenda/">{{ L.cta_agenda }} ›</a>
+  <a class="btn" href="/{{ langue }}/activites/">{{ L.cta_activites }}</a>
+  <a class="btn btn-wa" href="https://wa.me/?text={{ L.cta_partage_texte|urlencode:'' }}%20{{ racine|urlencode:'' }}%2F{{ langue }}%2F" target="_blank" rel="noopener">{{ L.cta_partager }}</a>
+</div>

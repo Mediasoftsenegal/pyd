@@ -29,8 +29,8 @@ Déclaration auprès de la Commission de protection des données personnelles (C
 <thead><tr><th>Données</th><th>Finalité</th><th>Base</th><th>Durée de conservation</th></tr></thead>
 <tbody>
 <tr><td>Journaux techniques du serveur : adresse IP, date et heure, page demandée, navigateur</td><td>Faire fonctionner le site, assurer sa sécurité, diagnostiquer les pannes</td><td>Intérêt légitime de l'éditeur à sécuriser le service</td><td>Durée fixée par l'hébergeur, en principe quelques semaines</td></tr>
-<tr><td>Passages par le lien du QR code imprimé : date, heure et type de support (affiche, brochure…). Ni adresse IP, ni identifiant de l'appareil</td><td>Compter les scans pour mesurer l'efficacité des supports imprimés de la campagne</td><td>Intérêt légitime (suivi du projet)</td><td>Durée du projet, puis suppression ou anonymisation complète</td></tr>
-<tr><td>Comptes de l'équipe du projet (espace réservé) : identifiant, adresse e-mail, mot de passe chiffré, historique des modifications</td><td>Permettre à l'équipe de mettre à jour le site et le tableau de bord de suivi</td><td>Exécution de la mission confiée à l'éditeur</td><td>Tant que la personne fait partie de l'équipe, puis suppression du compte</td></tr>
+<tr><td>Passages par le lien du QR code imprimé : date, heure et libellé du support (affiche, brochure…, limité à des lettres, chiffres et tirets ; toute autre valeur est remplacée par « autre »). Ni adresse IP, ni identifiant de l'appareil</td><td>Compter les scans pour mesurer l'efficacité des supports imprimés de la campagne</td><td>Intérêt légitime (suivi du projet)</td><td>Durée du projet, puis suppression ou anonymisation complète</td></tr>
+<tr><td>Comptes de l'équipe du projet (espace réservé) : identifiant, adresse e-mail, mot de passe stocké sous forme d'empreinte irréversible (hachage), historique des modifications</td><td>Permettre à l'équipe de mettre à jour le site et le tableau de bord de suivi</td><td>Exécution de la mission confiée à l'éditeur</td><td>Tant que la personne fait partie de l'équipe, puis suppression du compte</td></tr>
 <tr><td>Photos et comptes rendus d'activités où des personnes peuvent apparaître</td><td>Rendre compte des activités du projet</td><td>Consentement des personnes photographiées, recueilli lors des activités</td><td>Durée de la campagne et de l'archivage du projet, sauf demande de retrait</td></tr>
 </tbody>
 </table></div>
@@ -38,21 +38,27 @@ Déclaration auprès de la Commission de protection des données personnelles (C
 
 <h2>4. Cookies</h2>
 <p>Lors d'une simple visite, <strong>le site ne dépose aucun cookie</strong> sur votre appareil. Aucun bandeau de consentement n'est donc nécessaire.</p>
-<p>Seuls les membres de l'équipe qui se connectent à l'espace réservé reçoivent deux cookies strictement nécessaires, supprimés à la déconnexion ou à leur expiration :</p>
+<p>Seuls les membres de l'équipe qui se connectent à l'espace réservé reçoivent deux cookies strictement nécessaires :</p>
 <ul>
-<li><code>sessionid</code> : maintenir la connexion (durée maximale : 2 semaines) ;</li>
-<li><code>csrftoken</code> : protéger les formulaires contre les attaques par falsification de requête (durée : 1 an).</li>
+<li><code>sessionid</code> : maintenir la connexion (supprimé à la déconnexion, durée maximale : 2 semaines) ;</li>
+<li><code>csrftoken</code> : protéger les formulaires contre les attaques par falsification de requête (conservé après la déconnexion, il ne contient qu'un jeton aléatoire et expire au bout d'1 an).</li>
 </ul>
 
 <h2>5. Boutons de partage</h2>
-<p>Les boutons WhatsApp, Facebook, X (Twitter), Instagram et « Copier le lien » sont de simples liens : <strong>tant que vous ne cliquez pas, aucune donnée n'est transmise à ces réseaux</strong>. Si vous cliquez, vous quittez le site et arrivez sur le service choisi, qui peut alors collecter des données selon sa propre politique de confidentialité (Meta pour WhatsApp, Facebook et Instagram ; X Corp. pour X). Le bouton « Copier le lien » n'envoie rien : il place l'adresse de la page dans votre presse-papiers.</p>
+<p>Les boutons de partage ne chargent aucun script des réseaux sociaux : <strong>tant que vous ne cliquez pas, aucune donnée n'est transmise à ces réseaux</strong>.</p>
+<ul>
+<li>WhatsApp, Facebook et X (Twitter) sont de simples liens : si vous cliquez, vous arrivez sur le service choisi, qui peut alors collecter des données selon sa propre politique de confidentialité (Meta pour WhatsApp et Facebook ; X Corp. pour X).</li>
+<li>Instagram ouvre le menu de partage de votre téléphone ou de votre navigateur lorsqu'il en possède un ; sinon, l'adresse de la page est copiée dans votre presse-papiers pour que vous la colliez vous-même. Le site ne transmet rien à Instagram (Meta).</li>
+<li>« Copier le lien » n'envoie rien : il place l'adresse de la page dans votre presse-papiers.</li>
+</ul>
+<p></p>
 
 <h2>6. Destinataires et hébergement</h2>
 <p>Les données ne sont accessibles qu'à l'équipe du projet ({{ legal.EDITEUR }} et Paz y Desarrollo) et, pour les besoins techniques, à l'hébergeur du site : {{ legal.HEBERGEUR }}, {{ legal.HEBERGEUR_ADRESSE }}.</p>
 <p>Lorsque les serveurs sont situés hors du Sénégal, le transfert des données est réalisé dans les conditions prévues par la loi n° 2008-12 (pays assurant un niveau de protection suffisant ou autorisation de la CDP).</p>
 
 <h2>7. Sécurité</h2>
-<p>Le site est accessible uniquement en connexion chiffrée (HTTPS). Les mots de passe de l'équipe sont stockés sous forme chiffrée, l'espace réservé est limité aux personnes autorisées, et les clés et mots de passe techniques sont conservés sur le serveur, hors du code source.</p>
+<p>Le site est accessible uniquement en connexion chiffrée (HTTPS). Les mots de passe de l'équipe ne sont jamais stockés en clair : seule une empreinte irréversible (hachage) est conservée, l'espace réservé est limité aux personnes autorisées, et les clés et mots de passe techniques sont conservés sur le serveur, hors du code source.</p>
 
 <h2>8. Vos droits</h2>
 <p>Conformément à la loi n° 2008-12, vous disposez d'un droit d'information, d'accès, de rectification, de suppression et d'opposition, pour des motifs légitimes, au traitement des données qui vous concernent. Pour les exercer, écrivez à {{ legal.EMAIL }} en précisant votre demande ; une réponse vous sera apportée dans un délai d'un mois.</p>

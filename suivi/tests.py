@@ -97,6 +97,8 @@ class VuesTests(TestCase):
         r = self.client.get("/q/?s=affiche")
         self.assertRedirects(r, "/fr/", fetch_redirect_response=False)
         self.assertEqual(ScanQR.objects.get().source, "affiche")
+        self.client.get("/q/?s=nom.prenom@exemple.sn Brochure-2")
+        self.assertEqual(ScanQR.objects.first().source, "autre")
 
     def test_suivi_reserve_staff(self):
         self.assertEqual(self.client.get("/fr/suivi/").status_code, 302)

@@ -29,8 +29,8 @@ Declaración ante la Comisión de Protección de Datos Personales de Senegal (CD
 <thead><tr><th>Datos</th><th>Finalidad</th><th>Base</th><th>Plazo de conservación</th></tr></thead>
 <tbody>
 <tr><td>Registros técnicos del servidor: dirección IP, fecha y hora, página solicitada, navegador</td><td>Hacer funcionar el sitio, garantizar su seguridad, diagnosticar averías</td><td>Interés legítimo del editor en proteger el servicio</td><td>Plazo fijado por el proveedor de alojamiento, en principio algunas semanas</td></tr>
-<tr><td>Accesos mediante el enlace del código QR impreso: fecha, hora y tipo de soporte (cartel, folleto…). Sin dirección IP ni identificador del dispositivo</td><td>Contar los escaneos para medir la eficacia de los soportes impresos de la campaña</td><td>Interés legítimo (seguimiento del proyecto)</td><td>Duración del proyecto; después, supresión o anonimización completa</td></tr>
-<tr><td>Cuentas del equipo del proyecto (área reservada): usuario, correo electrónico, contraseña cifrada, historial de cambios</td><td>Permitir al equipo actualizar el sitio y el cuadro de mando de seguimiento</td><td>Ejecución de la misión encomendada al editor</td><td>Mientras la persona forme parte del equipo; después, supresión de la cuenta</td></tr>
+<tr><td>Accesos mediante el enlace del código QR impreso: fecha, hora y nombre del soporte (cartel, folleto…, limitado a letras, cifras y guiones; cualquier otro valor se sustituye por «autre»). Sin dirección IP ni identificador del dispositivo</td><td>Contar los escaneos para medir la eficacia de los soportes impresos de la campaña</td><td>Interés legítimo (seguimiento del proyecto)</td><td>Duración del proyecto; después, supresión o anonimización completa</td></tr>
+<tr><td>Cuentas del equipo del proyecto (área reservada): usuario, correo electrónico, contraseña almacenada como huella irreversible (hash), historial de cambios</td><td>Permitir al equipo actualizar el sitio y el cuadro de mando de seguimiento</td><td>Ejecución de la misión encomendada al editor</td><td>Mientras la persona forme parte del equipo; después, supresión de la cuenta</td></tr>
 <tr><td>Fotos e informes de actividades en los que pueden aparecer personas</td><td>Informar sobre las actividades del proyecto</td><td>Consentimiento de las personas fotografiadas, recogido durante las actividades</td><td>Duración de la campaña y del archivo del proyecto, salvo solicitud de retirada</td></tr>
 </tbody>
 </table></div>
@@ -38,21 +38,27 @@ Declaración ante la Comisión de Protección de Datos Personales de Senegal (CD
 
 <h2>4. Cookies</h2>
 <p>Durante una simple visita, <strong>el sitio no instala ninguna cookie</strong> en su dispositivo. Por ello no es necesario ningún aviso de consentimiento.</p>
-<p>Solo los miembros del equipo que inician sesión en el área reservada reciben dos cookies estrictamente necesarias, que se eliminan al cerrar la sesión o al caducar:</p>
+<p>Solo los miembros del equipo que inician sesión en el área reservada reciben dos cookies estrictamente necesarias:</p>
 <ul>
-<li><code>sessionid</code>: mantener la sesión iniciada (duración máxima: 2 semanas);</li>
-<li><code>csrftoken</code>: proteger los formularios contra la falsificación de peticiones (duración: 1 año).</li>
+<li><code>sessionid</code>: mantener la sesión iniciada (se elimina al cerrar la sesión; duración máxima: 2 semanas);</li>
+<li><code>csrftoken</code>: proteger los formularios contra la falsificación de peticiones (se conserva tras cerrar la sesión, solo contiene un código aleatorio y caduca al cabo de 1 año).</li>
 </ul>
 
 <h2>5. Botones para compartir</h2>
-<p>Los botones de WhatsApp, Facebook, X (Twitter), Instagram y «Copiar el enlace» son simples enlaces: <strong>mientras no haga clic, no se transmite ningún dato a esas redes</strong>. Si hace clic, sale del sitio y llega al servicio elegido, que puede recoger datos según su propia política de privacidad (Meta para WhatsApp, Facebook e Instagram; X Corp. para X). El botón «Copiar el enlace» no envía nada: copia la dirección de la página en su portapapeles.</p>
+<p>Los botones para compartir no cargan ningún script de las redes sociales: <strong>mientras no haga clic, no se transmite ningún dato a esas redes</strong>.</p>
+<ul>
+<li>WhatsApp, Facebook y X (Twitter) son simples enlaces: si hace clic, llega al servicio elegido, que puede recoger datos según su propia política de privacidad (Meta para WhatsApp y Facebook; X Corp. para X).</li>
+<li>Instagram abre el menú para compartir de su teléfono o navegador cuando existe; si no, la dirección de la página se copia en su portapapeles para que usted la pegue. El sitio no transmite nada a Instagram (Meta).</li>
+<li>«Copiar el enlace» no envía nada: copia la dirección de la página en su portapapeles.</li>
+</ul>
+<p></p>
 
 <h2>6. Destinatarios y alojamiento</h2>
 <p>Los datos solo son accesibles para el equipo del proyecto ({{ legal.EDITEUR }} y Paz y Desarrollo) y, por necesidades técnicas, para el proveedor de alojamiento del sitio: {{ legal.HEBERGEUR }}, {{ legal.HEBERGEUR_ADRESSE }}.</p>
 <p>Cuando los servidores se encuentran fuera de Senegal, la transferencia de datos se realiza en las condiciones previstas por la ley n.º 2008-12 (país con un nivel de protección suficiente o autorización de la CDP).</p>
 
 <h2>7. Seguridad</h2>
-<p>El sitio solo es accesible mediante conexión cifrada (HTTPS). Las contraseñas del equipo se almacenan cifradas, el área reservada está limitada a las personas autorizadas y las claves y contraseñas técnicas se guardan en el servidor, fuera del código fuente.</p>
+<p>El sitio solo es accesible mediante conexión cifrada (HTTPS). Las contraseñas del equipo nunca se almacenan en claro: solo se conserva una huella irreversible (hash), el área reservada está limitada a las personas autorizadas y las claves y contraseñas técnicas se guardan en el servidor, fuera del código fuente.</p>
 
 <h2>8. Sus derechos</h2>
 <p>De conformidad con la ley n.º 2008-12, usted tiene derecho de información, acceso, rectificación, supresión y oposición, por motivos legítimos, al tratamiento de los datos que le conciernen. Para ejercerlos, escriba a {{ legal.EMAIL }} indicando su solicitud; recibirá una respuesta en el plazo de un mes.</p>

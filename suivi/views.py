@@ -1,3 +1,4 @@
+import re
 from io import BytesIO
 
 import qrcode
@@ -74,11 +75,18 @@ def tableau_de_bord(request):
     return render(request, "suivi/tableau_de_bord.html", ctx)
 
 
+def libelle_support(valeur):
+    """Libellé du support imprimé (ex. affiche, brochure-2) : lettres, chiffres et tirets seulement.
+    Toute autre valeur (adresse e-mail, texte libre…) est remplacée par « autre » et n'est pas enregistrée."""
+    valeur = valeur.strip().lower()
+    return valeur if re.fullmatch(r"[a-z0-9-]{1,40}", valeur) else ("autre" if valeur else "")
+
+
 @never_cache
 def scan_qr(request):
     """Cible du QR code imprimé : compte le passage puis envoie vers la version française.
     Le sélecteur de langue en haut de page permet de passer en espagnol."""
-    ScanQR.objects.create(source=request.GET.get("s", "")[:40])
+    ScanQR.objects.create(source=libelle_support(request.GET.get("s", "")))
     return redirect("/fr/")
 
 
@@ -86,7 +94,7 @@ def scan_qr(request):
 def qr_svg(request):
     """QR code (SVG vectoriel, imprimable à toute taille) qui pointe vers /q/.
     ?s=affiche ajoute la source pour distinguer les supports dans le décompte."""
-    source = request.GET.get("s", "").strip()[:40]
+    source = libelle_support(request.GET.get("s", ""))
     url = base_url(request) + "/q/" + (f"?s={source}" if source else "")
     img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=20, border=2)
     buf = BytesIO()

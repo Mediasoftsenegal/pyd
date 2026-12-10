@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import CompteRendu, Formation, Page, PhotoCompteRendu
+from .models import CompteRendu, Formation, Page, PhotoCompteRendu, VideoCompteRendu
 
 
 @admin.register(Page)
@@ -40,13 +40,19 @@ class PhotoInline(admin.TabularInline):
     fields = ("ordre", "fichier", "legende_fr", "legende_es")
 
 
+class VideoInline(admin.TabularInline):
+    model = VideoCompteRendu
+    extra = 0
+    fields = ("ordre", "fichier", "titre_fr", "titre_es", "duree")
+
+
 @admin.register(CompteRendu)
 class CompteRenduAdmin(admin.ModelAdmin):
     list_display = ("date", "titre_fr", "commune", "publie")
     list_editable = ("publie",)
     list_filter = ("commune", "publie")
     prepopulated_fields = {"slug": ("titre_fr",)}
-    inlines = [PhotoInline]
+    inlines = [PhotoInline, VideoInline]
     fieldsets = (
         (None, {"fields": ("date", "commune", "slug", "publie")}),
         ("Français", {"fields": ("titre_fr", "resume_fr")}),

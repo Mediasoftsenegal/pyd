@@ -324,7 +324,7 @@ class QualiteSiteTests(TestCase):
         vus = set()
         for page in a_voir:
             html = self.client.get(page).content.decode()
-            for lien in re.findall(r'(?:href|src)="([^"#]+)', html) + re.findall(r'([^\s",]+) \d+w', html):
+            for lien in re.findall(r'(?:href|src|poster)="([^"#]+)', html) + re.findall(r'([^\s",]+) \d+w', html):
                 p = urlsplit(lien)
                 if p.netloc and p.netloc != "testserver":
                     continue
@@ -338,6 +338,13 @@ class QualiteSiteTests(TestCase):
                     code = self.client.get(chemin).status_code
                     self.assertIn(code, (200, 301, 302), f"{page} → {chemin}")
         self.assertGreater(len(vus), 20)
+
+    def test_video_niaguis(self):
+        r = self.client.get("/fr/comptes-rendus/niaguis-rencontre-2026-12-08/")
+        self.assertContains(r, "Intervention du 1er adjoint au maire de Niaguis")
+        self.assertContains(r, 'preload="none"')
+        self.assertContains(self.client.get("/es/comptes-rendus/niaguis-rencontre-2026-12-08/"),
+                            "Intervención del primer teniente de alcalde de Niaguis")
 
     def test_appels_a_l_action(self):
         r = self.client.get("/fr/")

@@ -14,6 +14,13 @@
 {% block content %}
 <p class="cr-meta">{{ cr.date|date:"l j F Y" }} · {{ cr.commune }}</p>
 <div class="cr-resume">{{ cr.resume|linebreaks }}</div>
+{% for v in cr.videos.all %}<figure class="video-cr">
+  <figcaption><strong>{{ v.titre }}</strong>{% if v.duree %} · {{ v.duree }}{% endif %}</figcaption>
+  <video controls preload="none" playsinline width="640" height="360" poster="{% static 'video/'|add:v.fichier|add:'.jpg' %}" aria-label="{{ v.titre }}">
+    <source src="{% static 'video/'|add:v.fichier|add:'.mp4' %}" type="video/mp4">
+    <a href="{% static 'video/'|add:v.fichier|add:'.mp4' %}">{{ v.titre }}</a>
+  </video>
+</figure>{% endfor %}
 <div class="galerie">{% for p in cr.photos.all %}<figure>
   <picture>
     <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'-960.webp' %} 960w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 40rem) 100vw, 24rem">

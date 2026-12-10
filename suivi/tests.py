@@ -97,6 +97,8 @@ class VuesTests(TestCase):
         r = self.client.get("/q/?s=affiche")
         self.assertRedirects(r, "/fr/", fetch_redirect_response=False)
         self.assertEqual(ScanQR.objects.get().source, "affiche")
+        self.client.get("/q/?s=nom.prenom@exemple.sn Brochure-2")
+        self.assertEqual(ScanQR.objects.first().source, "autre")
 
     def test_suivi_reserve_staff(self):
         self.assertEqual(self.client.get("/fr/suivi/").status_code, 302)
@@ -186,3 +188,20 @@ class ComptesRendusTests(TestCase):
         self.assertEqual([x["commune"] for x in d[:4]], ["Fanda", "Fanda", "Niaguis", "Niaguis"])
         self.assertTrue(d[0]["url"].endswith("/comptes-rendus/fanda-cfp-2026-12-08/"))
         self.assertEqual(len({x["fichier"] for x in d}), 7)
+
+
+class PagesLegalesTests(TestCase):
+    def test_pages_et_liens_pied_de_page(self):
+        for url, texte in [("/fr/confidentialite/", "2008-12"), ("/es/confidentialite/", "Política de privacidad"),
+                           ("/fr/conditions-generales/", "Mentions légales"), ("/es/conditions-generales/", "Aviso legal")]:
+            r = self.client.get(url)
+            self.assertEqual(r.status_code, 200, url)
+            self.assertContains(r, texte)
+            self.assertNotContains(r, "compléter")
+        accueil = self.client.get("/es/")
+        self.assertContains(accueil, 'href="/es/confidentialite/"')
+        self.assertContains(accueil, 'href="/es/conditions-generales/"')
+
+    def test_aucun_cookie_pour_le_public(self):
+        for url in ["/fr/", "/fr/confidentialite/", "/es/activites/"]:
+            self.assertEqual(dict(self.client.get(url).cookies), {}, url)

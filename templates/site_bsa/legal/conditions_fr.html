@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ L.conditions }}{% endblock %}
+{% block og_title %}{{ L.conditions }}{% endblock %}
+{% block description %}Mentions légales et conditions d'utilisation du site du projet PyD / AECID (Niaguis, Coubalan, Ziguinchor).{% endblock %}
+{% block og_description %}Mentions légales et conditions d'utilisation du site du projet PyD / AECID (Niaguis, Coubalan, Ziguinchor).{% endblock %}
+{% block bande %}{% include "site_bsa/_banniere.html" with titre=L.conditions fil=L.conditions %}{% endblock %}
+{% block partage %}{% endblock %}
+{% block content %}
+<article class="legal">
+<p class="maj">{{ L.maj }} {{ maj }}</p>
+
+<p>Les présentes conditions générales d'utilisation (CGU) s'appliquent à toute personne qui consulte le site {{ racine }} (ci-après « le site »). En naviguant sur le site, vous acceptez ces conditions. Elles sont régies par le droit sénégalais, notamment la loi n° 2008-08 du 25 janvier 2008 sur les transactions électroniques et la loi n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel.</p>
+
+<h2>1. Mentions légales</h2>
+<ul>
+<li><strong>Éditeur :</strong> Brand Stage Africa (BSA), chargée de la campagne de communication du projet pour une durée de 18 mois.</li>
+<li><strong>Projet :</strong> mis en œuvre par Paz y Desarrollo (PyD), en partenariat avec le COSEF et l'ANCAR, et cofinancé par l'Agence espagnole de coopération internationale pour le développement (AECID).</li>
+</ul>
+
+<h2>2. Objet du site</h2>
+<p>Le site informe le public sur le projet et sa campagne de communication : présentation du projet, agenda des formations, déroulement et comptes rendus des activités menées à Niaguis, Coubalan et Ziguinchor. Il est gratuit et accessible sans inscription. Un espace réservé, protégé par mot de passe, permet à l'équipe du projet de mettre à jour les contenus et le suivi ; tout accès non autorisé à cet espace est interdit.</p>
+
+<h2>3. Accès au site</h2>
+<p>L'éditeur s'efforce de maintenir le site accessible en permanence, sans y être tenu. L'accès peut être interrompu pour maintenance, mise à jour ou en cas de panne, sans préavis ni indemnité. Les frais de connexion à Internet restent à la charge de l'utilisateur.</p>
+
+<h2>4. Contenus et responsabilité</h2>
+<p>Les informations publiées (dates de formations, lieux, comptes rendus) sont fournies à titre indicatif et peuvent évoluer. Seules les annonces confirmées par l'équipe du projet font foi. L'éditeur ne saurait être tenu responsable d'une erreur, d'une omission ou d'une indisponibilité du site, ni des dommages résultant de son utilisation.</p>
+<p>Le contenu du site relève de la seule responsabilité de PyD et ne reflète pas nécessairement l'opinion de l'AECID.</p>
+
+<h2>5. Propriété intellectuelle</h2>
+<p>Les textes, photos, logos et éléments graphiques du site sont protégés par la loi n° 2008-09 du 25 janvier 2008 sur le droit d'auteur et les droits voisins. Les logos de l'AECID, de PyD, du COSEF, de l'ANCAR et de Brand Stage Africa restent la propriété de leurs titulaires.</p>
+<p>Vous pouvez partager librement les liens des pages du site. Toute reproduction des photos ou des textes, en dehors du partage d'un lien ou d'une courte citation mentionnant la source, nécessite l'accord préalable de l'éditeur.</p>
+
+<h2>6. Droit à l'image</h2>
+<p>Les photos d'activités sont publiées avec l'accord des participants, et les visages sont floutés. Toute personne qui souhaite le retrait d'une photo la concernant peut s'adresser à l'équipe du projet (Brand Stage Africa ou Paz y Desarrollo) ; la photo sera retirée dans les meilleurs délais.</p>
+
+<h2>7. Liens et boutons de partage</h2>
+<p>Le site contient des liens vers des services tiers (WhatsApp, Facebook, X, Instagram, sites des partenaires). L'éditeur n'a aucun contrôle sur ces services et n'est pas responsable de leur contenu ni de leur utilisation des données ; leurs propres conditions s'appliquent dès que vous les utilisez.</p>
+
+<h2>8. Données personnelles et cookies</h2>
+<p>Le site ne demande aucune donnée personnelle au public et ne dépose aucun cookie lors d'une simple visite. Le détail figure dans la <a href="/fr/confidentialite/">{{ L.confidentialite }}</a>.</p>
+
+<h2>9. Comportement des utilisateurs</h2>
+<p>Il est interdit de tenter d'accéder sans autorisation à l'espace réservé, de perturber le fonctionnement du site ou d'en extraire massivement le contenu par des moyens automatisés. Ces faits peuvent constituer des infractions au sens de la législation sénégalaise sur la cybercriminalité (notamment la loi n° 2008-11 du 25 janvier 2008).</p>
+
+<h2>10. Modification des conditions</h2>
+<p>L'éditeur peut modifier les présentes conditions à tout moment. La version applicable est celle en ligne au moment de votre visite ; sa date figure en haut de la page.</p>
+
+<h2>11. Droit applicable et litiges</h2>
+<p>Les présentes conditions sont soumises au droit sénégalais. En cas de différend, une solution amiable sera recherchée en priorité auprès de l'équipe du projet (Brand Stage Africa ou Paz y Desarrollo). À défaut, les juridictions sénégalaises seront seules compétentes. La version française des présentes conditions fait foi.</p>
+</article>
+{% endblock %}

@@ -91,3 +91,9 @@ def compte_rendu(request, slug):
     cr = get_object_or_404(CompteRendu.objects.prefetch_related("photos"), slug=slug, publie=True)
     autres = CompteRendu.objects.filter(publie=True).exclude(pk=cr.pk).prefetch_related("photos")[:3]
     return render(request, "site_bsa/compte_rendu.html", {"cr": cr, "autres": autres})
+
+
+def legale(request, doc):
+    """Politique de confidentialité et conditions générales, rédigées dans chaque langue."""
+    langue = "es" if request.LANGUAGE_CODE[:2] == "es" else "fr"
+    return render(request, f"site_bsa/legal/{doc}_{langue}.html", {"doc": doc, "maj": "10/12/2026"})

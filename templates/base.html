@@ -50,6 +50,7 @@
     <p><strong>{{ L.financement }}</strong></p>
     <p>{{ L.mise_en_oeuvre }}</p>
     <p>{{ L.avertissement }}</p>
+    <nav class="liens-legaux" aria-label="{{ L.liens_legaux }}"><a href="/{{ langue }}/confidentialite/"{% if doc == 'confidentialite' %} aria-current="page"{% endif %}>{{ L.confidentialite }}</a><a href="/{{ langue }}/conditions-generales/"{% if doc == 'conditions' %} aria-current="page"{% endif %}>{{ L.conditions }}</a></nav>
   </div>
 </footer>
 <script>

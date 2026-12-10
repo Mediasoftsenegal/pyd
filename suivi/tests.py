@@ -280,6 +280,12 @@ class ReferencementTests(TestCase):
         for loc in locs:  # toutes les adresses du plan répondent
             self.assertEqual(self.client.get(loc.replace("http://testserver", "")).status_code, 200, loc)
 
+    def test_verification_google(self):
+        # Clé Google Search Console : à garder tant que la propriété doit rester vérifiée.
+        for url in ["/fr/", "/es/"]:
+            self.assertContains(self.client.get(url),
+                                '<meta name="google-site-verification" content="blXQVZjAQrCOfm2jIk_e4qN3jcf_thd9B77YtsuWjsA">')
+
     def test_robots(self):
         r = self.client.get("/robots.txt")
         self.assertEqual(r["Content-Type"], "text/plain; charset=utf-8")

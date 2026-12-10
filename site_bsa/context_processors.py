@@ -68,6 +68,16 @@ LIBELLES = {
         "cookies_titre": "Information sur les cookies",
         "cookies_texte": "Ce site n'utilise aucun cookie de mesure d'audience ni de publicité, et ne dépose aucun cookie lors de votre visite.",
         "en_savoir_plus": "En savoir plus",
+        "en_savoir_plus_cookies": "En savoir plus sur les cookies",
+        "cta_titre": "Pour aller plus loin",
+        "cta_agenda": "Voir les prochaines formations",
+        "cta_activites": "Suivre nos activités",
+        "cta_partager": "Partager sur WhatsApp",
+        "cta_partage_texte": "Formation, emploi et droits des jeunes de Niaguis, Coubalan et Ziguinchor :",
+        "titre_404": "Page introuvable",
+        "texte_404": "Cette page n'existe pas ou a été déplacée. Voici où trouver les informations du projet :",
+        "retour_accueil": "Revenir à l'accueil",
+        "alt_banniere": "Atelier en plein air avec les jeunes à Coubalan",
         "compris": "J'ai compris",
     },
     "es": {
@@ -129,20 +139,30 @@ LIBELLES = {
         "cookies_titre": "Información sobre cookies",
         "cookies_texte": "Este sitio no utiliza cookies de medición de audiencia ni de publicidad, y no instala ninguna cookie durante su visita.",
         "en_savoir_plus": "Más información",
+        "en_savoir_plus_cookies": "Más información sobre las cookies",
+        "cta_titre": "Para saber más",
+        "cta_agenda": "Ver las próximas formaciones",
+        "cta_activites": "Seguir nuestras actividades",
+        "cta_partager": "Compartir en WhatsApp",
+        "cta_partage_texte": "Formación, empleo y derechos de los jóvenes de Niaguis, Coubalan y Ziguinchor:",
+        "titre_404": "Página no encontrada",
+        "texte_404": "Esta página no existe o ha cambiado de dirección. Aquí encontrará la información del proyecto:",
+        "retour_accueil": "Volver al inicio",
+        "alt_banniere": "Taller al aire libre con los jóvenes en Coubalan",
         "compris": "Entendido",
     },
 }
 
 LOGOS_ENTETE = [
-    ("img/logo-pyd-entete.png", "Paz y Desarrollo"),
-    ("img/logo-bsa.png", "Brandstage Africa"),
+    ("img/logo-pyd-entete.png", "Paz y Desarrollo", 677, 96),
+    ("img/logo-bsa.png", "Brandstage Africa", 185, 96),
 ]
 
 LOGOS = [
-    ("img/logo-aecid.png", "AECID"),
-    ("img/logo-pyd.png", "Paz y Desarrollo"),
-    ("img/logo-cosef.png", "COSEF"),
-    ("img/logo-ancar.png", "ANCAR"),
+    ("img/logo-aecid.png", "AECID", 230, 96),
+    ("img/logo-pyd.png", "Paz y Desarrollo", 677, 96),
+    ("img/logo-cosef.png", "COSEF", 448, 96),
+    ("img/logo-ancar.png", "ANCAR", 234, 96),
 ]
 
 
@@ -172,6 +192,6 @@ def site(request):
         "url_facebook": "https://www.facebook.com/sharer/sharer.php?u=" + quote(url_page, safe=""),
         "url_x": "https://x.com/intent/post?url=" + quote(url_page, safe=""),
         "menu_pages": Page.objects.filter(publiee=True, dans_menu=True).exclude(slug="accueil"),
-        "logos_entete": [(c, n) for c, n in LOGOS_ENTETE if finders.find(c)],
-        "logos": [(chemin_logo, nom) for chemin_logo, nom in LOGOS if finders.find(chemin_logo)],
+        "logos_entete": [x for x in LOGOS_ENTETE if finders.find(x[0])],
+        "logos": [x for x in LOGOS if finders.find(x[0])],
     }

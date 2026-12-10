@@ -14,7 +14,7 @@ from site_bsa.context_processors import base_url
 
 from .forms import ImportForm
 from .importer import ClasseurInvalide, importer_classeur
-from .models import Action, Exigence, Indicateur, ScanQR
+from .models import Action, Exigence, Indicateur, ScanQR, VuePage, VueSource
 
 STATUTS_INDICATEURS = ["Atteint", "En bonne voie", "Retard", "À renseigner"]
 
@@ -72,7 +72,24 @@ def tableau_de_bord(request):
         "scans_mois": ScanQR.objects.filter(horodatage__gte=debut_mois).count(),
         "url_qr": base_url(request) + "/q/",
     }
+    ctx["audience"] = audience_30_jours()
     return render(request, "suivi/tableau_de_bord.html", ctx)
+
+
+def audience_30_jours():
+    """Résumé de la mesure d'audience intégrée sur les 30 derniers jours."""
+    from datetime import timedelta
+
+    from django.db.models import Sum
+
+    debut = timezone.localdate() - timedelta(days=29)
+    pages = VuePage.objects.filter(jour__gte=debut)
+    return {
+        "total": pages.aggregate(n=Sum("vues"))["n"] or 0,
+        "pages": pages.values("chemin").annotate(n=Sum("vues")).order_by("-n")[:10],
+        "sources": VueSource.objects.filter(jour__gte=debut).values("source").annotate(n=Sum("vues")).order_by("-n")[:10],
+        "jours": pages.values("jour").annotate(n=Sum("vues")).order_by("jour"),
+    }
 
 
 def libelle_support(valeur):

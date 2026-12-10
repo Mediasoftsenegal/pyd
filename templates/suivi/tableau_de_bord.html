@@ -58,6 +58,16 @@
   {% endfor %}
 </table></div>
 
+<h2>Audience du site (30 derniers jours)</h2>
+<p>Mesure intégrée, sans cookie ni donnée personnelle : pages publiques vues, hors robots et hors équipe connectée.</p>
+<div class="kpis"><div class="kpi"><b>{{ audience.total }}</b>pages vues</div>{% for j in audience.jours reversed %}{% if forloop.counter <= 3 %}<div class="kpi"><b>{{ j.n }}</b>le {{ j.jour|date:"d/m" }}</div>{% endif %}{% endfor %}</div>
+{% if audience.pages %}<div class="table-defile"><table><thead><tr><th>Page</th><th>Vues</th></tr></thead><tbody>
+{% for p in audience.pages %}<tr><td><a href="{{ p.chemin }}">{{ p.chemin }}</a></td><td>{{ p.n }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% if audience.sources %}<div class="table-defile"><table><thead><tr><th>Provenance (site d'origine)</th><th>Visites</th></tr></thead><tbody>
+{% for s in audience.sources %}<tr><td>{{ s.source }}</td><td>{{ s.n }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>Aucune provenance externe enregistrée sur la période (les liens partagés par WhatsApp n'indiquent généralement pas leur origine).</p>{% endif %}
+
 <h2>QR code des supports imprimés</h2>
 <div class="qr">
   <img src="{% url 'qr_svg' %}" alt="QR code vers le site BSA AECID">

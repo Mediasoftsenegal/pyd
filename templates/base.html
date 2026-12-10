@@ -33,7 +33,7 @@
 <body>
 <header class="entete">
   <div class="wrap {% block wrap %}{% endblock %}">
-    <a class="marque" href="/{{ langue }}/">{% if logos_entete %}{% for c, n in logos_entete %}<img src="{% static c %}" alt="{{ n }}">{% endfor %}{% else %}BSA AECID{% endif %}</a>
+    <a class="marque" href="/{{ langue }}/">{% if logos_entete %}{% for c, n, w, h in logos_entete %}<img src="{% static c %}" alt="{{ n }}" width="{{ w }}" height="{{ h }}">{% endfor %}{% else %}BSA AECID{% endif %}</a>
     <nav class="langues" aria-label="{{ L.langue }}">
       {% for code, nom, url in langues %}<a href="{{ url }}" hreflang="{{ code }}" lang="{{ code }}" title="{{ nom }}"{% if code == langue %} aria-current="true"{% endif %}>{{ code|upper }}</a>{% endfor %}
     </nav>
@@ -58,7 +58,7 @@
 </main>
 <footer class="pied">
   <div class="wrap {% block wrap3 %}{% endblock %}">
-    {% if logos %}<div class="logos">{% for chemin, nom in logos %}<img src="{% static chemin %}" alt="{{ nom }}" loading="lazy">{% endfor %}</div>{% endif %}
+    {% if logos %}<div class="logos">{% for chemin, nom, w, h in logos %}<img src="{% static chemin %}" alt="{{ nom }}" width="{{ w }}" height="{{ h }}" loading="lazy">{% endfor %}</div>{% endif %}
     <p><strong>{{ L.financement }}</strong></p>
     <p>{{ L.mise_en_oeuvre }}</p>
     <p>{{ L.avertissement }}</p>
@@ -66,7 +66,7 @@
   </div>
 </footer>
 {% if not user.is_authenticated %}<div class="bandeau-cookies" id="bandeau-cookies" role="region" aria-label="{{ L.cookies_titre }}" hidden>
-  <p>{{ L.cookies_texte }} <a href="/{{ langue }}/confidentialite/#cookies">{{ L.en_savoir_plus }}</a></p>
+  <p>{{ L.cookies_texte }} <a href="/{{ langue }}/confidentialite/#cookies">{{ L.en_savoir_plus_cookies }}</a></p>
   <button type="button" class="btn" data-fermer-cookies>{{ L.compris }}</button>
 </div>
 <script>

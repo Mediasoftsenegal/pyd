@@ -131,3 +131,38 @@ class ScanQR(models.Model):
 
     def __str__(self):
         return f"{self.horodatage:%d/%m/%Y %H:%M} {self.source}"
+
+
+class VuePage(models.Model):
+    """Mesure d'audience sans cookie : nombre de pages vues par jour et par adresse.
+    Aucune donnée personnelle (ni IP, ni identifiant, ni navigateur) n'est enregistrée."""
+
+    jour = models.DateField(db_index=True)
+    chemin = models.CharField(max_length=200)
+    vues = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        unique_together = [("jour", "chemin")]
+        ordering = ["-jour", "-vues"]
+        verbose_name = "pages vues (jour)"
+        verbose_name_plural = "audience : pages vues par jour"
+
+    def __str__(self):
+        return f"{self.jour:%d/%m/%Y} {self.chemin} : {self.vues}"
+
+
+class VueSource(models.Model):
+    """Provenance des visites (site d'origine, ex. facebook.com, ou « QR code ») par jour."""
+
+    jour = models.DateField(db_index=True)
+    source = models.CharField(max_length=100)
+    vues = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        unique_together = [("jour", "source")]
+        ordering = ["-jour", "-vues"]
+        verbose_name = "provenance (jour)"
+        verbose_name_plural = "audience : provenance par jour"
+
+    def __str__(self):
+        return f"{self.jour:%d/%m/%Y} {self.source} : {self.vues}"

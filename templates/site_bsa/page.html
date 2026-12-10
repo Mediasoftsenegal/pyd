@@ -8,5 +8,5 @@
 {% if langue == 'es' and not page.traduite %}<p class="avis" lang="es">{{ L.non_traduit }}</p>{% endif %}
 {% block titre_page %}{% endblock %}
 <div{% if langue == 'es' and not page.contenu_es %} lang="fr"{% endif %}>{{ page.contenu|linebreaks }}</div>
-{% block apres_contenu %}{% endblock %}
+{% block apres_contenu %}{% include "site_bsa/_cta.html" %}{% endblock %}
 {% endblock %}

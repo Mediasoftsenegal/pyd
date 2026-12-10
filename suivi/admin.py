@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Action, Canal, Exigence, Indicateur, PublicCible
+from .models import Action, Canal, Exigence, Indicateur, PublicCible, VuePage, VueSource
 
 
 @admin.register(Action)
@@ -45,3 +45,22 @@ class ScanQRAdmin(admin.ModelAdmin):
     # Pas de date_hierarchy : sur MySQL sans tables de fuseaux horaires (cas des hébergements
     # mutualisés), le regroupement par date d'un DateTimeField provoque une erreur 500.
     readonly_fields = ("horodatage",)
+
+
+@admin.register(VuePage)
+class VuePageAdmin(admin.ModelAdmin):
+    list_display = ("jour", "chemin", "vues")
+    list_filter = ("jour",)
+    search_fields = ("chemin",)
+
+    def has_add_permission(self, request):
+        return False
+
+
+@admin.register(VueSource)
+class VueSourceAdmin(admin.ModelAdmin):
+    list_display = ("jour", "source", "vues")
+    search_fields = ("source",)
+
+    def has_add_permission(self, request):
+        return False

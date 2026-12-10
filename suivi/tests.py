@@ -240,3 +240,17 @@ class MetaEtBandeauTests(TestCase):
         self.assertContains(r, "Entendido")
         self.assertContains(r, 'href="/es/confidentialite/#cookies"')
         self.assertEqual(dict(r.cookies), {})
+
+
+class FaviconTests(TestCase):
+    def test_liens_et_fichiers(self):
+        r = self.client.get("/fr/")
+        for f in ["favicon.ico", "favicon-32.png", "favicon-16.png", "apple-touch-icon.png"]:
+            self.assertContains(r, "/static/img/favicon/" + f)
+            self.assertTrue(finders.find("img/favicon/" + f), f)
+        self.assertRedirects(self.client.get("/favicon.ico"), "/static/img/favicon/favicon.ico",
+                             status_code=301, fetch_redirect_response=False)
+        m = self.client.get("/site.webmanifest").json()
+        self.assertEqual([i["sizes"] for i in m["icons"]], ["192x192", "512x512"])
+        for i in m["icons"]:
+            self.assertTrue(finders.find(i["src"].removeprefix("/static/")))

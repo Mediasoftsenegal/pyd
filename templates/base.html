@@ -59,16 +59,18 @@
     <nav class="liens-legaux" aria-label="{{ L.liens_legaux }}"><a href="/{{ langue }}/confidentialite/"{% if doc == 'confidentialite' %} aria-current="page"{% endif %}>{{ L.confidentialite }}</a><a href="/{{ langue }}/conditions-generales/"{% if doc == 'conditions' %} aria-current="page"{% endif %}>{{ L.conditions }}</a></nav>
   </div>
 </footer>
-<div class="bandeau-cookies" id="bandeau-cookies" role="region" aria-label="{{ L.cookies_titre }}" hidden>
+{% if not user.is_authenticated %}<div class="bandeau-cookies" id="bandeau-cookies" role="region" aria-label="{{ L.cookies_titre }}" hidden>
   <p>{{ L.cookies_texte }} <a href="/{{ langue }}/confidentialite/#cookies">{{ L.en_savoir_plus }}</a></p>
   <button type="button" class="btn" data-fermer-cookies>{{ L.compris }}</button>
 </div>
 <script>
-(function(){var b=document.getElementById('bandeau-cookies'),k='bsa-info-cookies';
- try{if(localStorage.getItem(k))return;}catch(e){return;}
+(function(){var b=document.getElementById('bandeau-cookies'),k='bsa-info-cookies',vu=false;
+ try{vu=!!localStorage.getItem(k);}catch(e){}
+ if(vu)return;
  b.hidden=false;b.querySelector('[data-fermer-cookies]').addEventListener('click',function(){b.hidden=true;try{localStorage.setItem(k,'1');}catch(e){}});
+ window.addEventListener('storage',function(e){if(e.key===k&&e.newValue)b.hidden=true;});
 })();
-</script>
+</script>{% endif %}
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('.ic-ig,.ic-lien');if(!b)return;
  var u=b.dataset.url,aide=b.parentNode.querySelector('.partage-aide');

@@ -49,7 +49,7 @@ jobs:
           [ -n "$SSH_USER" ] || manque="$manque CPANEL_USER"
           if [ -n "$manque" ]; then echo "::error::Secrets manquants dans Settings > Secrets and variables > Actions :$manque"; exit 1; fi
           # Nettoyage des valeurs collées (espaces, retours à la ligne, « port 27 »…)
-          # retire aussi un préfixe collé par erreur, ex. « CPANEL_HOST:149.56.117.69 » ou « utilisateur=wb940587 »
+          # retire aussi un préfixe collé par erreur, ex. « CPANEL_HOST:1.2.3.4 » ou « utilisateur=moncompte »
           SSH_HOST="$(printf '%s' "$SSH_HOST" | tr -d '[:space:]' | sed -E 's/^[A-Za-z_ ]+[:=]//')"
           SSH_USER="$(printf '%s' "$SSH_USER" | tr -d '[:space:]' | sed -E 's/^[A-Za-z_]+[:=]//')"
           SSH_PORT="$(printf '%s' "$SSH_PORT" | tr -cd '0-9')"

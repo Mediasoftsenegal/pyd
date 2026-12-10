@@ -142,3 +142,13 @@ main > .partage-icones{margin-top:1.75rem}
 .activite .ic{width:2.1rem;height:2.1rem}.activite .ic svg{width:1rem;height:1rem}
 .partage-icones .partage-aide{font-size:.85rem;color:var(--cuivre)}
 .diapo figcaption a{color:#fff;text-decoration:none;font-weight:600}.diapo figcaption a:hover,.diapo figcaption a:focus-visible{text-decoration:underline}
+
+/* Pages légales */
+.liens-legaux{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin-top:.75rem;padding-top:.6rem;border-top:1px solid var(--bord)}
+.liens-legaux a{color:var(--prune);font-weight:600}
+.legal{max-width:46rem}
+.legal h2{margin-top:2rem}
+.legal li{margin:.25rem 0}
+.legal table{margin:.5rem 0 1rem}
+.legal .maj{color:var(--gris);font-size:.92rem}
+mark.a-completer{background:#fff3cd;color:#7a4b00;padding:0 .2rem;border-radius:.2rem}

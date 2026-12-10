@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ L.conditions }}{% endblock %}
+{% block og_title %}{{ L.conditions }}{% endblock %}
+{% block description %}Aviso legal y condiciones de uso del sitio del proyecto PyD / AECID (Niaguis, Coubalan, Ziguinchor).{% endblock %}
+{% block og_description %}Aviso legal y condiciones de uso del sitio del proyecto PyD / AECID (Niaguis, Coubalan, Ziguinchor).{% endblock %}
+{% block bande %}{% include "site_bsa/_banniere.html" with titre=L.conditions fil=L.conditions %}{% endblock %}
+{% block partage %}{% endblock %}
+{% block content %}
+<article class="legal">
+<p class="maj">{{ L.maj }} {{ legal.MAJ }}</p>
+
+<p>Las presentes condiciones generales de uso se aplican a toda persona que consulte el sitio {{ racine }} (en adelante, «el sitio»). Al navegar por el sitio, usted acepta estas condiciones. Se rigen por el derecho senegalés, en particular la ley n.º 2008-08, de 25 de enero de 2008, sobre las transacciones electrónicas, y la ley n.º 2008-12, de 25 de enero de 2008, sobre la protección de datos de carácter personal. La versión francesa es la versión de referencia.</p>
+
+<h2>1. Aviso legal</h2>
+<ul>
+<li><strong>Editor:</strong> {{ legal.EDITEUR }}, {{ legal.FORME_JURIDIQUE }}, {{ legal.ADRESSE }}. RCCM: {{ legal.RCCM }}. NINEA: {{ legal.NINEA }}.</li>
+<li><strong>Contacto:</strong> {{ legal.EMAIL }} · {{ legal.TELEPHONE }}</li>
+<li><strong>Director de la publicación:</strong> {{ legal.DIRECTEUR_PUBLICATION }}</li>
+<li><strong>Alojamiento:</strong> {{ legal.HEBERGEUR }}, {{ legal.HEBERGEUR_ADRESSE }}</li>
+<li><strong>Proyecto:</strong> ejecutado por Paz y Desarrollo (PyD), en colaboración con el COSEF y la ANCAR, y cofinanciado por la Agencia Española de Cooperación Internacional para el Desarrollo (AECID).</li>
+</ul>
+
+<h2>2. Objeto del sitio</h2>
+<p>El sitio informa al público sobre el proyecto y su campaña de comunicación: presentación del proyecto, agenda de formaciones, desarrollo e informes de las actividades realizadas en Niaguis, Coubalan y Ziguinchor. Es gratuito y accesible sin registro. Un área reservada, protegida por contraseña, permite al equipo del proyecto actualizar los contenidos y el seguimiento; queda prohibido todo acceso no autorizado a dicha área.</p>
+
+<h2>3. Acceso al sitio</h2>
+<p>El editor procura mantener el sitio accesible de forma permanente, sin estar obligado a ello. El acceso puede interrumpirse por mantenimiento, actualización o avería, sin previo aviso ni indemnización. Los gastos de conexión a Internet corren a cargo del usuario.</p>
+
+<h2>4. Contenidos y responsabilidad</h2>
+<p>La información publicada (fechas de formaciones, lugares, informes) es orientativa y puede cambiar. Solo dan fe los anuncios confirmados por el equipo del proyecto. El editor no se hace responsable de errores, omisiones o indisponibilidad del sitio, ni de los daños derivados de su uso.</p>
+<p>El contenido de este sitio es responsabilidad exclusiva de PyD y no refleja necesariamente la opinión de la AECID.</p>
+
+<h2>5. Propiedad intelectual</h2>
+<p>Los textos, fotos, logotipos y elementos gráficos del sitio están protegidos por la ley senegalesa n.º 2008-09, de 25 de enero de 2008, sobre los derechos de autor y derechos conexos. Los logotipos de la AECID, PyD, el COSEF, la ANCAR y Brand Stage Africa pertenecen a sus titulares.</p>
+<p>Puede compartir libremente los enlaces de las páginas del sitio. Toda reproducción de las fotos o los textos, fuera del uso compartido de un enlace o de una cita breve con mención de la fuente, requiere la autorización previa del editor.</p>
+
+<h2>6. Derecho a la propia imagen</h2>
+<p>Las fotos de las actividades se publican con el acuerdo de los participantes y con los rostros difuminados. Toda persona que desee la retirada de una foto en la que aparezca puede escribir a {{ legal.EMAIL }}; la foto se retirará lo antes posible.</p>
+
+<h2>7. Enlaces y botones para compartir</h2>
+<p>El sitio contiene enlaces a servicios de terceros (WhatsApp, Facebook, X, Instagram, sitios de los socios). El editor no controla esos servicios y no es responsable de su contenido ni del uso que hagan de los datos; sus propias condiciones se aplican en cuanto usted los utiliza.</p>
+
+<h2>8. Datos personales y cookies</h2>
+<p>El sitio no pide ningún dato personal al público y no instala ninguna cookie durante una simple visita. Los detalles figuran en la <a href="/es/confidentialite/">{{ L.confidentialite }}</a>.</p>
+
+<h2>9. Conducta de los usuarios</h2>
+<p>Queda prohibido intentar acceder sin autorización al área reservada, perturbar el funcionamiento del sitio o extraer masivamente su contenido por medios automatizados. Estos hechos pueden constituir delitos en el sentido de la legislación senegalesa sobre ciberdelincuencia (en particular la ley n.º 2008-11, de 25 de enero de 2008).</p>
+
+<h2>10. Modificación de las condiciones</h2>
+<p>El editor puede modificar estas condiciones en cualquier momento. La versión aplicable es la publicada en el momento de su visita; su fecha figura al principio de la página.</p>
+
+<h2>11. Derecho aplicable y litigios</h2>
+<p>Estas condiciones se rigen por el derecho senegalés. En caso de controversia, se buscará en primer lugar una solución amistosa escribiendo a {{ legal.EMAIL }}. En su defecto, serán competentes exclusivamente los tribunales de {{ legal.TRIBUNAL }}. Da fe la versión francesa de estas condiciones.</p>
+</article>
+{% endblock %}

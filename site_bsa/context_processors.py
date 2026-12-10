@@ -53,6 +53,10 @@ LIBELLES = {
         "mise_en_oeuvre": "Mis en œuvre par Paz y Desarrollo (PyD), en partenariat avec le COSEF et l'ANCAR",
         "avertissement": "Le contenu de ce site relève de la seule responsabilité de PyD et ne reflète pas nécessairement l'opinion de l'AECID.",
         "du": "du", "au": "au",
+        "confidentialite": "Politique de confidentialité",
+        "conditions": "Conditions générales d'utilisation",
+        "liens_legaux": "Informations légales",
+        "maj": "Dernière mise à jour :",
     },
     "es": {
         "menu": "Menú",
@@ -98,6 +102,10 @@ LIBELLES = {
         "mise_en_oeuvre": "Ejecutado por Paz y Desarrollo (PyD), en colaboración con el COSEF y la ANCAR",
         "avertissement": "El contenido de este sitio es responsabilidad exclusiva de PyD y no refleja necesariamente la opinión de la AECID.",
         "du": "del", "au": "al",
+        "confidentialite": "Política de privacidad",
+        "conditions": "Condiciones generales de uso",
+        "liens_legaux": "Información legal",
+        "maj": "Última actualización:",
     },
 }
 

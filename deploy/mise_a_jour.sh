@@ -3,6 +3,8 @@
 set -euo pipefail
 APP="${APP:-bsa_aecid}"
 cd "$HOME/$APP"
+# Le fichier .env (clé Django, mot de passe MySQL) reste lisible par le seul compte cPanel.
+[ -f .env ] && chmod 600 .env
 ACTIVATE="$(ls -d "$HOME"/virtualenv/"$APP"/*/bin/activate | sort -V | tail -1)"
 # shellcheck disable=SC1090
 source "$ACTIVATE"

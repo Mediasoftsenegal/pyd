@@ -97,7 +97,8 @@ class CompteRendu(models.Model):
     slug = models.SlugField(unique=True)
     date = models.DateField()
     commune = models.CharField(max_length=60, choices=[
-        ("Niaguis", "Niaguis"), ("Coubalan", "Coubalan"), ("Ziguinchor", "Ziguinchor"), ("Fanda", "Fanda"), ("Autre", "Autre"),
+        ("Niaguis", "Niaguis"), ("Coubalan", "Coubalan"), ("Ziguinchor", "Ziguinchor"), ("Fanda", "Fanda"), ("Enampor", "Enampor"),
+        ("Autre", "Autre"),
     ])
     titre_fr = models.CharField(max_length=200)
     titre_es = models.CharField(max_length=200, blank=True)
@@ -141,6 +142,9 @@ class PhotoCompteRendu(models.Model):
     legende_fr = models.CharField("légende (FR)", max_length=200)
     legende_es = models.CharField("légende (ES)", max_length=200, blank=True)
     ordre = models.PositiveSmallIntegerField(default=10)
+    carrousel = models.BooleanField(
+        "dans le carrousel", default=True,
+        help_text="Montrer aussi cette photo dans le carrousel de l'accueil (2 photos par activité au plus).")
 
     class Meta:
         ordering = ["ordre", "id"]

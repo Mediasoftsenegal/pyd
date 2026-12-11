@@ -32,12 +32,12 @@ NB_ACTIVITES_CARROUSEL = 3
 
 def _photos(langue):
     """Carrousel de l'accueil : 7 diapositives.
-    D'abord 2 photos par compte rendu, en partant des activités les plus récentes (3 au plus) ;
+    D'abord 2 photos par compte rendu (celles cochées « dans le carrousel »), en partant des activités les plus récentes (3 au plus) ;
     s'il y a moins de 3 activités, on complète avec les photos fixes de PHOTOS_ACCUEIL."""
     es = langue.startswith("es")
     diapos, vus = [], set()
     for cr in CompteRendu.objects.filter(publie=True).prefetch_related("photos")[:NB_ACTIVITES_CARROUSEL]:
-        for ph in list(cr.photos.all())[:PHOTOS_PAR_ACTIVITE]:
+        for ph in [p for p in cr.photos.all() if p.carrousel][:PHOTOS_PAR_ACTIVITE]:
             diapos.append({"fichier": ph.fichier, "commune": cr.commune, "legende": ph.legende,
                            "url": f"/{langue}/comptes-rendus/{cr.slug}/"})
             vus.add(ph.fichier)

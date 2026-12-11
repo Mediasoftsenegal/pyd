@@ -37,7 +37,7 @@ class FormationAdmin(admin.ModelAdmin):
 class PhotoInline(admin.TabularInline):
     model = PhotoCompteRendu
     extra = 1
-    fields = ("ordre", "fichier", "legende_fr", "legende_es")
+    fields = ("ordre", "fichier", "legende_fr", "legende_es", "carrousel")
 
 
 class VideoInline(admin.TabularInline):

@@ -279,6 +279,12 @@ class ReferencementTests(TestCase):
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
         racine = ET.fromstring(r.content)
         locs = [u.find("s:loc", ns).text for u in racine.findall("s:url", ns)]
+        # Ordre imposé par le schéma sitemap 0.9 : loc, lastmod, changefreq, priority, puis les
+        # balises d'autres espaces de noms (xhtml:link). Sinon Search Console signale des erreurs.
+        ordre = ["loc", "lastmod", "changefreq", "priority", "autre"]
+        for u in racine.findall("s:url", ns):
+            rangs = [ordre.index(e.tag.split("}")[1]) if e.tag.startswith("{%s}" % ns["s"]) else 4 for e in u]
+            self.assertEqual(rangs, sorted(rangs), u.find("s:loc", ns).text)
         for loc in ["http://testserver/fr/", "http://testserver/es/", "http://testserver/es/agenda/",
                     "http://testserver/fr/activites/", "http://testserver/es/confidentialite/"]:
             self.assertIn(loc, locs)

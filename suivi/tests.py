@@ -165,7 +165,7 @@ class ComptesRendusTests(TestCase):
             self.assertEqual(r.status_code, 200)
             self.assertContains(r, 'class="galerie"')
         self.assertContains(self.client.get("/fr/activites/"), "/fr/comptes-rendus/niaguis-2026-12-05/")
-        self.assertContains(self.client.get("/fr/"), "/fr/comptes-rendus/niaguis-2026-12-05/")
+        self.assertContains(self.client.get("/fr/"), "/fr/comptes-rendus/enampor-production-durable-2026-12-11/")
         self.assertContains(self.client.get("/es/comptes-rendus/niaguis-2026-12-05/"), "habilidades para la vida")
 
     def test_admin_compte_rendu(self):
@@ -173,6 +173,15 @@ class ComptesRendusTests(TestCase):
         self.client.force_login(User.objects.create_superuser("a", "a@x.io", "p"))
         self.assertEqual(self.client.get("/admin/site_bsa/compterendu/").status_code, 200)
         self.assertEqual(self.client.get("/admin/site_bsa/compterendu/1/change/").status_code, 200)
+
+    def test_atelier_enampor(self):
+        for url, texte in [("/fr/comptes-rendus/enampor-production-durable-2026-12-11/", "production durable"),
+                           ("/es/comptes-rendus/enampor-production-durable-2026-12-11/", "producción sostenible")]:
+            r = self.client.get(url)
+            self.assertEqual(r.status_code, 200, url)
+            self.assertContains(r, texte)
+            self.assertContains(r, "enampor-notes-ordinateur-640.jpg")
+            self.assertEqual(r.content.decode().count("<figure>"), 11)
 
     def test_partage_sous_chaque_element(self):
         r = self.client.get("/fr/activites/")
@@ -185,9 +194,10 @@ class ComptesRendusTests(TestCase):
         from site_bsa.views import _photos
         d = _photos("fr")
         self.assertEqual(len(d), 7)
-        # 2 photos par activité, de la plus récente à la plus ancienne
-        self.assertEqual([x["commune"] for x in d[:4]], ["Fanda", "Fanda", "Niaguis", "Niaguis"])
-        self.assertTrue(d[0]["url"].endswith("/comptes-rendus/fanda-cfp-2026-12-08/"))
+        # 2 photos par activité au plus (celles cochées « carrousel »), de la plus récente à la plus ancienne
+        self.assertEqual([x["commune"] for x in d[:5]], ["Enampor", "Fanda", "Fanda", "Niaguis", "Niaguis"])
+        self.assertEqual(d[0]["fichier"], "enampor-atelier-groupe")
+        self.assertTrue(d[0]["url"].endswith("/comptes-rendus/enampor-production-durable-2026-12-11/"))
         self.assertEqual(len({x["fichier"] for x in d}), 7)
 
 

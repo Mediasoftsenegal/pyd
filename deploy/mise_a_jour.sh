@@ -10,8 +10,10 @@ ACTIVATE="$(ls -d "$HOME"/virtualenv/"$APP"/*/bin/activate | sort -V | tail -1)"
 source "$ACTIVATE"
 pip install -q --upgrade pip
 pip install -q -r requirements.txt
-python manage.py migrate --noinput
+# Fichiers statiques d'abord, migrations ensuite : une activité ajoutée par migration
+# n'est visible qu'une fois ses photos dans le manifeste (relance des processus juste après).
 python manage.py collectstatic --noinput -v0
+python manage.py migrate --noinput
 python manage.py check --deploy || true
 mkdir -p tmp && touch tmp/restart.txt
 # Arrêt des processus de l application (LiteSpeed lswsgi ou Passenger) : relancés neufs à la requête suivante.

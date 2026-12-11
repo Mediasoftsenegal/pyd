@@ -32,7 +32,7 @@ PHOTOS = [
 def creer(apps, schema_editor):
     CompteRendu = apps.get_model("site_bsa", "CompteRendu")
     Photo = apps.get_model("site_bsa", "PhotoCompteRendu")
-    cr, cree = CompteRendu.objects.get_or_create(slug="enampor-production-durable-2026-12-11", defaults={
+    cr, _ = CompteRendu.objects.get_or_create(slug="enampor-production-durable-2026-12-11", defaults={
         "date": datetime.date(2026, 12, 11), "commune": "Enampor", "publie": True,
         "titre_fr": "Atelier consacré à la production durable",
         "titre_es": "Taller dedicado a la producción sostenible",
@@ -47,10 +47,10 @@ def creer(apps, schema_editor):
                      "Esta iniciativa, coordinada por la ONG Paz y Desarrollo, busca hacer de la producción sostenible "
                      "una palanca de empoderamiento, inclusión social y protección de los derechos de las mujeres y de los jóvenes.",
     })
-    if cree:
-        for i, (f, fr, es, car) in enumerate(PHOTOS):
-            Photo.objects.create(compte_rendu=cr, fichier=f, legende_fr=fr, legende_es=es,
-                                 ordre=(i + 1) * 10, carrousel=car)
+    # Idempotent : complète les photos manquantes et rétablit le choix du carrousel si la migration est rejouée.
+    for i, (f, fr, es, car) in enumerate(PHOTOS):
+        Photo.objects.update_or_create(compte_rendu=cr, fichier=f, defaults={
+            "legende_fr": fr, "legende_es": es, "ordre": (i + 1) * 10, "carrousel": car})
 
 
 class Migration(migrations.Migration):

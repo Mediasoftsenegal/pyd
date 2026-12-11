@@ -175,8 +175,8 @@ class ComptesRendusTests(TestCase):
         self.assertEqual(self.client.get("/admin/site_bsa/compterendu/1/change/").status_code, 200)
 
     def test_atelier_enampor(self):
-        for url, texte in [("/fr/comptes-rendus/enampor-production-durable-2026-12-11/", "production durable"),
-                           ("/es/comptes-rendus/enampor-production-durable-2026-12-11/", "producción sostenible")]:
+        for url, texte in [("/fr/comptes-rendus/enampor-production-durable-2026-12-11/", "comité communal de lutte"),
+                           ("/es/comptes-rendus/enampor-production-durable-2026-12-11/", "comité municipal de lucha")]:
             r = self.client.get(url)
             self.assertEqual(r.status_code, 200, url)
             self.assertContains(r, texte)

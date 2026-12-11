@@ -175,13 +175,13 @@ class ComptesRendusTests(TestCase):
         self.assertEqual(self.client.get("/admin/site_bsa/compterendu/1/change/").status_code, 200)
 
     def test_atelier_enampor(self):
-        for url, texte in [("/fr/comptes-rendus/enampor-production-durable-2026-12-11/", "comité communal de lutte"),
-                           ("/es/comptes-rendus/enampor-production-durable-2026-12-11/", "comité municipal de lucha")]:
+        for url, texte in [("/fr/comptes-rendus/enampor-production-durable-2026-12-11/", "achevé sur une avancée importante"),
+                           ("/es/comptes-rendus/enampor-production-durable-2026-12-11/", "concluyó con un avance importante")]:
             r = self.client.get(url)
             self.assertEqual(r.status_code, 200, url)
             self.assertContains(r, texte)
             self.assertContains(r, "enampor-notes-ordinateur-640.jpg")
-            self.assertEqual(r.content.decode().count("<figure>"), 9)
+            self.assertEqual(r.content.decode().count("<figure>"), 10)
 
     def test_partage_sous_chaque_element(self):
         r = self.client.get("/fr/activites/")

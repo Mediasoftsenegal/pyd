@@ -181,7 +181,7 @@ class ComptesRendusTests(TestCase):
             self.assertEqual(r.status_code, 200, url)
             self.assertContains(r, texte)
             self.assertContains(r, "enampor-notes-ordinateur-640.jpg")
-            self.assertEqual(r.content.decode().count("<figure>"), 11)
+            self.assertEqual(r.content.decode().count("<figure>"), 9)
 
     def test_partage_sous_chaque_element(self):
         r = self.client.get("/fr/activites/")

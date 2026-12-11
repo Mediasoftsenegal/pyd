@@ -92,6 +92,8 @@ main.wrap{padding-top:2rem;padding-bottom:2rem}
 .carrousel-piste::-webkit-scrollbar{display:none}
 .diapo{margin:0;flex:0 0 100%;scroll-snap-align:start;position:relative}
 .diapo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:32rem}
+/* Photos signées (logos en bas) : cadrer le bas dans le carrousel pour garder la signature visible */
+.diapo img[src*="enampor-atelier-groupe"]{object-position:center bottom}
 .diapo figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1rem 2.4rem;font-size:.9rem;color:#fff;background:linear-gradient(transparent,rgba(40,6,26,.8))}
 .carrousel-fleche{position:absolute;top:50%;transform:translateY(-50%);width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:var(--prune);font-size:1.8rem;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .carrousel-fleche.precedente{left:1.5rem}.carrousel-fleche.suivante{right:1.5rem}

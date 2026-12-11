@@ -286,7 +286,7 @@ class ReferencementTests(TestCase):
             rangs = [ordre.index(e.tag.split("}")[1]) if e.tag.startswith("{%s}" % ns["s"]) else 4 for e in u]
             self.assertEqual(rangs, sorted(rangs), u.find("s:loc", ns).text)
         for loc in ["http://testserver/fr/", "http://testserver/es/", "http://testserver/es/agenda/",
-                    "http://testserver/fr/activites/", "http://testserver/es/confidentialite/"]:
+                    "http://testserver/fr/activites/", "http://testserver/es/videos/", "http://testserver/es/confidentialite/"]:
             self.assertIn(loc, locs)
         for cr in CompteRendu.objects.filter(publie=True):
             self.assertIn(f"http://testserver/es/comptes-rendus/{cr.slug}/", locs)
@@ -311,7 +311,7 @@ class ReferencementTests(TestCase):
 
 
 class QualiteSiteTests(TestCase):
-    PAGES = ["/fr/", "/es/", "/fr/projet/", "/fr/activites/", "/es/agenda/", "/fr/confidentialite/",
+    PAGES = ["/fr/", "/es/", "/fr/projet/", "/fr/activites/", "/es/agenda/", "/fr/videos/", "/es/videos/", "/fr/confidentialite/",
              "/es/conditions-generales/"]
 
     def test_page_404_personnalisee(self):
@@ -361,6 +361,38 @@ class QualiteSiteTests(TestCase):
         self.assertContains(r, 'preload="none"')
         self.assertContains(self.client.get("/es/comptes-rendus/niaguis-rencontre-2026-12-08/"),
                             "Intervención del primer teniente de alcalde de Niaguis")
+
+    def test_espace_videos(self):
+        from site_bsa.models import CompteRendu, VideoCompteRendu
+        r = self.client.get("/fr/videos/")
+        self.assertContains(r, "Vidéos des activités")
+        self.assertContains(r, 'href="/fr/videos/" aria-current="page"')
+        self.assertContains(r, "Décembre 2026")
+        self.assertContains(r, "Intervention du 1er adjoint au maire de Niaguis")
+        self.assertContains(r, 'href="/fr/comptes-rendus/niaguis-rencontre-2026-12-08/"')
+        self.assertContains(r, '"@type":"VideoObject"')
+        self.assertContains(r, 'class="video-telecharger" href="/static/video/niaguis-intervention-1er-adjoint.mp4" download')
+        self.assertContains(self.client.get("/es/videos/"), "Vídeos de las actividades")
+        self.assertContains(self.client.get("/fr/"), 'href="/fr/videos/"')
+        self.assertContains(self.client.get("/fr/comptes-rendus/niaguis-rencontre-2026-12-08/"),
+                            "Voir toutes les vidéos")
+        # Regroupement : une activité plus ancienne avec deux vidéos passe après, sous son mois
+        cr = CompteRendu.objects.create(slug="essai-novembre", date="2026-11-20", commune="Coubalan",
+                                        titre_fr="Activité de novembre", resume_fr="Résumé")
+        for i in (2, 1):
+            VideoCompteRendu.objects.create(compte_rendu=cr, fichier="niaguis-intervention-1er-adjoint",
+                                            titre_fr=f"Vidéo {i}", ordre=i)
+        html = self.client.get("/fr/videos/").content.decode()
+        self.assertLess(html.index("Décembre 2026"), html.index("Novembre 2026"))
+        self.assertLess(html.index("Novembre 2026"), html.index("Vidéo 1"))
+        self.assertLess(html.index("Vidéo 1"), html.index("Vidéo 2"))
+        self.assertEqual(html.count("Activité de novembre</a>"), 1)
+        # Une activité non publiée ne montre pas ses vidéos
+        cr.publie = False
+        cr.save()
+        html = self.client.get("/fr/videos/").content.decode()
+        for titre in ("Vidéo 1", "Vidéo 2", "Activité de novembre"):
+            self.assertNotIn(titre, html)
 
     def test_appels_a_l_action(self):
         r = self.client.get("/fr/")

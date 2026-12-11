@@ -371,6 +371,7 @@ class QualiteSiteTests(TestCase):
         self.assertContains(r, "Intervention du 1er adjoint au maire de Niaguis")
         self.assertContains(r, 'href="/fr/comptes-rendus/niaguis-rencontre-2026-12-08/"')
         self.assertContains(r, '"@type":"VideoObject"')
+        self.assertContains(r, 'class="video-telecharger" href="/static/video/niaguis-intervention-1er-adjoint.mp4" download')
         self.assertContains(self.client.get("/es/videos/"), "Vídeos de las actividades")
         self.assertContains(self.client.get("/fr/"), 'href="/fr/videos/"')
         self.assertContains(self.client.get("/fr/comptes-rendus/niaguis-rencontre-2026-12-08/"),
@@ -389,7 +390,9 @@ class QualiteSiteTests(TestCase):
         # Une activité non publiée ne montre pas ses vidéos
         cr.publie = False
         cr.save()
-        self.assertNotContains(self.client.get("/fr/videos/"), "Vidéo 1")
+        html = self.client.get("/fr/videos/").content.decode()
+        for titre in ("Vidéo 1", "Vidéo 2", "Activité de novembre"):
+            self.assertNotIn(titre, html)
 
     def test_appels_a_l_action(self):
         r = self.client.get("/fr/")

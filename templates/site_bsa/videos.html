@@ -17,9 +17,9 @@
     <div class="videos-grille">{% for v in liste %}<figure class="video-cr">
       <video controls preload="none" playsinline width="640" height="360" poster="{% static 'video/'|add:v.fichier|add:'.jpg' %}" aria-label="{{ v.titre }}">
         <source src="{% static 'video/'|add:v.fichier|add:'.mp4' %}" type="video/mp4">
-        <a href="{% static 'video/'|add:v.fichier|add:'.mp4' %}">{{ L.video_non_lue }}</a>
+        <a href="{% static 'video/'|add:v.fichier|add:'.mp4' %}">{{ L.telecharger_video }}</a>
       </video>
-      <figcaption><strong>{{ v.titre }}</strong>{% if v.duree %} · {{ v.duree }}{% endif %}</figcaption>
+      <figcaption><strong>{{ v.titre }}</strong>{% if v.duree %} · {{ v.duree }}{% endif %}<br><a class="video-telecharger" href="{% static 'video/'|add:v.fichier|add:'.mp4' %}" download>{{ L.telecharger_video }} (MP4)</a></figcaption>
     </figure>{% endfor %}</div>
     <p><a class="cr-lire" href="/{{ langue }}/comptes-rendus/{{ cr.slug }}/">{{ L.lire_cr }} ›</a></p>
     {% with u=racine|add:"/"|add:langue|add:"/comptes-rendus/"|add:cr.slug|add:"/" %}{% include "site_bsa/_partage.html" with t=cr.titre %}{% endwith %}

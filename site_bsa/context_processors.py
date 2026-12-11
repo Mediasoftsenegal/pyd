@@ -84,7 +84,7 @@ LIBELLES = {
         "desc_videos": "Vidéos des activités du projet PyD / AECID pour les jeunes de Niaguis, Coubalan et Ziguinchor, classées par date et par activité.",
         "aucune_video": "Aucune vidéo publiée pour le moment. Les vidéos des prochaines activités apparaîtront ici.",
         "voir_videos": "Voir toutes les vidéos",
-        "video_non_lue": "Votre navigateur ne lit pas cette vidéo : téléchargez-la",
+        "telecharger_video": "Télécharger la vidéo",
         "compris": "J'ai compris",
     },
     "es": {
@@ -162,7 +162,7 @@ LIBELLES = {
         "desc_videos": "Vídeos de las actividades del proyecto PyD / AECID para los jóvenes de Niaguis, Coubalan y Ziguinchor, ordenados por fecha y por actividad.",
         "aucune_video": "Todavía no hay vídeos publicados. Los vídeos de las próximas actividades aparecerán aquí.",
         "voir_videos": "Ver todos los vídeos",
-        "video_non_lue": "Su navegador no puede reproducir este vídeo: descárguelo",
+        "telecharger_video": "Descargar el vídeo",
         "compris": "Entendido",
     },
 }

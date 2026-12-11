@@ -140,6 +140,7 @@ main.wrap{padding-top:2rem;padding-bottom:2rem}
 .videos-grille{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr))}
 .videos-grille .video-cr{margin:0;max-width:none}
 .videos-grille figcaption{margin:.45rem 0 0;font-size:.95rem}
+.video-telecharger{display:inline-block;margin-top:.3rem;padding:.35rem 0;font-size:.9rem;color:var(--prune)}
 @media (max-width:30rem){.videos-activite{padding:.8rem;margin-left:-.25rem;margin-right:-.25rem}.videos-grille{grid-template-columns:1fr}}
 .galerie img{display:block;width:100%;height:auto;border-radius:.6rem;aspect-ratio:16/9;object-fit:cover}
 .galerie figcaption{font-size:.9rem;color:#555;margin-top:.35rem}

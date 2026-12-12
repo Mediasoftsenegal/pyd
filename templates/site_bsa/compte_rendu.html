@@ -20,7 +20,7 @@
     <source src="{% static 'video/'|add:v.fichier|add:'.mp4' %}" type="video/mp4">
     <a href="{% static 'video/'|add:v.fichier|add:'.mp4' %}">{{ v.titre }}</a>
   </video>
-</figure>{% endfor %}
+</figure>{% if forloop.last %}<p><a class="cr-lire" href="/{{ langue }}/videos/">{{ L.voir_videos }} ›</a></p>{% endif %}{% endfor %}
 <div class="galerie">{% for p in cr.photos.all %}<figure>
   <picture>
     <source type="image/webp" srcset="{% static 'img/accueil/'|add:p.fichier|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:p.fichier|add:'-960.webp' %} 960w, {% static 'img/accueil/'|add:p.fichier|add:'.webp' %} 1200w" sizes="(max-width: 40rem) 100vw, 24rem">

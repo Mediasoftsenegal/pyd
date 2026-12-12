@@ -17,6 +17,8 @@ def _chemins():
         yield f"{page.slug}/", None, "0.8"
     yield "activites/", None, "0.8"
     yield "agenda/", None, "0.8"
+    derniere = CompteRendu.objects.filter(publie=True, videos__isnull=False).order_by("-date").first()
+    yield "videos/", derniere.date if derniere else None, "0.7"
     for cr in CompteRendu.objects.filter(publie=True):
         yield f"comptes-rendus/{cr.slug}/", cr.date, "0.7"
     yield "confidentialite/", None, "0.2"

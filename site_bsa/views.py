@@ -2,7 +2,7 @@ from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
 from .activites import activites as _activites
-from .models import CompteRendu, Formation, Page
+from .models import CompteRendu, Formation, Page, VideoCompteRendu
 
 
 def page_detail(request, slug):
@@ -91,6 +91,25 @@ def compte_rendu(request, slug):
     cr = get_object_or_404(CompteRendu.objects.prefetch_related("photos"), slug=slug, publie=True)
     autres = CompteRendu.objects.filter(publie=True).exclude(pk=cr.pk).prefetch_related("photos")[:3]
     return render(request, "site_bsa/compte_rendu.html", {"cr": cr, "autres": autres})
+
+
+def videos(request):
+    """Espace vidéo : toutes les vidéos publiées, regroupées par mois puis par activité
+    (de la plus récente à la plus ancienne), avec un lien vers chaque compte rendu."""
+    qs = (VideoCompteRendu.objects.filter(compte_rendu__publie=True)
+          .select_related("compte_rendu").order_by("-compte_rendu__date", "compte_rendu_id", "ordre", "id"))
+    mois = []  # [(date du 1er du mois, [(compte rendu, [vidéos])])]
+    for v in qs:
+        cr = v.compte_rendu
+        debut = cr.date.replace(day=1)
+        if not mois or mois[-1][0] != debut:
+            mois.append((debut, []))
+        activites = mois[-1][1]
+        if not activites or activites[-1][0].pk != cr.pk:
+            activites.append((cr, []))
+        activites[-1][1].append(v)
+    return render(request, "site_bsa/videos.html", {
+        "mois": mois, "nb_videos": len(qs), "nb_activites": sum(len(a) for _, a in mois)})
 
 
 def legale(request, doc):

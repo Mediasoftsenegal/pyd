@@ -46,6 +46,7 @@
       <li><a href="/{{ langue }}/"{% if request.resolver_match.url_name == 'accueil' %} aria-current="page"{% endif %}>{{ L.accueil }}</a></li>
       {% for p in menu_pages %}<li><a href="/{{ langue }}/{{ p.slug }}/"{% if page.slug == p.slug %} aria-current="page"{% endif %}>{{ p.titre }}</a></li>{% endfor %}
       <li><a href="/{{ langue }}/activites/"{% if request.resolver_match.url_name == 'activites' %} aria-current="page"{% endif %}>{{ L.activites }}</a></li>
+      <li><a href="/{{ langue }}/videos/"{% if request.resolver_match.url_name == 'videos' %} aria-current="page"{% endif %}>{{ L.videos }}</a></li>
       <li><a href="/{{ langue }}/agenda/"{% if request.resolver_match.url_name == 'agenda' %} aria-current="page"{% endif %}>{{ L.agenda }}</a></li>
     </ul>
   </div>

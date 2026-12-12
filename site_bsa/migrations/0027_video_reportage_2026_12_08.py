@@ -15,7 +15,10 @@ def ajouter(apps, schema_editor):
 
 
 def retirer(apps, schema_editor):
-    apps.get_model("site_bsa", "VideoCompteRendu").objects.filter(fichier="reportage-journee-2026-12-08").delete()
+    # Ne retire que la ligne ajoutée ici : ce fichier, sur ce compte rendu, avec le titre d'origine
+    apps.get_model("site_bsa", "VideoCompteRendu").objects.filter(
+        compte_rendu__slug="niaguis-rencontre-2026-12-08", fichier="reportage-journee-2026-12-08",
+        titre_fr="Reportage de la journée du 8 décembre : Niaguis et CFP de Fanda").delete()
 
 
 class Migration(migrations.Migration):

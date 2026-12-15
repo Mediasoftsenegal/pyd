@@ -18,7 +18,7 @@
 <ul>
 <li>Le site ne propose ni création de compte, ni formulaire, ni lettre d'information pour le public : il ne vous demande aucune donnée personnelle.</li>
 <li>Il n'utilise aucun outil de mesure d'audience tiers (type Google Analytics), aucune publicité et aucun traceur publicitaire.</li>
-<li>Il ne charge aucun script, aucune police ni aucun contenu provenant d'un site tiers. Les boutons de partage sont de simples liens (voir point 5).</li>
+<li>Il ne charge aucun script, aucune police ni aucun contenu provenant d'un site tiers. Les boutons de partage sont de simples liens (voir point 5). Seule exception : le lecteur d'une vidéo YouTube, chargé uniquement si vous cliquez dessus (voir point 4).</li>
 <li>Aucune donnée n'est vendue ni cédée à des tiers.</li>
 </ul>
 
@@ -42,6 +42,9 @@
 <li><code>sessionid</code> : maintenir la connexion (supprimé à la déconnexion, durée maximale : 2 semaines) ;</li>
 <li><code>csrftoken</code> : protéger les formulaires contre les attaques par falsification de requête (conservé après la déconnexion, il ne contient qu'un jeton aléatoire et expire au bout d'1 an).</li>
 </ul>
+
+<h3>Vidéos YouTube</h3>
+<p>Certaines vidéos, publiées par des médias sur YouTube, sont intégrées au site. <strong>Tant que vous ne cliquez pas sur une de ces vidéos, aucune connexion n'est établie avec YouTube</strong> : le site affiche à la place une image et un bouton de lecture hébergés chez lui. Au clic, le lecteur YouTube est chargé en mode « confidentialité renforcée » (domaine <code>youtube-nocookie.com</code>). YouTube (Google) reçoit alors votre adresse IP et peut enregistrer des données sur votre appareil lors de la lecture, selon sa propre politique de confidentialité. Vous pouvez aussi ouvrir la vidéo directement sur YouTube avec le lien « Voir sur YouTube ».</p>
 
 <h2>5. Boutons de partage</h2>
 <p>Les boutons de partage ne chargent aucun script des réseaux sociaux : <strong>tant que vous ne cliquez pas, aucune donnée n'est transmise à ces réseaux</strong>.</p>

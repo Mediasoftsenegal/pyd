@@ -43,7 +43,7 @@ class PhotoInline(admin.TabularInline):
 class VideoInline(admin.TabularInline):
     model = VideoCompteRendu
     extra = 0
-    fields = ("ordre", "fichier", "titre_fr", "titre_es", "duree")
+    fields = ("ordre", "fichier", "youtube", "source", "titre_fr", "titre_es", "duree")
 
 
 @admin.register(CompteRendu)

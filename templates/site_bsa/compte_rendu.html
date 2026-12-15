@@ -15,11 +15,8 @@
 <p class="cr-meta">{{ cr.date|date:"l j F Y" }} · {{ cr.commune }}</p>
 <div class="cr-resume">{{ cr.resume|linebreaks }}</div>
 {% for v in cr.videos.all %}<figure class="video-cr">
-  <figcaption><strong>{{ v.titre }}</strong>{% if v.duree %} · {{ v.duree }}{% endif %}</figcaption>
-  <video controls preload="none" playsinline width="640" height="360" poster="{% static 'video/'|add:v.fichier|add:'.jpg' %}" aria-label="{{ v.titre }}">
-    <source src="{% static 'video/'|add:v.fichier|add:'.mp4' %}" type="video/mp4">
-    <a href="{% static 'video/'|add:v.fichier|add:'.mp4' %}">{{ v.titre }}</a>
-  </video>
+  <figcaption><strong>{{ v.titre }}</strong>{% if v.duree %} · {{ v.duree }}{% endif %}{% if v.source %} · {{ L.source }} : {{ v.source }}{% endif %}</figcaption>
+  {% include "site_bsa/_video.html" %}
 </figure>{% if forloop.last %}<p><a class="cr-lire" href="/{{ langue }}/videos/">{{ L.voir_videos }} ›</a></p>{% endif %}{% endfor %}
 <div class="galerie">{% for p in cr.photos.all %}<figure>
   <picture>

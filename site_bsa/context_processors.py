@@ -85,6 +85,11 @@ LIBELLES = {
         "aucune_video": "Aucune vidéo publiée pour le moment. Les vidéos des prochaines activités apparaîtront ici.",
         "voir_videos": "Voir toutes les vidéos",
         "telecharger_video": "Télécharger la vidéo",
+        "lire_video": "Lire la vidéo",
+        "sur_youtube": "YouTube",
+        "voir_youtube": "Voir sur YouTube",
+        "source": "Source",
+        "note_youtube": "Vidéo hébergée sur YouTube : le lecteur ne se charge qu'au clic.",
         "compris": "J'ai compris",
     },
     "es": {
@@ -163,6 +168,11 @@ LIBELLES = {
         "aucune_video": "Todavía no hay vídeos publicados. Los vídeos de las próximas actividades aparecerán aquí.",
         "voir_videos": "Ver todos los vídeos",
         "telecharger_video": "Descargar el vídeo",
+        "lire_video": "Reproducir el vídeo",
+        "sur_youtube": "YouTube",
+        "voir_youtube": "Ver en YouTube",
+        "source": "Fuente",
+        "note_youtube": "Vídeo alojado en YouTube: el reproductor solo se carga al hacer clic.",
         "compris": "Entendido",
     },
 }

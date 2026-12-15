@@ -394,6 +394,42 @@ class QualiteSiteTests(TestCase):
         for titre in ("Vidéo 1", "Vidéo 2", "Activité de novembre"):
             self.assertNotIn(titre, html)
 
+    def test_videos_youtube(self):
+        from site_bsa.models import VideoCompteRendu, youtube_id
+        for lien in ("https://youtu.be/CwUAauyLzUs?si=3tGnUh_CQgi96r6_", "CwUAauyLzUs",
+                     "https://www.youtube.com/watch?v=CwUAauyLzUs&t=3", "youtube.com/shorts/CwUAauyLzUs",
+                     "https://m.youtube.com/embed/CwUAauyLzUs"):
+            self.assertEqual(youtube_id(lien), "CwUAauyLzUs", lien)
+        for lien in ("https://example.com/watch?v=CwUAauyLzUs", "https://youtu.be/court", ""):
+            self.assertEqual(youtube_id(lien), "", lien)
+        v = VideoCompteRendu(compte_rendu_id=1, youtube="https://youtu.be/abcdefghijk?si=x", titre_fr="T")
+        v.clean()
+        self.assertEqual(v.youtube, "abcdefghijk")
+        from django.core.exceptions import ValidationError
+        with self.assertRaises(ValidationError):
+            VideoCompteRendu(youtube="https://vimeo.com/1", titre_fr="T").clean()
+        with self.assertRaises(ValidationError):
+            VideoCompteRendu(titre_fr="T").clean()
+        # Les deux vidéos des médias sur Enampor : façade locale, aucun appel à YouTube avant le clic
+        url = "/fr/comptes-rendus/enampor-production-durable-2026-12-11/"
+        for chemin in (url, "/fr/videos/"):
+            html = self.client.get(chemin).content.decode()
+            self.assertIn('data-yt="https://www.youtube-nocookie.com/embed/jwPMOsdcpcE"', html)
+            self.assertIn('href="https://www.youtube.com/watch?v=CwUAauyLzUs"', html)
+            self.assertIn("Source : casa24 tv", html)
+            self.assertNotIn("<iframe", html)
+            self.assertNotIn('src="https://i.ytimg.com', html)
+            self.assertNotIn('src="https://www.youtube', html)
+        html = self.client.get("/fr/videos/").content.decode()
+        self.assertIn('"embedUrl":"https://www.youtube-nocookie.com/embed/CwUAauyLzUs"', html)
+        self.assertIn('"thumbnailUrl":"https://i.ytimg.com/vi/CwUAauyLzUs/hqdefault.jpg"', html)
+        self.assertIn("Voir sur YouTube", html)
+        self.assertNotIn('href="/static/video/.mp4"', html)
+        self.assertIn("Comités comunitarios contra la VBG".lower(),
+                      self.client.get("/es/videos/").content.decode().lower())
+        self.assertContains(self.client.get("/fr/confidentialite/"), "youtube-nocookie.com")
+        self.assertContains(self.client.get("/es/confidentialite/"), "youtube-nocookie.com")
+
     def test_appels_a_l_action(self):
         r = self.client.get("/fr/")
         self.assertContains(r, 'class="btn btn-primaire" href="/fr/agenda/"')

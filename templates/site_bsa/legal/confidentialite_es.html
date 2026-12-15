@@ -18,7 +18,7 @@
 <ul>
 <li>El sitio no ofrece al público creación de cuentas, formularios ni boletín: no le pide ningún dato personal.</li>
 <li>No utiliza herramientas de medición de audiencia de terceros (tipo Google Analytics), publicidad ni rastreadores publicitarios.</li>
-<li>No carga scripts, fuentes ni contenidos de sitios de terceros. Los botones para compartir son simples enlaces (véase el punto 5).</li>
+<li>No carga scripts, fuentes ni contenidos de sitios de terceros. Los botones para compartir son simples enlaces (véase el punto 5). Única excepción: el reproductor de un vídeo de YouTube, que solo se carga si usted hace clic en él (véase el punto 4).</li>
 <li>Ningún dato se vende ni se cede a terceros.</li>
 </ul>
 
@@ -42,6 +42,9 @@
 <li><code>sessionid</code>: mantener la sesión iniciada (se elimina al cerrar la sesión; duración máxima: 2 semanas);</li>
 <li><code>csrftoken</code>: proteger los formularios contra la falsificación de peticiones (se conserva tras cerrar la sesión, solo contiene un código aleatorio y caduca al cabo de 1 año).</li>
 </ul>
+
+<h3>Vídeos de YouTube</h3>
+<p>Algunos vídeos, publicados por medios de comunicación en YouTube, están integrados en el sitio. <strong>Mientras no haga clic en uno de esos vídeos, no se establece ninguna conexión con YouTube</strong>: el sitio muestra en su lugar una imagen y un botón de reproducción alojados en él. Al hacer clic, el reproductor de YouTube se carga en modo «privacidad mejorada» (dominio <code>youtube-nocookie.com</code>). YouTube (Google) recibe entonces su dirección IP y puede guardar datos en su dispositivo durante la reproducción, según su propia política de privacidad. También puede abrir el vídeo directamente en YouTube con el enlace «Ver en YouTube».</p>
 
 <h2>5. Botones para compartir</h2>
 <p>Los botones para compartir no cargan ningún script de las redes sociales: <strong>mientras no haga clic, no se transmite ningún dato a esas redes</strong>.</p>

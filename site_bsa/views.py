@@ -115,4 +115,4 @@ def videos(request):
 def legale(request, doc):
     """Politique de confidentialité et conditions générales, rédigées dans chaque langue."""
     langue = "es" if request.LANGUAGE_CODE[:2] == "es" else "fr"
-    return render(request, f"site_bsa/legal/{doc}_{langue}.html", {"doc": doc, "maj": "10/12/2026"})
+    return render(request, f"site_bsa/legal/{doc}_{langue}.html", {"doc": doc, "maj": {"confidentialite": "15/12/2026"}.get(doc, "10/12/2026")})

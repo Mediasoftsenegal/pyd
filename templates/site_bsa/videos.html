@@ -15,11 +15,8 @@
     <p class="cr-meta">{{ cr.date|date:"l j F Y"|capfirst }} · {{ cr.commune }}</p>
     <h3><a href="/{{ langue }}/comptes-rendus/{{ cr.slug }}/">{{ cr.titre }}</a></h3>
     <div class="videos-grille">{% for v in liste %}<figure class="video-cr">
-      <video controls preload="none" playsinline width="640" height="360" poster="{% static 'video/'|add:v.fichier|add:'.jpg' %}" aria-label="{{ v.titre }}">
-        <source src="{% static 'video/'|add:v.fichier|add:'.mp4' %}" type="video/mp4">
-        <a href="{% static 'video/'|add:v.fichier|add:'.mp4' %}">{{ L.telecharger_video }}</a>
-      </video>
-      <figcaption><strong>{{ v.titre }}</strong>{% if v.duree %} · {{ v.duree }}{% endif %}<br><a class="video-telecharger" href="{% static 'video/'|add:v.fichier|add:'.mp4' %}" download>{{ L.telecharger_video }} (MP4)</a></figcaption>
+      {% include "site_bsa/_video.html" %}
+      <figcaption><strong>{{ v.titre }}</strong>{% if v.duree %} · {{ v.duree }}{% endif %}{% if v.source %}<br>{{ L.source }} : {{ v.source }}{% endif %}<br>{% if v.youtube %}<a class="video-telecharger" href="{{ v.youtube_lien }}" target="_blank" rel="noopener">{{ L.voir_youtube }}</a>{% else %}<a class="video-telecharger" href="{% static 'video/'|add:v.fichier|add:'.mp4' %}" download>{{ L.telecharger_video }} (MP4)</a>{% endif %}</figcaption>
     </figure>{% endfor %}</div>
     <p><a class="cr-lire" href="/{{ langue }}/comptes-rendus/{{ cr.slug }}/">{{ L.lire_cr }} ›</a></p>
     {% with u=racine|add:"/"|add:langue|add:"/comptes-rendus/"|add:cr.slug|add:"/" %}{% include "site_bsa/_partage.html" with t=cr.titre %}{% endwith %}
@@ -28,7 +25,7 @@
 {% endfor %}
 <script type="application/ld+json">[{% for debut, activites in mois %}{% for cr, liste in activites %}{% for v in liste %}{
 "@context":"https://schema.org","@type":"VideoObject","name":"{{ v.titre|escapejs }}","description":"{{ cr.titre|escapejs }} ({{ cr.commune|escapejs }})","uploadDate":"{{ cr.date|date:'Y-m-d' }}",
-"thumbnailUrl":"{{ racine }}{% static 'video/'|add:v.fichier|add:'.jpg' %}","contentUrl":"{{ racine }}{% static 'video/'|add:v.fichier|add:'.mp4' %}"}{% if not forloop.last %},{% endif %}{% endfor %}{% if not forloop.last %},{% endif %}{% endfor %}{% if not forloop.last %},{% endif %}{% endfor %}]</script>
+{% if v.youtube %}"thumbnailUrl":"{{ v.youtube_miniature }}","embedUrl":"{{ v.youtube_embed }}","url":"{{ v.youtube_lien }}"{% else %}"thumbnailUrl":"{{ racine }}{% static 'video/'|add:v.fichier|add:'.jpg' %}","contentUrl":"{{ racine }}{% static 'video/'|add:v.fichier|add:'.mp4' %}"{% endif %}}{% if not forloop.last %},{% endif %}{% endfor %}{% if not forloop.last %},{% endif %}{% endfor %}{% if not forloop.last %},{% endif %}{% endfor %}]</script>
 {% else %}<p>{{ L.aucune_video }}</p>{% endif %}
 {% include "site_bsa/_cta.html" %}
 {% endblock %}

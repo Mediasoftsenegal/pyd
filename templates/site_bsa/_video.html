@@ -5,7 +5,7 @@ youtube-nocookie.com n'est chargé qu'au clic (sans JavaScript, le lien ouvre Yo
     <span class="video-yt-titre">{{ v.titre }}</span>
     <span class="video-yt-bouton" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7A8.6 8.6 0 0 0 60.5 1.6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.6a8.6 8.6 0 0 0-6 6.1C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6.1c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6.1C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#c4302b"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
   </a>
-  <p class="video-yt-note">{{ L.note_youtube }}</p>
+  <p class="video-yt-note">{{ L.note_youtube }} <a href="{{ v.youtube_lien }}" target="_blank" rel="noopener">{{ L.voir_youtube_court }}</a></p>
 </div>{% else %}<video controls preload="none" playsinline width="640" height="360" poster="{% static 'video/'|add:v.fichier|add:'.jpg' %}" aria-label="{{ v.titre }}">
     <source src="{% static 'video/'|add:v.fichier|add:'.mp4' %}" type="video/mp4">
     <a href="{% static 'video/'|add:v.fichier|add:'.mp4' %}">{{ L.telecharger_video }}</a>

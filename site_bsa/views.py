@@ -97,7 +97,7 @@ def videos(request):
     """Espace vidéo : toutes les vidéos publiées, regroupées par mois puis par activité
     (de la plus récente à la plus ancienne), avec un lien vers chaque compte rendu."""
     qs = (VideoCompteRendu.objects.filter(compte_rendu__publie=True)
-          .select_related("compte_rendu").order_by("-compte_rendu__date", "compte_rendu_id", "ordre", "id"))
+          .select_related("compte_rendu").prefetch_related("compte_rendu__photos").order_by("-compte_rendu__date", "compte_rendu_id", "ordre", "id"))
     mois = []  # [(date du 1er du mois, [(compte rendu, [vidéos])])]
     for v in qs:
         cr = v.compte_rendu

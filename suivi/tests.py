@@ -396,11 +396,15 @@ class QualiteSiteTests(TestCase):
 
     def test_videos_youtube(self):
         from site_bsa.models import VideoCompteRendu, youtube_id
-        for lien in ("https://youtu.be/CwUAauyLzUs?si=3tGnUh_CQgi96r6_", "CwUAauyLzUs",
-                     "https://www.youtube.com/watch?v=CwUAauyLzUs&t=3", "youtube.com/shorts/CwUAauyLzUs",
-                     "https://m.youtube.com/embed/CwUAauyLzUs"):
-            self.assertEqual(youtube_id(lien), "CwUAauyLzUs", lien)
-        for lien in ("https://example.com/watch?v=CwUAauyLzUs", "https://youtu.be/court", ""):
+        for lien, ident in (("https://youtu.be/CwUAauyLzUs?si=3tGnUh_CQgi96r6_", "CwUAauyLzUs"),
+                            ("jwPMOsdcpcE", "jwPMOsdcpcE"),
+                            ("https://www.youtube.com/watch?v=aaaaaaaaaa1&t=3", "aaaaaaaaaa1"),
+                            ("youtube.com/shorts/bbbbbbbbbb2", "bbbbbbbbbb2"),
+                            ("https://m.youtube.com/embed/cccccccccc3", "cccccccccc3"),
+                            ("https://www.youtube-nocookie.com/embed/dddddddddd4?rel=0", "dddddddddd4")):
+            self.assertEqual(youtube_id(lien), ident, lien)
+        for lien in ("https://example.com/watch?v=CwUAauyLzUs", "https://youtu.be/court", "",
+                     "https://[youtube.com/watch?v=CwUAauyLzUs"):
             self.assertEqual(youtube_id(lien), "", lien)
         v = VideoCompteRendu(compte_rendu_id=1, youtube="https://youtu.be/abcdefghijk?si=x", titre_fr="T")
         v.clean()
@@ -423,7 +427,9 @@ class QualiteSiteTests(TestCase):
         html = self.client.get("/fr/videos/").content.decode()
         self.assertIn('"embedUrl":"https://www.youtube-nocookie.com/embed/CwUAauyLzUs"', html)
         self.assertIn('"thumbnailUrl":"https://i.ytimg.com/vi/CwUAauyLzUs/hqdefault.jpg"', html)
-        self.assertIn("Voir sur YouTube", html)
+        self.assertIn("Ouvrir sur YouTube", html)
+        with self.assertNumQueries(4):  # vidéos, photos des comptes rendus, menu, audience : fixe quel que soit le nombre de vidéos
+            self.client.get("/fr/videos/")
         self.assertNotIn('href="/static/video/.mp4"', html)
         self.assertIn("Comités comunitarios contra la VBG".lower(),
                       self.client.get("/es/videos/").content.decode().lower())

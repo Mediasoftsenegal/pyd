@@ -66,7 +66,7 @@ LIBELLES = {
         "desc_confidentialite": "Données traitées, cookies, boutons de partage et droits des personnes sur le site du projet PyD / AECID, selon la loi sénégalaise n° 2008-12.",
         "desc_conditions": "Mentions légales et conditions d'utilisation du site du projet PyD / AECID : contenus, droit à l'image, liens et droit sénégalais applicable.",
         "cookies_titre": "Information sur les cookies",
-        "cookies_texte": "Ce site n'utilise aucun cookie de mesure d'audience ni de publicité, et ne dépose aucun cookie lors de votre visite.",
+        "cookies_texte": "Ce site n'utilise aucun cookie de mesure d'audience ni de publicité, et ne dépose aucun cookie lors de votre visite. Seul le lecteur YouTube, si vous lancez une vidéo, peut en déposer.",
         "en_savoir_plus": "En savoir plus",
         "en_savoir_plus_cookies": "En savoir plus sur les cookies",
         "cta_titre": "Pour aller plus loin",
@@ -90,6 +90,7 @@ LIBELLES = {
         "voir_youtube": "Voir sur YouTube",
         "source": "Source",
         "note_youtube": "Vidéo hébergée sur YouTube : le lecteur ne se charge qu'au clic.",
+        "voir_youtube_court": "Ouvrir sur YouTube",
         "compris": "J'ai compris",
     },
     "es": {
@@ -149,7 +150,7 @@ LIBELLES = {
         "desc_confidentialite": "Datos tratados, cookies, botones para compartir y derechos de las personas en el sitio del proyecto PyD / AECID, según la ley senegalesa n.º 2008-12.",
         "desc_conditions": "Aviso legal y condiciones de uso del sitio del proyecto PyD / AECID: contenidos, derecho a la imagen, enlaces y derecho senegalés aplicable.",
         "cookies_titre": "Información sobre cookies",
-        "cookies_texte": "Este sitio no utiliza cookies de medición de audiencia ni de publicidad, y no instala ninguna cookie durante su visita.",
+        "cookies_texte": "Este sitio no utiliza cookies de medición de audiencia ni de publicidad, y no instala ninguna cookie durante su visita. Solo el reproductor de YouTube, si inicia un vídeo, puede instalarlas.",
         "en_savoir_plus": "Más información",
         "en_savoir_plus_cookies": "Más información sobre las cookies",
         "cta_titre": "Para saber más",
@@ -173,6 +174,7 @@ LIBELLES = {
         "voir_youtube": "Ver en YouTube",
         "source": "Fuente",
         "note_youtube": "Vídeo alojado en YouTube: el reproductor solo se carga al hacer clic.",
+        "voir_youtube_court": "Abrir en YouTube",
         "compris": "Entendido",
     },
 }

@@ -19,8 +19,11 @@ def youtube_id(lien):
     lien = (lien or "").strip()
     if _YOUTUBE_ID.match(lien):
         return lien
-    u = urlparse(lien if "//" in lien else "https://" + lien)
-    hote = (u.hostname or "").lower().removeprefix("www.").removeprefix("m.")
+    try:
+        u = urlparse(lien if "//" in lien else "https://" + lien)
+        hote = (u.hostname or "").lower().removeprefix("www.").removeprefix("m.")
+    except ValueError:  # lien mal formé, ex. « https://[youtube.com »
+        return ""
     morceaux = [m for m in u.path.split("/") if m]
     ident = ""
     if hote == "youtu.be" and morceaux:

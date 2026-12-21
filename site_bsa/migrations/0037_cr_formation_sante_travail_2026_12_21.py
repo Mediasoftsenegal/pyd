@@ -2,7 +2,7 @@ import datetime
 
 from django.db import migrations
 
-SLUG = "niaguis-coubalan-formation-sante-travail-2026-12-21"
+SLUG = "niaguis-coubalan-sante-travail-2026-12-21"
 # (fichier, légende FR, légende ES, dans le carrousel)
 PHOTOS = [
     ("formation-niaguis-coubalan-oit",
@@ -41,4 +41,4 @@ def creer(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [("site_bsa", "0036_commune_niaguis_coubalan")]
-    operations = [migrations.RunPython(creer, migrations.RunPython.noop)]
+    operations = [migrations.RunPython(creer, migrations.RunPython.noop, atomic=True)]

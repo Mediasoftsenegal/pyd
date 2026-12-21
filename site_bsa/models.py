@@ -138,7 +138,7 @@ class CompteRendu(models.Model):
     date = models.DateField()
     commune = models.CharField(max_length=60, choices=[
         ("Niaguis", "Niaguis"), ("Coubalan", "Coubalan"), ("Ziguinchor", "Ziguinchor"), ("Fanda", "Fanda"), ("Enampor", "Enampor"),
-        ("Autre", "Autre"),
+        ("Niaguis – Coubalan", "Niaguis – Coubalan"), ("Autre", "Autre"),
     ])
     titre_fr = models.CharField(max_length=200)
     titre_es = models.CharField(max_length=200, blank=True)

@@ -195,9 +195,10 @@ class ComptesRendusTests(TestCase):
         d = _photos("fr")
         self.assertEqual(len(d), 7)
         # 2 photos par activité au plus (celles cochées « carrousel »), de la plus récente à la plus ancienne
-        self.assertEqual([x["commune"] for x in d[:5]], ["Enampor", "Fanda", "Fanda", "Niaguis", "Niaguis"])
-        self.assertEqual(d[0]["fichier"], "enampor-atelier-groupe")
-        self.assertTrue(d[0]["url"].endswith("/comptes-rendus/enampor-production-durable-2026-12-11/"))
+        self.assertEqual([x["commune"] for x in d[:5]], ["Niaguis – Coubalan", "Enampor", "Fanda", "Fanda", "Niaguis"])
+        self.assertEqual(d[0]["fichier"], "formation-niaguis-coubalan-oit")
+        self.assertTrue(d[0]["url"].endswith("/comptes-rendus/niaguis-coubalan-sante-travail-2026-12-21/"))
+        self.assertEqual(d[1]["fichier"], "enampor-atelier-groupe")
         self.assertEqual(len({x["fichier"] for x in d}), 7)
 
 

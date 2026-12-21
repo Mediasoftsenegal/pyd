@@ -99,7 +99,7 @@ class Formation(models.Model):
         help_text="Comment s'inscrire : numéro WhatsApp, lien ou contact.")
     photo = models.CharField(
         max_length=120, blank=True,
-        help_text="Facultatif. Nom sans extension dans static/img/accueil/ (jpg, webp et variantes -640, -960).")
+        help_text="Facultatif. Nom sans extension dans static/img/accueil/ (jpg, webp et variantes -640, -960). Plusieurs photos : noms séparés par des virgules.")
     publiee = models.BooleanField(default=True)
 
     class Meta:
@@ -121,6 +121,10 @@ class Formation(models.Model):
     @property
     def a_venir(self):
         return (self.date_fin or self.date_debut) >= timezone.localdate()
+
+    @property
+    def photos(self):
+        return [n.strip() for n in self.photo.split(",") if n.strip()]
 
     @property
     def en_cours(self):

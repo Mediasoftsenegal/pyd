@@ -42,7 +42,7 @@ h2{font-size:1.2rem;margin:1.75rem 0 .75rem;color:var(--cuivre)}
 .date span{font-size:.78rem;text-transform:uppercase}
 .carte h3{margin:0 0 .2rem;font-size:1.05rem}
 .carte p{margin:0;font-size:.92rem;color:var(--gris)}
-.carte-photo{grid-column:1/-1}
+.carte-photo{grid-column:1/-1;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
 .carte-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:.45rem}
 .passee{opacity:.7}
 /* Pied de page AECID / PyD */

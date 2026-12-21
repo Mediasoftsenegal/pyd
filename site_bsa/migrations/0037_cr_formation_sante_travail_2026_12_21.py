@@ -19,20 +19,22 @@ def creer(apps, schema_editor):
     Photo = apps.get_model("site_bsa", "PhotoCompteRendu")
     cr, _ = CompteRendu.objects.get_or_create(slug=SLUG, defaults={
         "date": datetime.date(2026, 12, 21), "commune": "Niaguis – Coubalan", "publie": True,
-        "titre_fr": "Santé et sécurité au travail : les conventions de l'OIT",
-        "titre_es": "Seguridad y salud en el trabajo: los convenios de la OIT",
+        "titre_fr": "Les sources du droit de la santé et de la sécurité au travail : OIT, normes communautaires et nationales",
+        "titre_es": "Las fuentes del derecho de la seguridad y la salud en el trabajo: OIT, normas comunitarias y nacionales",
         "resume_fr": "Dans le cadre de la formation aux compétences professionnelles et aux mécanismes de santé au travail, "
                      "organisée du 17 au 24 décembre 2026 pour les jeunes des communes de Niaguis et de Coubalan, "
-                     "la séance du jour a porté sur les sources du droit de la sécurité et de la santé au travail.\n\n"
-                     "Le formateur a présenté les conventions fondamentales de l'Organisation internationale du Travail (OIT) "
-                     "sur la santé et la sécurité au travail. Réunis en salle, les participantes et participants ont suivi "
-                     "la présentation et pris des notes.",
+                     "la séance du jour a porté sur les sources du droit du travail relatives à la santé et à la sécurité au travail.\n\n"
+                     "Le formateur a présenté les instruments pertinents de l'Organisation internationale du Travail (OIT), "
+                     "à commencer par ses conventions fondamentales sur la santé et la sécurité au travail, "
+                     "puis les normes communautaires et nationales qui s'appliquent au Sénégal. Réunis en salle, "
+                     "les participantes et participants ont suivi la présentation et pris des notes.",
         "resume_es": "En el marco de la formación en competencias profesionales y en mecanismos de salud laboral, "
                      "organizada del 17 al 24 de diciembre de 2026 para los jóvenes de las comunas de Niaguis y Coubalan, "
-                     "la sesión del día trató sobre las fuentes del derecho de la seguridad y la salud en el trabajo.\n\n"
-                     "El formador presentó los convenios fundamentales de la Organización Internacional del Trabajo (OIT) "
-                     "sobre seguridad y salud en el trabajo. Reunidos en la sala, las y los participantes siguieron "
-                     "la presentación y tomaron notas.",
+                     "la sesión del día trató sobre las fuentes del derecho laboral relativas a la seguridad y la salud en el trabajo.\n\n"
+                     "El formador presentó los instrumentos pertinentes de la Organización Internacional del Trabajo (OIT), "
+                     "empezando por sus convenios fundamentales sobre seguridad y salud en el trabajo, "
+                     "y después las normas comunitarias y nacionales aplicables en Senegal. Reunidos en la sala, "
+                     "las y los participantes siguieron la presentación y tomaron notas.",
     })
     for i, (f, fr, es, car) in enumerate(PHOTOS):
         Photo.objects.get_or_create(compte_rendu=cr, fichier=f, defaults={

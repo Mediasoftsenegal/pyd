@@ -481,3 +481,4 @@ class FormationEnCoursTests(TestCase):
                 self.assertContains(r, titre)
                 self.assertContains(r, "Niaguis – Coubalan</p>")
             self.assertContains(self.client.get("/es/"), "En curso")
+            self.assertContains(self.client.get("/fr/agenda/"), "formation-niaguis-coubalan-salle-960.jpg")

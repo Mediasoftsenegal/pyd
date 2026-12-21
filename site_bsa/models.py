@@ -119,6 +119,10 @@ class Formation(models.Model):
     def a_venir(self):
         return (self.date_fin or self.date_debut) >= timezone.localdate()
 
+    @property
+    def en_cours(self):
+        return self.date_debut <= timezone.localdate() <= (self.date_fin or self.date_debut)
+
 
 class CompteRendu(models.Model):
     """Petit résumé illustré d'une activité réalisée (page publique FR/ES)."""

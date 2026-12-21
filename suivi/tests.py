@@ -466,3 +466,18 @@ class AudienceTests(TestCase):
         r = self.client.get("/fr/suivi/")
         self.assertContains(r, "Audience du site")
         self.assertContains(r, "<td><a href=\"/fr/\">/fr/</a></td><td>1</td>", html=False)
+
+
+class FormationEnCoursTests(TestCase):
+    def test_formation_niaguis_coubalan_affichee_en_cours(self):
+        import datetime
+        from unittest import mock
+        from site_bsa.models import Formation
+        f = Formation.objects.get(titre_fr__startswith="Formation aux compétences professionnelles")
+        self.assertEqual((f.date_debut, f.date_fin), (datetime.date(2026, 12, 17), datetime.date(2026, 12, 24)))
+        with mock.patch("django.utils.timezone.localdate", return_value=datetime.date(2026, 12, 21)):
+            for url, titre in [("/fr/", f.titre_fr), ("/fr/agenda/", f.titre_fr), ("/es/agenda/", f.titre_es)]:
+                r = self.client.get(url)
+                self.assertContains(r, titre)
+                self.assertContains(r, "Niaguis – Coubalan</p>")
+            self.assertContains(self.client.get("/es/"), "En curso")

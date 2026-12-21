@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
@@ -52,7 +53,10 @@ def _photos(langue):
 
 def accueil(request):
     page = get_object_or_404(Page, slug="accueil", publiee=True)
-    prochaines = Formation.objects.filter(publiee=True, date_debut__gte=timezone.localdate())[:3]
+    # Prochaines et en cours : une formation de plusieurs jours reste affichée jusqu'à sa date de fin
+    aujourdhui = timezone.localdate()
+    prochaines = Formation.objects.filter(publiee=True).filter(
+        Q(date_fin__gte=aujourdhui) | Q(date_fin__isnull=True, date_debut__gte=aujourdhui))[:3]
     from .context_processors import LIBELLES
     langue = request.LANGUAGE_CODE[:2]
     act = _activites(langue, LIBELLES.get(langue, LIBELLES["fr"]))

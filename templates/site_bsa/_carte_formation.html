@@ -1,9 +1,11 @@
-<li class="carte{% if not f.a_venir %} passee{% endif %}">
+{% load static %}<li class="carte{% if not f.a_venir %} passee{% endif %}{% if f.en_cours %} statut-en_cours{% endif %}">
   <div class="date"><b>{{ f.date_debut|date:"d" }}</b><span>{{ f.date_debut|date:"M Y" }}</span></div>
   <div>
+    {% if f.en_cours %}<span class="pastille">{{ L.statuts.en_cours }}</span>{% endif %}
     <h3>{{ f.titre }}</h3>
-    <p>{% if f.date_fin and f.date_fin != f.date_debut %}{{ L.du }} {{ f.date_debut|date:"j F" }} {{ L.au }} {{ f.date_fin|date:"j F Y" }} · {% endif %}{{ L.lieu }}{{ L.dp }} {{ f.lieu }} ({{ f.commune }})</p>
+    <p>{% if f.date_fin and f.date_fin != f.date_debut %}{{ L.du }} {{ f.date_debut|date:"j F" }} {{ L.au }} {{ f.date_fin|date:"j F Y" }} · {% endif %}{{ L.lieu }}{{ L.dp }} {{ f.lieu }}{% if f.commune != "Autre" %} ({{ f.commune }}){% endif %}</p>
     {% if f.public %}<p>{{ L.public }}{{ L.dp }} {{ f.public }}</p>{% endif %}
     {% if f.inscription and f.a_venir %}<p>{{ L.inscription }}{{ L.dp }} {{ f.inscription }}</p>{% endif %}
   </div>
+  {% if f.photo %}<picture class="carte-photo"><source type="image/webp" srcset="{% static 'img/accueil/'|add:f.photo|add:'-640.webp' %} 640w, {% static 'img/accueil/'|add:f.photo|add:'-960.webp' %} 960w" sizes="(max-width: 48rem) 100vw, 48rem"><img src="{% static 'img/accueil/'|add:f.photo|add:'-960.jpg' %}" srcset="{% static 'img/accueil/'|add:f.photo|add:'-640.jpg' %} 640w, {% static 'img/accueil/'|add:f.photo|add:'-960.jpg' %} 960w" sizes="(max-width: 48rem) 100vw, 48rem" alt="{{ f.titre }}" width="960" height="540" loading="lazy"></picture>{% endif %}
 </li>

@@ -13,6 +13,15 @@ pip install -q -r requirements.txt
 # Fichiers statiques d'abord, migrations ensuite : une activité ajoutée par migration
 # n'est visible qu'une fois ses photos dans le manifeste (relance des processus juste après).
 python manage.py collectstatic --noinput -v0
+# collectstatic ne supprime jamais rien : une vidéo retirée de static/video/ (passée sur YouTube)
+# resterait servie depuis staticfiles/. On retire ses copies (nom.mp4, nom.<hash>.mp4, .gz, .br).
+if [ -d staticfiles/video ]; then
+  for f in staticfiles/video/*.mp4*; do
+    [ -e "$f" ] || continue
+    nom="$(basename "$f")"
+    [ -e "static/video/${nom%%.*}.mp4" ] || { rm -f "$f"; echo "Vidéo retirée : $nom"; }
+  done
+fi
 python manage.py migrate --noinput
 python manage.py check --deploy || true
 mkdir -p tmp && touch tmp/restart.txt

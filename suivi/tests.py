@@ -359,7 +359,10 @@ class QualiteSiteTests(TestCase):
     def test_video_niaguis(self):
         r = self.client.get("/fr/comptes-rendus/niaguis-rencontre-2026-12-08/")
         self.assertContains(r, "Intervention du 1er adjoint au maire de Niaguis")
-        self.assertContains(r, 'preload="none"')
+        # Vidéos passées sur la chaîne YouTube BSA : façade locale, plus de fichier MP4 servi
+        self.assertContains(r, 'data-yt="https://www.youtube-nocookie.com/embed/v4O9CZeQ0TA"')
+        self.assertContains(r, 'src="/static/video/niaguis-intervention-1er-adjoint.jpg"')
+        self.assertNotContains(r, ".mp4")
         self.assertContains(self.client.get("/es/comptes-rendus/niaguis-rencontre-2026-12-08/"),
                             "Intervención del primer teniente de alcalde de Niaguis")
 
@@ -372,7 +375,9 @@ class QualiteSiteTests(TestCase):
         self.assertContains(r, "Intervention du 1er adjoint au maire de Niaguis")
         self.assertContains(r, 'href="/fr/comptes-rendus/niaguis-rencontre-2026-12-08/"')
         self.assertContains(r, '"@type":"VideoObject"')
-        self.assertContains(r, 'class="video-telecharger" href="/static/video/niaguis-intervention-1er-adjoint.mp4" download')
+        self.assertContains(r, '"embedUrl":"https://www.youtube-nocookie.com/embed/KCqQwUcrvhI"')
+        self.assertContains(r, "Les sources du droit de la santé et de la sécurité au travail")
+        self.assertNotContains(r, ".mp4")
         self.assertContains(self.client.get("/es/videos/"), "Vídeos de las actividades")
         self.assertContains(self.client.get("/fr/"), 'href="/fr/videos/"')
         self.assertContains(self.client.get("/fr/comptes-rendus/niaguis-rencontre-2026-12-08/"),

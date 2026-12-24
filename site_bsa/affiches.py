@@ -10,8 +10,10 @@ from django.utils import timezone
 AFFICHES = [
     {
         "debut": date(2026, 12, 24), "fin": date(2027, 1, 6),
-        "fr": {"fichier": "noel-2026-fr", "largeur": 1200, "hauteur": 1600, "alt": "Joyeux Noël"},
-        "es": {"fichier": "noel-2026-es", "largeur": 1200, "hauteur": 1600, "alt": "Feliz Navidad"},
+        "fr": {"fichier": "noel-2026-fr", "largeur": 1080, "hauteur": 1080,
+               "alt": "Joyeux Noël ! Que la fête de Noël renforce la solidarité, la cohésion et l’engagement en faveur d’une jeunesse rurale plus inclusive et prospère à Ziguinchor."},
+        "es": {"fichier": "noel-2026-es", "largeur": 1080, "hauteur": 1080,
+               "alt": "¡Feliz Navidad! Que la Navidad fortalezca la solidaridad, la cohesión y el compromiso en favor de una juventud rural más inclusiva y próspera en Ziguinchor."},
     },
 ]
 

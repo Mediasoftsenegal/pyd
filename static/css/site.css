@@ -51,6 +51,8 @@ h2{font-size:1.2rem;margin:1.75rem 0 .75rem;color:var(--cuivre)}
 .logos{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:.25rem 0 .75rem}
 .logos{gap:1.25rem 1.5rem}
 .logos img{height:2.75rem;width:auto;max-width:42vw;object-fit:contain;background:#fff;border-radius:.35rem;padding:.3rem .45rem}
+/* Logo COSEF sur trois lignes : un peu plus haut pour rester lisible */
+.logos img[src*="logo-cosef"]{height:3.75rem}
 .pied p{margin:.3rem 0}
 /* Suivi (staff) */
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem}

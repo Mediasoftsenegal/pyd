@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
 from .activites import activites as _activites
+from .affiches import affiche_du_jour
 from .models import CompteRendu, Formation, Page, VideoCompteRendu
 
 
@@ -63,7 +64,7 @@ def accueil(request):
     # En ce moment : activités en cours, sinon celles prévues ce mois-ci (4 au plus)
     en_cours = [x for x in act["lignes"] if x["statut"] == "en_cours"] or [x for x in act["lignes"] if x["ce_mois"]]
     return render(request, "site_bsa/accueil.html", {
-        "page": page, "formations": prochaines, "photos": _photos(langue),
+        "page": page, "affiche": affiche_du_jour(langue), "formations": prochaines, "photos": _photos(langue),
         "act": act, "en_ce_moment": en_cours[:4],
         "comptes_rendus": CompteRendu.objects.filter(publie=True).prefetch_related("photos")[:3]})
 

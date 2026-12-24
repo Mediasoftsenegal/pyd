@@ -1,6 +1,14 @@
 {% extends "site_bsa/page.html" %}
 {% load static %}
-{% block bande %}{% if photos %}
+{% block bande %}{% if affiche %}{% with base='img/affiches/'|add:affiche.fichier %}
+<section class="affiche">
+  <a href="{% static base|add:'.jpg' %}">
+    <picture>
+      <source type="image/webp" srcset="{% static base|add:'-640.webp' %} 640w, {% static base|add:'.webp' %} {{ affiche.largeur }}w" sizes="(max-width: 40rem) 100vw, 40rem">
+      <img src="{% static base|add:'.jpg' %}" srcset="{% static base|add:'-640.jpg' %} 640w, {% static base|add:'.jpg' %} {{ affiche.largeur }}w" sizes="(max-width: 40rem) 100vw, 40rem" alt="{{ affiche.alt }}" width="{{ affiche.largeur }}" height="{{ affiche.hauteur }}" fetchpriority="high">
+    </picture>
+  </a>
+</section>{% endwith %}{% endif %}{% if photos %}
 <section class="carrousel" aria-roledescription="carrousel" aria-label="{{ L.photos }}" data-carrousel>
   <div class="carrousel-piste" tabindex="0">
   {% for p in photos %}<figure class="diapo" aria-roledescription="diapositive" aria-label="{{ forloop.counter }} / {{ photos|length }}">

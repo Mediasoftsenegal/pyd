@@ -490,3 +490,26 @@ class FormationEnCoursTests(TestCase):
             r = self.client.get("/fr/agenda/")
             self.assertContains(r, "formation-niaguis-coubalan-salle-960.jpg")
             self.assertContains(r, "formation-niaguis-coubalan-oit-960.jpg")
+
+
+class AfficheTests(TestCase):
+    def test_une_affiche_par_langue_pendant_la_periode(self):
+        from datetime import date
+        from unittest.mock import patch
+
+        for jour, visible in ((date(2026, 12, 25), True), (date(2027, 1, 6), True), (date(2027, 1, 7), False)):
+            with patch("site_bsa.affiches.timezone.localdate", return_value=jour):
+                fr, es = self.client.get("/fr/"), self.client.get("/es/")
+            self.assertEqual("noel-2026-fr" in fr.content.decode(), visible)
+            self.assertEqual("noel-2026-es" in es.content.decode(), visible)
+            self.assertNotContains(fr, "noel-2026-es")
+            self.assertNotContains(es, "noel-2026-fr")
+
+    def test_fichiers_presents(self):
+        from site_bsa.affiches import AFFICHES
+
+        for a in AFFICHES:
+            for langue in ("fr", "es"):
+                for suffixe in (".jpg", ".webp", "-640.jpg", "-640.webp"):
+                    chemin = f"img/affiches/{a[langue]['fichier']}{suffixe}"
+                    self.assertIsNotNone(finders.find(chemin), chemin)

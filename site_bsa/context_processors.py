@@ -187,7 +187,7 @@ LOGOS_ENTETE = [
 LOGOS = [
     ("img/logo-aecid.png", "AECID", 230, 96),
     ("img/logo-pyd.png", "Paz y Desarrollo", 677, 96),
-    ("img/logo-cosef.png", "COSEF", 448, 96),
+    ("img/logo-cosef.png", "COSEF", 191, 85),
     ("img/logo-ancar.png", "ANCAR", 234, 96),
 ]
 
